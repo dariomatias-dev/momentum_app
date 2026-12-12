@@ -3,6 +3,9 @@ abstract final class AppElevations {
   /// Flat surfaces: layering comes from color, not shadow.
   static const none = 0.0;
 
+  /// A pressed FAB, which sinks below its resting level.
+  static const pressed = 1.0;
+
   /// Resting raised surfaces: the FAB.
   static const low = 2.0;
 

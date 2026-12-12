@@ -21,6 +21,9 @@ abstract final class AppSpacing {
   /// 12.
   static const smMd = 12.0;
 
+  /// 14. Vertical padding inside text fields.
+  static const field = 14.0;
+
   /// 16.
   static const md = 16.0;
 

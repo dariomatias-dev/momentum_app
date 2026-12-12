@@ -13,6 +13,7 @@ void main() {
         AppSpacing.sm,
         AppSpacing.smPlus,
         AppSpacing.smMd,
+        AppSpacing.field,
         AppSpacing.md,
         AppSpacing.lg,
         AppSpacing.lgXl,
@@ -20,7 +21,7 @@ void main() {
         AppSpacing.xl,
         AppSpacing.xxl,
       ],
-      [2, 3, 4, 6, 8, 10, 12, 16, 20, 24, 28, 32, 40],
+      [2, 3, 4, 6, 8, 10, 12, 14, 16, 20, 24, 28, 32, 40],
     );
   });
 
@@ -66,6 +67,12 @@ void main() {
       ],
       [40, 56, 64, 72, 96, 132, 220],
     );
+    expect(AppSizes.buttonMinWidth, 64);
+    expect(AppSizes.buttonMinHeight, 44);
+    expect(AppSizes.searchBarMinHeight, 52);
+    expect(AppSizes.navigationBarHeight, 80);
+    expect(AppSizes.dragHandleWidth, 36);
+    expect(AppSizes.dragHandleHeight, 4);
   });
 
   test('durations', () {
@@ -94,11 +101,12 @@ void main() {
     expect(
       [
         AppElevations.none,
+        AppElevations.pressed,
         AppElevations.low,
         AppElevations.raised,
         AppElevations.overlay,
       ],
-      [0, 2, 3, 6],
+      [0, 1, 2, 3, 6],
     );
   });
 

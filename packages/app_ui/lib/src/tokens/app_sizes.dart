@@ -35,4 +35,22 @@ abstract final class AppSizes {
 
   /// 220. Primary decorative shape on hero surfaces.
   static const heroGlyphLarge = 220.0;
+
+  /// 44. Minimum height of text buttons, filled and outlined buttons.
+  static const buttonMinHeight = 44.0;
+
+  /// 64. Minimum width of buttons.
+  static const buttonMinWidth = 64.0;
+
+  /// 52. Minimum height of the search bar.
+  static const searchBarMinHeight = 52.0;
+
+  /// 80. Height of the bottom navigation bar.
+  static const navigationBarHeight = 80.0;
+
+  /// 36. Width of the drag handle on bottom sheets.
+  static const dragHandleWidth = 36.0;
+
+  /// 4. Height of the drag handle on bottom sheets.
+  static const dragHandleHeight = 4.0;
 }

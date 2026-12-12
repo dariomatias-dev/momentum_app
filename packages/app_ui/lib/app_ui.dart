@@ -5,6 +5,9 @@
 /// providers.
 library;
 
+export 'src/theme/app_animated_theme.dart';
+export 'src/theme/app_surfaces.dart';
+export 'src/theme/app_theme.dart';
 export 'src/theme/app_typography.dart';
 export 'src/tokens/app_breakpoints.dart';
 export 'src/tokens/app_curves.dart';
