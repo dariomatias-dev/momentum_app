@@ -15,6 +15,9 @@ abstract final class AppSizes {
   /// 28. Icons of the FAB menu.
   static const iconXl = 28.0;
 
+  /// 32. Shaped badge behind the icon of a toast.
+  static const badge = 32.0;
+
   /// 40. Icon inside an empty-state glyph.
   static const glyphSm = 40.0;
 

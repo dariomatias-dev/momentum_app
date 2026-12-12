@@ -67,6 +67,7 @@ void main() {
       ],
       [40, 56, 64, 72, 96, 132, 220],
     );
+    expect(AppSizes.badge, 32);
     expect(AppSizes.buttonMinWidth, 64);
     expect(AppSizes.buttonMinHeight, 44);
     expect(AppSizes.searchBarMinHeight, 52);

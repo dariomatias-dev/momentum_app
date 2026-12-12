@@ -5,6 +5,8 @@
 /// providers.
 library;
 
+export 'src/feedback/haptics.dart';
+export 'src/feedback/toast.dart';
 export 'src/motion/animated_number.dart';
 export 'src/motion/app_springs.dart';
 export 'src/motion/entrance.dart';
