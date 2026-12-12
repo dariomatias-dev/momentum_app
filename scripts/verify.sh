@@ -18,9 +18,11 @@
 # anything: CI regenerates from a clean checkout and rejects the build when
 # the result differs from what was committed.
 #
-# Usage: scripts/verify.sh [--all] [--skip-tests]
+# Usage: scripts/verify.sh [--all | --app | --app-ui] [--skip-tests]
 #
 #   --all         Check the app and packages/app_ui, ignoring what changed.
+#   --app         Check only the app. Used by the CI job of the same name.
+#   --app-ui      Check only packages/app_ui. Used by its CI job.
 #   --skip-tests  Generation, formatting and analysis only. For a quick
 #                 mid-change check, never as the final gate.
 
@@ -43,14 +45,18 @@ readonly root in_git
 cd "$root"
 
 check_all=false
+only_app=false
+only_app_ui=false
 skip_tests=false
 
 for arg in "$@"; do
   case "$arg" in
     --all) check_all=true ;;
+    --app) only_app=true ;;
+    --app-ui) only_app_ui=true ;;
     --skip-tests) skip_tests=true ;;
     -h|--help)
-      sed -n '2,25p' "$0" | sed 's/^# \{0,1\}//'
+      sed -n '2,27p' "$0" | sed 's/^# \{0,1\}//'
       exit 0
       ;;
     *)
@@ -60,13 +66,19 @@ for arg in "$@"; do
   esac
 done
 
-if ! command -v fvm >/dev/null 2>&1; then
+if command -v fvm >/dev/null 2>&1; then
+  flutter=(fvm flutter)
+  dart=(fvm dart)
+elif [[ "${CI:-}" == "true" ]]; then
+  # CI installs the SDK pinned in .fvmrc directly, so the plain tools on the
+  # PATH are already the right version.
+  flutter=(flutter)
+  dart=(dart)
+else
   echo "verify.sh: fvm not found. Install it, then run 'fvm install'." >&2
   exit 1
 fi
-
-readonly flutter=(fvm flutter)
-readonly dart=(fvm dart)
+readonly flutter dart
 
 step() {
   printf '\n\033[1m==> %s\033[0m\n' "$1"
@@ -119,7 +131,10 @@ changed_paths() {
 check_app=false
 check_app_ui=false
 
-if "$check_all" || ! "$in_git"; then
+if "$only_app" || "$only_app_ui"; then
+  check_app="$only_app"
+  check_app_ui="$only_app_ui"
+elif "$check_all" || ! "$in_git"; then
   check_app=true
   check_app_ui=true
 else
@@ -201,7 +216,11 @@ if "$skip_tests"; then
   exit 0
 fi
 
-mkdir -p .dart_tool
-"$script_dir/workspace_hash.sh" > .dart_tool/verify_stamp
+# A run limited to one package says nothing about the other, so it leaves
+# the stamp alone.
+if ! "$only_app" && ! "$only_app_ui"; then
+  mkdir -p .dart_tool
+  "$script_dir/workspace_hash.sh" > .dart_tool/verify_stamp
+fi
 
 printf '\n\033[1;32mAll checks passed.\033[0m\n'

@@ -1,0 +1,126 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Runs on its own rather than gating the others: a newly disclosed
+  # advisory is not a reason to stop the tests from reporting.
+  vulnerabilities:
+    name: Vulnerabilities
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      # Reads the lockfiles against the OSV database, which carries pub
+      # advisories. The lockfile is what ships; the caret ranges in
+      # pubspec.yaml only say what could resolve. Pinned to an exact version,
+      # since upstream may change behaviour in a patch.
+      - name: Scan the lockfiles
+        uses: google/osv-scanner-action/osv-scanner-action@v2.7.1
+        with:
+          scan-args: |-
+            --lockfile=pubspec.lock
+            --lockfile=packages/app_ui/pubspec.lock
+
+  app:
+    name: momentum
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      # Installs the Flutter version pinned in .fvmrc, the same one every
+      # local command runs through.
+      - uses: kuhnroyal/flutter-fvm-config-action/setup@v3.3
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      # The same gate as the pre-push hook: generation, localizations,
+      # format, analyze, tests and coverage minimums.
+      - name: Verify
+        run: ./scripts/verify.sh --app
+
+      # Reporting only: verify.sh above is what fails the build. Forks cannot
+      # read the token, so an upload failure must not fail the job.
+      - name: Upload coverage to Codecov
+        if: hashFiles('coverage/lcov.info') != ''
+        uses: codecov/codecov-action@v7
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: coverage/lcov.info
+          flags: app
+          name: momentum
+          fail_ci_if_error: false
+
+  app_ui:
+    name: packages/app_ui
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: kuhnroyal/flutter-fvm-config-action/setup@v3.3
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Verify
+        run: ./scripts/verify.sh --app-ui
+
+      # lcov paths are relative to the package root; Codecov matches them
+      # against the repository, so they need the package prefix.
+      - name: Rewrite coverage paths to be repository-relative
+        if: hashFiles('packages/app_ui/coverage/lcov.info') != ''
+        run: sed -i 's|^SF:|SF:packages/app_ui/|' packages/app_ui/coverage/lcov.info
+
+      - name: Upload coverage to Codecov
+        if: hashFiles('packages/app_ui/coverage/lcov.info') != ''
+        uses: codecov/codecov-action@v7
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: packages/app_ui/coverage/lcov.info
+          flags: app_ui
+          name: app_ui
+          fail_ci_if_error: false
+
+  build_apk:
+    name: Build APK
+    needs: app
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: kuhnroyal/flutter-fvm-config-action/setup@v3.3
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Generate code
+        run: dart run build_runner build --delete-conflicting-outputs
+
+      - name: Generate localizations
+        if: hashFiles('lib/l10n/app_en.arb') != ''
+        run: flutter gen-l10n
+
+      - name: Build release APK
+        run: flutter build apk --release
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: momentum-release-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 14
