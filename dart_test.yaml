@@ -1,0 +1,7 @@
+tags:
+  # Screenshot comparisons against committed images.
+  golden:
+  # Comparisons against the reference images; rendered on macOS only.
+  parity:
+  # Tests that take noticeably longer; still part of the full run.
+  slow:

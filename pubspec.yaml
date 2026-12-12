@@ -73,9 +73,7 @@ dev_dependencies:
   # Testing
   mocktail: ^1.0.5
 
-  # Quality: flutter_lints stays until analysis_options.yaml switches to
-  # very_good_analysis.
-  flutter_lints: ^6.0.0
+  # Lint rules
   very_good_analysis: ^11.1.0
 
   # Launcher icon and native splash, generated from assets/icons/

@@ -4,8 +4,10 @@ void main() {
   runApp(const MyApp());
 }
 
+/// Root widget of the app.
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  /// Creates the root widget.
+  const new({super.key});
 
   // This widget is the root of your application.
   @override
@@ -35,8 +37,10 @@ class MyApp extends StatelessWidget {
   }
 }
 
+/// Home screen of the app.
 class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
+  /// Creates the home screen with the given [title].
+  const new({super.key, required this.title});
 
   // This widget is the home page of your application. It is stateful, meaning
   // that it has a State object (defined below) that contains fields that affect
@@ -47,6 +51,7 @@ class MyHomePage extends StatefulWidget {
   // used by the build method of the State. Fields in a Widget subclass are
   // always marked "final".
 
+  /// Text shown in the app bar.
   final String title;
 
   @override
