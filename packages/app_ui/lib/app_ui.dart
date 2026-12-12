@@ -7,6 +7,8 @@ library;
 
 export 'src/components/app_switch.dart';
 export 'src/components/button_group_item.dart';
+export 'src/components/charts/spring_bar_chart.dart';
+export 'src/components/charts/stacked_bar.dart';
 export 'src/components/chip_avatar.dart';
 export 'src/components/connected_button_group.dart';
 export 'src/components/editor_actions.dart';
