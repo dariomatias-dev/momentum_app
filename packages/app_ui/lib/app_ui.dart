@@ -18,6 +18,7 @@ export 'src/components/overflow_menu_button.dart';
 export 'src/components/overflow_menu_item.dart';
 export 'src/components/page_keep_alive.dart';
 export 'src/components/picker_tile.dart';
+export 'src/components/reorder_sheet.dart';
 export 'src/components/shape_check.dart';
 export 'src/components/shapes/animated_shape.dart';
 export 'src/components/shapes/morphing_loading_indicator.dart';
