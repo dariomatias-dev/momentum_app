@@ -7,6 +7,7 @@ library;
 
 export 'src/components/app_switch.dart';
 export 'src/components/chip_avatar.dart';
+export 'src/components/editor_actions.dart';
 export 'src/components/icon_label.dart';
 export 'src/components/picker_tile.dart';
 export 'src/components/shape_check.dart';
@@ -16,6 +17,7 @@ export 'src/components/shapes/shape_blob.dart';
 export 'src/components/shapes/shape_button.dart';
 export 'src/components/shapes/shape_icon.dart';
 export 'src/components/shapes/spinning_shape.dart';
+export 'src/components/sheet_spacing.dart';
 export 'src/components/status_pill.dart';
 export 'src/components/swatch_button.dart';
 export 'src/components/switch_tile.dart';
