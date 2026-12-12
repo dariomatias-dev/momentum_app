@@ -5,6 +5,12 @@
 /// providers.
 library;
 
+export 'src/motion/animated_number.dart';
+export 'src/motion/app_springs.dart';
+export 'src/motion/entrance.dart';
+export 'src/motion/fade_through_switcher.dart';
+export 'src/motion/motion_scope.dart';
+export 'src/motion/pressable.dart';
 export 'src/shapes/m_shape.dart';
 export 'src/shapes/polar_path_cache.dart' show kPolarPathCacheSize, polarPath;
 export 'src/shapes/polar_shape_border.dart';
