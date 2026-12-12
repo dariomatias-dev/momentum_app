@@ -6,7 +6,9 @@
 library;
 
 export 'src/components/app_switch.dart';
+export 'src/components/button_group_item.dart';
 export 'src/components/chip_avatar.dart';
+export 'src/components/connected_button_group.dart';
 export 'src/components/editor_actions.dart';
 export 'src/components/icon_label.dart';
 export 'src/components/keyboard_focus.dart';
