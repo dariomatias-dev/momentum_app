@@ -5,6 +5,9 @@
 /// providers.
 library;
 
+export 'src/shapes/m_shape.dart';
+export 'src/shapes/polar_path_cache.dart' show kPolarPathCacheSize, polarPath;
+export 'src/shapes/polar_shape_border.dart';
 export 'src/theme/app_animated_theme.dart';
 export 'src/theme/app_surfaces.dart';
 export 'src/theme/app_theme.dart';
