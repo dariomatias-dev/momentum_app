@@ -5,6 +5,12 @@
 /// providers.
 library;
 
+export 'src/components/shapes/animated_shape.dart';
+export 'src/components/shapes/morphing_loading_indicator.dart';
+export 'src/components/shapes/shape_blob.dart';
+export 'src/components/shapes/shape_button.dart';
+export 'src/components/shapes/shape_icon.dart';
+export 'src/components/shapes/spinning_shape.dart';
 export 'src/feedback/haptics.dart';
 export 'src/feedback/toast.dart';
 export 'src/motion/animated_number.dart';

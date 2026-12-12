@@ -18,6 +18,12 @@ abstract final class AppSizes {
   /// 32. Shaped badge behind the icon of a toast.
   static const badge = 32.0;
 
+  /// 48. Minimum touch target of a control.
+  static const minTouchTarget = 48.0;
+
+  /// 48. Default shaped icon, such as a habit avatar.
+  static const avatar = 48.0;
+
   /// 40. Icon inside an empty-state glyph.
   static const glyphSm = 40.0;
 
@@ -35,6 +41,9 @@ abstract final class AppSizes {
 
   /// 132. Secondary decorative shape on hero surfaces.
   static const heroGlyphSmall = 132.0;
+
+  /// 200. Default slowly rotating decorative shape.
+  static const decorativeShape = 200.0;
 
   /// 220. Primary decorative shape on hero surfaces.
   static const heroGlyphLarge = 220.0;

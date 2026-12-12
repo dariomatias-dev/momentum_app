@@ -17,6 +17,9 @@ abstract final class AppDurations {
   /// 320 ms. Default fade and slide transitions.
   static const standard = Duration(milliseconds: 320);
 
+  /// 650 ms. One shape of the loading indicator's morph cycle.
+  static const morphStep = Duration(milliseconds: 650);
+
   /// 650 ms. One-shot celebration effects.
   static const burst = Duration(milliseconds: 650);
 

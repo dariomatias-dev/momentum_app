@@ -68,6 +68,9 @@ void main() {
       [40, 56, 64, 72, 96, 132, 220],
     );
     expect(AppSizes.badge, 32);
+    expect(AppSizes.minTouchTarget, 48);
+    expect(AppSizes.avatar, 48);
+    expect(AppSizes.decorativeShape, 200);
     expect(AppSizes.buttonMinWidth, 64);
     expect(AppSizes.buttonMinHeight, 44);
     expect(AppSizes.searchBarMinHeight, 52);
@@ -82,6 +85,7 @@ void main() {
     expect(AppDurations.reduced, const Duration(milliseconds: 120));
     expect(AppDurations.release, const Duration(milliseconds: 220));
     expect(AppDurations.standard, const Duration(milliseconds: 320));
+    expect(AppDurations.morphStep, const Duration(milliseconds: 650));
     expect(AppDurations.burst, const Duration(milliseconds: 650));
     expect(AppDurations.chartEntrance, const Duration(milliseconds: 1100));
     expect(AppDurations.loop, const Duration(milliseconds: 1600));
