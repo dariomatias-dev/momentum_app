@@ -1,0 +1,7 @@
+{
+  "@@locale": "en",
+  "appTitle": "Momentum",
+  "@appTitle": {
+    "description": "The app name, shown by the operating system. A brand name: not translated."
+  }
+}

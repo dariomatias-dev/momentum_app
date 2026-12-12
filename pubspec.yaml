@@ -81,4 +81,5 @@ dev_dependencies:
   flutter_native_splash: ^2.4.8
 
 flutter:
+  generate: true
   uses-material-design: true
