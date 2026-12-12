@@ -6,6 +6,7 @@
 library;
 
 export 'src/components/icon_label.dart';
+export 'src/components/shape_check.dart';
 export 'src/components/shapes/animated_shape.dart';
 export 'src/components/shapes/morphing_loading_indicator.dart';
 export 'src/components/shapes/shape_blob.dart';

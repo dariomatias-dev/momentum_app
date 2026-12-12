@@ -18,6 +18,9 @@ abstract final class AppSizes {
   /// 28. Icons of the FAB menu.
   static const iconXl = 28.0;
 
+  /// 28. Shaped checkbox of a task row.
+  static const checkbox = 28.0;
+
   /// 32. Shaped badge behind the icon of a toast.
   static const badge = 32.0;
 

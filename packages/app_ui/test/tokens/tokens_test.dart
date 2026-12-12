@@ -68,6 +68,7 @@ void main() {
       [40, 56, 64, 72, 96, 132, 220],
     );
     expect(AppSizes.iconXxs, 14);
+    expect(AppSizes.checkbox, 28);
     expect(AppSizes.badge, 32);
     expect(AppSizes.minTouchTarget, 48);
     expect(AppSizes.avatar, 48);
