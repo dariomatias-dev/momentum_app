@@ -12,6 +12,7 @@ export 'src/components/connected_button_group.dart';
 export 'src/components/editor_actions.dart';
 export 'src/components/fab_menu.dart';
 export 'src/components/fab_menu_item.dart';
+export 'src/components/hero_surface.dart';
 export 'src/components/icon_label.dart';
 export 'src/components/keyboard_focus.dart';
 export 'src/components/overflow_menu_button.dart';
