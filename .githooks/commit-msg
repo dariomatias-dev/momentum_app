@@ -1,0 +1,101 @@
+#!/usr/bin/env bash
+#
+# Enforces Conventional Commits (https://www.conventionalcommits.org).
+# Enabled with: git config core.hooksPath .githooks
+#
+# Written for bash 3.2, the version macOS ships, so it runs without extra
+# installs.
+
+commit_msg_file="$1"
+
+# Comment lines are git's own scissors and help text, never part of the
+# message.
+lines=()
+while IFS= read -r line || [[ -n "$line" ]]; do
+  [[ "$line" == '#'* ]] && continue
+  lines+=("$line")
+done < "$commit_msg_file"
+
+subject_line="${lines[0]-}"
+
+# type(optional-scope)!: subject
+pattern='^(build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)(\([a-z0-9_-]+\))?!?: .+$'
+# The subject is what `git log --oneline` and code hosts truncate, so it
+# gets the conventional 72. Body lines only need to stay readable in a
+# terminal, so they get 80.
+subject_limit=72
+body_limit=80
+
+if [[ "$subject_line" =~ ^Merge ]] || [[ "$subject_line" =~ ^Revert ]]; then
+  exit 0
+fi
+
+reject() {
+  echo "Commit message rejected: $1" >&2
+  echo "" >&2
+  shift
+  for detail in "$@"; do
+    echo "  $detail" >&2
+  done
+  echo "" >&2
+  echo "  Format:   <type>(<scope>): <subject>" >&2
+  echo "  Types:    build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test" >&2
+  echo "  Limits:   subject ${subject_limit}, body lines ${body_limit}" >&2
+  echo "  Example:  feat(tasks): add a due date field" >&2
+  exit 1
+}
+
+if ! [[ "$subject_line" =~ $pattern ]]; then
+  reject "does not follow Conventional Commits." "Got: $subject_line"
+fi
+
+if (( ${#subject_line} > subject_limit )); then
+  reject "subject is ${#subject_line} characters, over ${subject_limit}." \
+    "Got: $subject_line"
+fi
+
+# A subject is a title, not a sentence.
+if [[ "$subject_line" == *. ]]; then
+  reject "subject ends with a period." "Got: $subject_line"
+fi
+
+# Sentence, start, pascal and upper case all begin with a capital, so one
+# check covers them.
+description="${subject_line#*: }"
+if [[ "$description" =~ ^[A-Z] ]]; then
+  first="$(tr '[:upper:]' '[:lower:]' <<< "${description:0:1}")"
+  reject "subject starts with a capital letter." \
+    "Got: $subject_line" \
+    "Try: ${subject_line%%: *}: ${first}${description:1}"
+fi
+
+if (( ${#lines[@]} > 1 )) && [[ -n "${lines[1]}" ]]; then
+  reject "the subject and the body need a blank line between them." \
+    "Got: ${lines[1]}"
+fi
+
+in_code_fence=false
+index=0
+for line in "${lines[@]}"; do
+  index=$((index + 1))
+  (( index <= 2 )) && continue
+
+  if [[ "$line" == '```'* ]]; then
+    if "$in_code_fence"; then in_code_fence=false; else in_code_fence=true; fi
+    continue
+  fi
+  "$in_code_fence" && continue
+
+  # A URL and a trailer have no wrap point: wrapping them would break what
+  # they mean. `BREAKING CHANGE` is the one footer token allowed a space, and
+  # `<token> #value` is the second separator form.
+  [[ "$line" == *"://"* ]] && continue
+  [[ "$line" =~ ^(BREAKING[\ -]CHANGE|[A-Z][A-Za-z-]*)(:\ |\ \#) ]] && continue
+
+  if (( ${#line} > body_limit )); then
+    reject "body line ${index} is ${#line} characters, over ${body_limit}." \
+      "Got: $line"
+  fi
+done
+
+exit 0
