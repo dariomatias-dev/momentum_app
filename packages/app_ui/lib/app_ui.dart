@@ -14,6 +14,8 @@ export 'src/components/fab_menu.dart';
 export 'src/components/fab_menu_item.dart';
 export 'src/components/icon_label.dart';
 export 'src/components/keyboard_focus.dart';
+export 'src/components/overflow_menu_button.dart';
+export 'src/components/overflow_menu_item.dart';
 export 'src/components/page_keep_alive.dart';
 export 'src/components/picker_tile.dart';
 export 'src/components/shape_check.dart';
