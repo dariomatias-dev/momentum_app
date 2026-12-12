@@ -1,6 +1,9 @@
 /// Fixed sizes of icons and decorative glyphs, in logical pixels.
 abstract final class AppSizes {
-  /// 15. Icon inside a compact status pill.
+  /// 14. Icon inside a small status pill.
+  static const iconXxs = 14.0;
+
+  /// 15. Icon of dense inline metadata.
   static const iconXs = 15.0;
 
   /// 16. Icon inside a switch thumb.
