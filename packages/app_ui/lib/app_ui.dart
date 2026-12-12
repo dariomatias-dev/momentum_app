@@ -5,6 +5,7 @@
 /// providers.
 library;
 
+export 'src/components/app_switch.dart';
 export 'src/components/icon_label.dart';
 export 'src/components/shape_check.dart';
 export 'src/components/shapes/animated_shape.dart';
@@ -14,6 +15,7 @@ export 'src/components/shapes/shape_button.dart';
 export 'src/components/shapes/shape_icon.dart';
 export 'src/components/shapes/spinning_shape.dart';
 export 'src/components/status_pill.dart';
+export 'src/components/switch_tile.dart';
 export 'src/feedback/confirm_dialog.dart';
 export 'src/feedback/haptics.dart';
 export 'src/feedback/toast.dart';
