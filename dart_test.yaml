@@ -1,7 +1,8 @@
 tags:
   # Screenshot comparisons against committed images.
   golden:
-  # Comparisons against the reference images; rendered on macOS only.
+  # Comparisons against locally installed reference images; macOS only.
+  # scripts/verify.sh leaves them out; run them with `--tags parity`.
   parity:
   # Tests that take noticeably longer; still part of the full run.
   slow:

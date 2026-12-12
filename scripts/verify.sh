@@ -167,6 +167,14 @@ if ! "$check_app" && ! "$check_app_ui"; then
   exit 0
 fi
 
+# Lists the test files the gate runs in a package: every `*_test.dart` except
+# the parity ones, which need reference images only a prepared machine has.
+gate_test_files() {
+  [[ -d "$1/test" ]] || return 0
+  find "$1/test" -name '*_test.dart' -print0 \
+    | xargs -0 grep -L "@Tags(\['parity'\])" 2>/dev/null || true
+}
+
 # Runs formatting, analysis, tests and the coverage gate for one package.
 #
 #   $1  directory to run in, relative to the repo root
@@ -192,14 +200,16 @@ verify_package() {
     return
   fi
 
-  if [[ -z "$(find "$dir/test" -name '*_test.dart' -print -quit 2>/dev/null)" ]]; then
+  if [[ -z "$(gate_test_files "$dir")" ]]; then
     step "$name: no tests yet, test and coverage skipped"
     return
   fi
 
   step "$name: test"
   rm -rf "$dir/coverage"
-  (cd "$dir" && "${flutter[@]}" test --coverage)
+  # Parity tests compare against reference images that only exist on a
+  # prepared machine, so the gate leaves them out.
+  (cd "$dir" && "${flutter[@]}" test --coverage --exclude-tags parity)
 
   step "$name: coverage (minimum ${minimum}%)"
   "$script_dir/check_coverage.sh" "$dir/coverage/lcov.info" "$minimum"

@@ -1,0 +1,6 @@
+tags:
+  # Screenshot comparisons against committed images.
+  golden:
+  # Comparisons against locally installed reference images; macOS only.
+  # scripts/verify.sh leaves them out; run them with `--tags parity`.
+  parity:
