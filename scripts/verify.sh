@@ -121,6 +121,19 @@ MESSAGE
   exit 1
 fi
 
+# The golden comparator is duplicated because packages/app_ui cannot import
+# the app's tests; a copy that drifts would judge the two suites differently.
+readonly comparator=test/helpers/parity_comparator.dart
+readonly comparator_copy=packages/app_ui/test/helpers/parity_comparator.dart
+if [[ -f "$comparator" || -f "$comparator_copy" ]]; then
+  step "golden comparator copies"
+  if ! cmp -s "$comparator" "$comparator_copy"; then
+    echo "$comparator and $comparator_copy differ. Keep them identical." >&2
+    exit 1
+  fi
+  echo "Identical."
+fi
+
 changed_paths() {
   git status --porcelain -uall -- \
     lib test integration_test packages \
