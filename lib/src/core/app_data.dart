@@ -1,3 +1,6 @@
+import 'package:momentum/src/core/database/seeds/sample_data.dart';
+import 'package:momentum/src/core/services/clock/clock_provider.dart';
+import 'package:momentum/src/core/services/id_generator/id_generator_providers.dart';
 import 'package:momentum/src/features/habits/domain/entities/habit.dart';
 import 'package:momentum/src/features/habits/presentation/view_models/habits_view_model.dart';
 import 'package:momentum/src/features/settings/domain/entities/app_settings.dart';
@@ -34,3 +37,27 @@ AppSettings currentSettings(Ref ref) => ref.watch(settingsViewModelProvider);
 @riverpod
 TasksViewModel taskActions(Ref ref) =>
     ref.watch(tasksViewModelProvider.notifier);
+
+/// The intents on the settings, for any feature.
+@riverpod
+SettingsViewModel settingsActions(Ref ref) =>
+    ref.watch(settingsViewModelProvider.notifier);
+
+/// Adds the example data to what is there: the new tasks first, the new
+/// habits last.
+@Riverpod(keepAlive: true)
+void Function(SampleTexts texts) sampleLoader(Ref ref) => (texts) {
+  final sample = SampleData(
+    now: ref.read(clockProvider)(),
+    ids: ref.read(idGeneratorProvider),
+    texts: texts,
+  );
+  ref.read(tasksViewModelProvider.notifier).replaceAll([
+    ...sample.tasks(),
+    ...ref.read(tasksViewModelProvider),
+  ]);
+  ref.read(habitsViewModelProvider.notifier).replaceAll([
+    ...ref.read(habitsViewModelProvider),
+    ...sample.habits(),
+  ]);
+};

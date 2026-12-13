@@ -229,3 +229,112 @@ final class TaskActionsProvider
 }
 
 String _$taskActionsHash() => r'729bb62ea16c65b5eb29fb591d6381184d92a35b';
+
+/// The intents on the settings, for any feature.
+
+@ProviderFor(settingsActions)
+final settingsActionsProvider = SettingsActionsProvider._();
+
+/// The intents on the settings, for any feature.
+
+final class SettingsActionsProvider
+    extends
+        $FunctionalProvider<
+          SettingsViewModel,
+          SettingsViewModel,
+          SettingsViewModel
+        >
+    with $Provider<SettingsViewModel> {
+  /// The intents on the settings, for any feature.
+  SettingsActionsProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'settingsActionsProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$settingsActionsHash();
+
+  @$internal
+  @override
+  $ProviderElement<SettingsViewModel> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  SettingsViewModel create(Ref ref) {
+    return settingsActions(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(SettingsViewModel value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<SettingsViewModel>(value),
+    );
+  }
+}
+
+String _$settingsActionsHash() => r'2fd67c90a4f298849a346b2de484487d49cf782c';
+
+/// Adds the example data to what is there: the new tasks first, the new
+/// habits last.
+
+@ProviderFor(sampleLoader)
+final sampleLoaderProvider = SampleLoaderProvider._();
+
+/// Adds the example data to what is there: the new tasks first, the new
+/// habits last.
+
+final class SampleLoaderProvider
+    extends
+        $FunctionalProvider<
+          void Function(SampleTexts texts),
+          void Function(SampleTexts texts),
+          void Function(SampleTexts texts)
+        >
+    with $Provider<void Function(SampleTexts texts)> {
+  /// Adds the example data to what is there: the new tasks first, the new
+  /// habits last.
+  SampleLoaderProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'sampleLoaderProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$sampleLoaderHash();
+
+  @$internal
+  @override
+  $ProviderElement<void Function(SampleTexts texts)> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  void Function(SampleTexts texts) create(Ref ref) {
+    return sampleLoader(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(void Function(SampleTexts texts) value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<void Function(SampleTexts texts)>(
+        value,
+      ),
+    );
+  }
+}
+
+String _$sampleLoaderHash() => r'a456b3148d78e0a430019f3055abe3887dddc96a';

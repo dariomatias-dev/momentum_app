@@ -25,6 +25,9 @@ class TodayTasksSection extends ConsumerStatefulWidget {
 }
 
 class _TodayTasksSectionState extends ConsumerState<TodayTasksSection> {
+  static const _glyphSize = 24.0;
+  static const _glyphOpacity = 0.18;
+
   bool _showDone = false;
 
   Future<void> _reorder(List<Task> open) async {
@@ -38,12 +41,10 @@ class _TodayTasksSectionState extends ConsumerState<TodayTasksSection> {
       saveLabel: l10n.commonSaveOrder,
       items: open,
       label: (task) => task.title,
-      leading: (task) => ShapeIcon(
+      leading: (task) => ShapeBlob(
         shape: task.priority.shape,
-        color: scheme.secondaryContainer,
-        icon: task.category.icon,
-        iconColor: scheme.onSecondaryContainer,
-        size: AppSizes.badge,
+        color: task.priority.color(scheme).withValues(alpha: _glyphOpacity),
+        size: _glyphSize,
       ),
     );
     if (ordered != null) {
