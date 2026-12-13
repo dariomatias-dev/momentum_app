@@ -5,6 +5,7 @@ import 'package:momentum/src/features/settings/domain/entities/seed_palette.dart
 import 'package:momentum/src/features/settings/domain/entities/theme_preference.dart';
 import 'package:momentum/src/features/tasks/domain/entities/priority.dart';
 import 'package:momentum/src/features/tasks/domain/entities/task_category.dart';
+import 'package:momentum/src/features/today/domain/day_stage.dart';
 
 /// The name of a priority.
 extension PriorityLabel on Priority {
@@ -72,5 +73,18 @@ extension HomeDestinationLabel on HomeDestination {
     HomeDestination.tasks => l10n.shellTasksTab,
     HomeDestination.habits => l10n.shellHabitsTab,
     HomeDestination.stats => l10n.shellStatsTab,
+  };
+}
+
+/// What is said about a day.
+extension DayStageMessage on DayStage {
+  /// The words in the language of [l10n].
+  String message(AppLocalizations l10n) => switch (this) {
+    DayStage.nothingPlanned => l10n.todayStageNothingPlanned,
+    DayStage.notStarted => l10n.todayStageNotStarted,
+    DayStage.started => l10n.todayStageStarted,
+    DayStage.steady => l10n.todayStageSteady,
+    DayStage.closing => l10n.todayStageClosing,
+    DayStage.complete => l10n.todayStageComplete,
   };
 }

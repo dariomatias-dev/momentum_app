@@ -2,15 +2,21 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-// A literal handed to what shows or reads out text. An interpolation alone,
-// such as '$count', carries no words and is allowed.
+// A literal handed to what shows or reads out text.
 final _literal = RegExp(
-  r'''(\bText\(|\b(?:label|tooltip|semanticsLabel|hintText|labelText):)'''
-  r'''\s*(?:const\s+)?r?(['"])(?!\$(?:\w+|\{[^}]*\})\2)''',
+  r'''(?:\bText\(|\b(?:label|tooltip|semanticsLabel|hintText|labelText):)'''
+  r'''\s*(?:const\s+)?r?(['"])((?:(?!\1).)*)\1''',
 );
+final _interpolation = RegExp(r'\$(?:\w+|\{[^}]*\})');
+final _letter = RegExp(r'\p{L}', unicode: true);
 
+// Without words of its own, as in '$done/$total', there's nothing to translate.
 Iterable<String> _offences(String source) => _literal
     .allMatches(source)
+    .where(
+      (match) =>
+          match.group(2)!.replaceAll(_interpolation, '').contains(_letter),
+    )
     .map(
       (match) => 'line ${source.substring(0, match.start).split('\n').length}',
     );
@@ -50,6 +56,8 @@ void main() {
         Text(l10n.commonSave)
         Text('$count')
         Text('${task.title}')
+        Text('$done/$total')
+        Text('$percent%')
         report(context: 'Saving tasks')
       '''),
       isEmpty,
