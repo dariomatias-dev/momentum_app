@@ -28,7 +28,11 @@ Habit _habit(DateTime now) => Habit(
 
 void main() {
   Widget screen() => Scaffold(
-    body: TodayScreen(onNewTask: () {}, onNewHabit: () {}),
+    body: TodayScreen(
+      onNewTask: () {},
+      onNewHabit: () {},
+      habitBuilder: (habit) => Text(habit.name),
+    ),
   );
 
   Future<void> pump(

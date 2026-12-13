@@ -9,6 +9,7 @@ import 'package:momentum/l10n/app_localizations.dart';
 import 'package:momentum/src/core/app_data.dart';
 import 'package:momentum/src/core/database/seeds/sample_data.dart';
 import 'package:momentum/src/core/presentation/sample_texts.dart';
+import 'package:momentum/src/features/habits/presentation/widgets/habit_pebble.dart';
 import 'package:momentum/src/features/today/presentation/screens/today_screen.dart';
 
 import '../helpers/app_data_overrides.dart';
@@ -44,7 +45,11 @@ void main() {
     await pumpGolden(
       tester,
       Scaffold(
-        body: TodayScreen(onNewTask: () {}, onNewHabit: () {}),
+        body: TodayScreen(
+          onNewTask: () {},
+          onNewHabit: () {},
+          habitBuilder: (habit) => HabitPebble(habit: habit, onOpen: () {}),
+        ),
       ),
       theme: AppTheme.build(
         AppTheme.scheme(const Color(0xFF0B57D0), brightness),

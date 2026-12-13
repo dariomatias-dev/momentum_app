@@ -17,6 +17,7 @@ import 'package:momentum/src/core/shell/widgets/home_shell/rail_create_button.da
 import 'package:momentum/src/core/shell/widgets/home_shell/sheet_warm_up.dart';
 import 'package:momentum/src/features/habits/presentation/screens/habits_screen.dart';
 import 'package:momentum/src/features/habits/presentation/widgets/habit_editor/habit_editor_sheet.dart';
+import 'package:momentum/src/features/habits/presentation/widgets/habit_pebble.dart';
 import 'package:momentum/src/features/tasks/presentation/screens/tasks_screen.dart';
 import 'package:momentum/src/features/tasks/presentation/widgets/task_editor/task_editor_sheet.dart';
 import 'package:momentum/src/features/today/presentation/screens/today_screen.dart';
@@ -65,17 +66,20 @@ class _HomeShellState extends ConsumerState<HomeShell> {
       widget.onNewTask ?? () => unawaited(showTaskEditor(context));
   late final VoidCallback _newHabit =
       widget.onNewHabit ?? () => unawaited(showHabitEditor(context));
+  void _openHabit(String id) =>
+      unawaited(HabitDetailNavigator.openHabit(context, id));
   // Kept, so rebuilding the shell doesn't rebuild the pages.
   late final List<Widget> _screens =
       widget.pages ??
       [
-        TodayScreen(onNewTask: _newTask, onNewHabit: _newHabit),
-        TasksScreen(onNewTask: _newTask),
-        HabitsScreen(
+        TodayScreen(
+          onNewTask: _newTask,
           onNewHabit: _newHabit,
-          onOpenHabit: (id) =>
-              unawaited(HabitDetailNavigator.openHabit(context, id)),
+          habitBuilder: (habit) =>
+              HabitPebble(habit: habit, onOpen: () => _openHabit(habit.id)),
         ),
+        TasksScreen(onNewTask: _newTask),
+        HabitsScreen(onNewHabit: _newHabit, onOpenHabit: _openHabit),
         const PagePlaceholder(destination: HomeDestination.stats),
       ];
   late int _index = ref.read(homeTabProvider).index;

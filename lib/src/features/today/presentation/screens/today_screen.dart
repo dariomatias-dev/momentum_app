@@ -21,9 +21,9 @@ class TodayScreen extends ConsumerWidget {
   const new({
     required this.onNewTask,
     required this.onNewHabit,
+    required this.habitBuilder,
     super.key,
     this.taskBuilder = _taskRow,
-    this.habitBuilder = _habitName,
   });
 
   /// Starts a new task.
@@ -39,13 +39,6 @@ class TodayScreen extends ConsumerWidget {
   final Widget Function(Habit habit) habitBuilder;
 
   static Widget _taskRow(Task task) => TaskTile(task: task);
-
-  static Widget _habitName(Habit habit) => Card(
-    child: Padding(
-      padding: const EdgeInsets.all(AppSpacing.md),
-      child: Center(child: Text(habit.name)),
-    ),
-  );
 
   static const _overviewFlex = 5;
   static const _tasksFlex = 6;
