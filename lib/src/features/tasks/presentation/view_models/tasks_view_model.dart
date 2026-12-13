@@ -3,6 +3,7 @@ import 'package:momentum/src/core/errors/error_providers.dart';
 import 'package:momentum/src/core/services/clock/clock_provider.dart';
 import 'package:momentum/src/core/services/id_generator/id_generator_providers.dart';
 import 'package:momentum/src/core/utils/dates.dart';
+import 'package:momentum/src/core/utils/write_queue.dart';
 import 'package:momentum/src/features/tasks/data/providers/task_data_providers.dart';
 import 'package:momentum/src/features/tasks/domain/entities/task.dart';
 import 'package:momentum/src/features/tasks/domain/rules/recurrence_rules.dart';
@@ -17,7 +18,7 @@ part 'tasks_view_model.g.dart';
 /// never waits for the database.
 @Riverpod(keepAlive: true)
 class TasksViewModel extends _$TasksViewModel {
-  Future<void> _pending = Future.value();
+  late final _writes = WriteQueue(ref.read(errorReporterProvider));
 
   @override
   List<Task> build() => const [];
@@ -30,7 +31,7 @@ class TasksViewModel extends _$TasksViewModel {
 
   /// Completes when everything changed so far has been written.
   @visibleForTesting
-  Future<void> flush() => _pending;
+  Future<void> flush() => _writes.done;
 
   /// The task with [id], if there is one.
   Task? byId(String id) {
@@ -167,16 +168,6 @@ class TasksViewModel extends _$TasksViewModel {
     });
   }
 
-  // One write at a time, in the order of the intents; a failure is reported
-  // and doesn't stop the ones after it.
-  void _write(Future<void> Function() write) {
-    final reporter = ref.read(errorReporterProvider);
-    _pending = _pending.then((_) async {
-      try {
-        await write();
-      } on Object catch (error, stackTrace) {
-        reporter.report(error, stackTrace, context: 'Saving tasks');
-      }
-    });
-  }
+  void _write(Future<void> Function() write) =>
+      _writes.add(write, context: 'Saving tasks');
 }

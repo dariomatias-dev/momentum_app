@@ -53,7 +53,7 @@ final class TasksViewModelProvider
   }
 }
 
-String _$tasksViewModelHash() => r'e13cd7ceffeabed076503a8d003f9b135a8e36b2';
+String _$tasksViewModelHash() => r'1ce18b5390984d9a4f921f4a7e0e4abde9b78387';
 
 /// The tasks, newest first.
 ///
