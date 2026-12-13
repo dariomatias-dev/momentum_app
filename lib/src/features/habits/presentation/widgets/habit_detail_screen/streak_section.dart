@@ -1,0 +1,88 @@
+import 'package:app_ui/app_ui.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:momentum/src/core/presentation/date_labels.dart';
+import 'package:momentum/src/core/presentation/l10n_extensions.dart';
+import 'package:momentum/src/features/habits/domain/entities/habit.dart';
+import 'package:momentum/src/features/habits/presentation/view_models/habit_detail_stats.dart';
+import 'package:momentum/src/features/habits/presentation/widgets/habit_glyph.dart';
+
+/// Avatar, schedule and the current streak, the first thing on the page.
+class StreakSection extends StatelessWidget {
+  /// The card of [habit].
+  const new({required this.habit, required this.stats, super.key});
+
+  /// The habit.
+  final Habit habit;
+
+  /// Its numbers.
+  final HabitDetailStats stats;
+
+  static const _lineHeight = 1.1;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final text = Theme.of(context).textTheme;
+    final l10n = context.l10n;
+    final schedule = l10n.habitSchedule(habit.weekdays);
+    final reminder = habit.reminder;
+    final current = stats.currentStreak;
+
+    return Card(
+      color: scheme.card,
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.lg),
+        child: Row(
+          children: [
+            HabitGlyph(
+              habit: habit,
+              day: stats.today,
+              size: AppSizes.glyphXxl,
+              heroTag: 'habit-${habit.id}',
+            ),
+            const SizedBox(width: AppSpacing.lg),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    reminder == null
+                        ? schedule
+                        : '$schedule · ${clockLabel(reminder)}',
+                    style: text.labelLarge!.copyWith(color: scheme.onSurface),
+                  ),
+                  const SizedBox(height: AppSpacing.xs),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      AnimatedNumber(
+                        value: current,
+                        style: text.displayMedium!.emphasized.copyWith(
+                          color: scheme.onSurface,
+                          height: 1,
+                        ),
+                      ),
+                      const SizedBox(width: AppSpacing.xsPlus),
+                      Padding(
+                        padding: const EdgeInsets.only(
+                          bottom: AppSpacing.xsPlus,
+                        ),
+                        child: Text(
+                          l10n.habitStreakLabel(current),
+                          style: text.labelLarge!.copyWith(
+                            color: scheme.onSurface,
+                            height: _lineHeight,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

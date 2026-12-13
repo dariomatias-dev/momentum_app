@@ -1535,5 +1535,32 @@
         "type": "int"
       }
     }
+  },
+  "habitDayDone": "{day}, done",
+  "@habitDayDone": {
+    "description": "A done day of the history, for screen readers.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "habitDaySkipped": "{day}, day off",
+  "@habitDaySkipped": {
+    "description": "A day off of the history, for screen readers.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "habitDayOpen": "{day}, not done",
+  "@habitDayOpen": {
+    "description": "A day not done of the history, for screen readers.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
   }
 }

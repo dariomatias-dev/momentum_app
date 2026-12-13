@@ -1134,4 +1134,19 @@ class AppLocalizationsPt extends AppLocalizations {
   String habitIconOption(int number) {
     return 'Ícone $number';
   }
+
+  @override
+  String habitDayDone(String day) {
+    return '$day, concluído';
+  }
+
+  @override
+  String habitDaySkipped(String day) {
+    return '$day, folga';
+  }
+
+  @override
+  String habitDayOpen(String day) {
+    return '$day, não concluído';
+  }
 }

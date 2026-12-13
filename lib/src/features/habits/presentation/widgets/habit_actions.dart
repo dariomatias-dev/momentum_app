@@ -1,9 +1,11 @@
 import 'package:app_ui/app_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:momentum/src/core/presentation/date_labels.dart';
 import 'package:momentum/src/core/presentation/l10n_extensions.dart';
 import 'package:momentum/src/core/presentation/model_visuals.dart';
 import 'package:momentum/src/core/services/clock/clock_provider.dart';
+import 'package:momentum/src/core/utils/dates.dart';
 import 'package:momentum/src/features/habits/domain/entities/habit.dart';
 import 'package:momentum/src/features/habits/presentation/view_models/habits_view_model.dart';
 import 'package:momentum/src/features/stats/domain/insights/habit_insights.dart';
@@ -51,17 +53,46 @@ void toggleHabitToday(BuildContext context, WidgetRef ref, Habit habit) {
   );
 }
 
-/// Takes today off, or brings it back.
-void toggleHabitDayOff(BuildContext context, WidgetRef ref, Habit habit) {
+/// Takes [day] off, today unless given another, or brings it back.
+void toggleHabitDayOff(
+  BuildContext context,
+  WidgetRef ref,
+  Habit habit, [
+  DateTime? day,
+]) {
   final habits = ref.read(habitsViewModelProvider.notifier);
-  final off = !habit.isSkippedOn(ref.read(clockProvider)());
+  final off = !habit.isSkippedOn(day ?? ref.read(clockProvider)());
   final l10n = context.l10n;
-  off ? habits.skip(habit.id) : habits.unskip(habit.id);
+  off ? habits.skip(habit.id, day) : habits.unskip(habit.id, day);
   context.haptic(HapticKind.selection);
   AppToast.show(
     context,
     off ? l10n.habitDayOffMarked : l10n.habitDayOffRemoved,
     icon: off ? Icons.beach_access_rounded : Icons.event_available_rounded,
+    actionLabel: l10n.commonUndo,
+    onAction: () => _putBack(habits, habit),
+  );
+}
+
+/// Checks or unchecks a [day] of the history.
+void toggleHabitDay(
+  BuildContext context,
+  WidgetRef ref,
+  Habit habit,
+  DateTime day,
+) {
+  final habits = ref.read(habitsViewModelProvider.notifier);
+  final l10n = context.l10n;
+  final done = habits.toggleDay(habit.id, day);
+  context.haptic(done ? HapticKind.medium : HapticKind.selection);
+  final label = Dates.sameDay(day, ref.read(clockProvider)())
+      ? l10n.dayToday
+      : l10n.dayMonth(day);
+  AppToast.show(
+    context,
+    done ? l10n.habitDayChecked(label) : l10n.habitDayUnchecked(label),
+    icon: done ? Icons.event_available_rounded : Icons.event_busy_rounded,
+    tone: done ? ToastTone.success : ToastTone.neutral,
     actionLabel: l10n.commonUndo,
     onAction: () => _putBack(habits, habit),
   );

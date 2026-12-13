@@ -1079,4 +1079,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String habitIconOption(int number) {
     return '图标 $number';
   }
+
+  @override
+  String habitDayDone(String day) {
+    return '$day，已完成';
+  }
+
+  @override
+  String habitDaySkipped(String day) {
+    return '$day，休息';
+  }
+
+  @override
+  String habitDayOpen(String day) {
+    return '$day，未完成';
+  }
 }

@@ -310,5 +310,8 @@
   "habitReminderDays": "En los días marcados",
   "habitReminderNone": "Sin recordatorio",
   "habitReminderClear": "Quitar recordatorio",
-  "habitIconOption": "Icono {number}"
+  "habitIconOption": "Icono {number}",
+  "habitDayDone": "{day}, hecho",
+  "habitDaySkipped": "{day}, descanso",
+  "habitDayOpen": "{day}, sin hacer"
 }

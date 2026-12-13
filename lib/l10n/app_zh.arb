@@ -310,5 +310,8 @@
   "habitReminderDays": "在所选日期",
   "habitReminderNone": "无提醒",
   "habitReminderClear": "移除提醒",
-  "habitIconOption": "图标 {number}"
+  "habitIconOption": "图标 {number}",
+  "habitDayDone": "{day}，已完成",
+  "habitDaySkipped": "{day}，休息",
+  "habitDayOpen": "{day}，未完成"
 }

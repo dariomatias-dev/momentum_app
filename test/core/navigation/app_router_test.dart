@@ -11,6 +11,7 @@ import 'package:momentum/src/core/navigation/navigators/settings_navigator.dart'
 import 'package:momentum/src/core/shell/home_shell.dart';
 import 'package:momentum/src/features/habits/data/providers/habit_data_providers.dart';
 import 'package:momentum/src/features/habits/domain/entities/habit.dart';
+import 'package:momentum/src/features/habits/presentation/screens/habit_detail_screen.dart';
 import 'package:momentum/src/features/tasks/data/providers/task_data_providers.dart';
 
 import '../../helpers/fake_habit_repository.dart';
@@ -59,7 +60,7 @@ void main() {
     expect(find.byKey(SettingsRoute.screenKey), findsOneWidget);
 
     await go(tester, '/habits/abc');
-    expect(find.byKey(HabitDetailRoute.screenKey), findsOneWidget);
+    expect(find.byType(HabitDetailScreen), findsOneWidget);
   });
 
   testWidgets('a missing habit or an unknown address goes home', (
@@ -72,7 +73,7 @@ void main() {
       await go(tester, location);
 
       expect(find.byType(HomeShell), findsOneWidget);
-      expect(find.byKey(HabitDetailRoute.screenKey), findsNothing);
+      expect(find.byType(HabitDetailScreen), findsNothing);
     }
   });
 
@@ -91,7 +92,7 @@ void main() {
 
     unawaited(HabitDetailNavigator.openHabit(home(tester), 'abc'));
     await tester.pumpAndSettle();
-    expect(find.byKey(HabitDetailRoute.screenKey), findsOneWidget);
+    expect(find.byType(HabitDetailScreen), findsOneWidget);
   });
 
   testWidgets('the header button opens the settings', (tester) async {

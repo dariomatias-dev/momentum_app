@@ -1967,6 +1967,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Icon {number}'**
   String habitIconOption(int number);
+
+  /// A done day of the history, for screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}, done'**
+  String habitDayDone(String day);
+
+  /// A day off of the history, for screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}, day off'**
+  String habitDaySkipped(String day);
+
+  /// A day not done of the history, for screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}, not done'**
+  String habitDayOpen(String day);
 }
 
 class _AppLocalizationsDelegate

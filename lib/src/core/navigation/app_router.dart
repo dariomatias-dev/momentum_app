@@ -6,6 +6,7 @@ import 'package:momentum/src/core/app_data.dart';
 import 'package:momentum/src/core/presentation/l10n_extensions.dart';
 import 'package:momentum/src/core/shell/home_shell.dart';
 import 'package:momentum/src/features/achievements/presentation/widgets/achievement_watcher.dart';
+import 'package:momentum/src/features/habits/presentation/screens/habit_detail_screen.dart';
 import 'package:momentum/src/features/habits/presentation/view_models/habits_view_model.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -60,9 +61,6 @@ class HabitDetailRoute extends GoRouteData with $HabitDetailRoute {
   /// The habit shown.
   final String id;
 
-  /// Identifies the screen.
-  static const ValueKey<String> screenKey = ValueKey('habit');
-
   // A link may arrive before the habits have been read.
   @override
   Future<String?> redirect(BuildContext context, GoRouterState state) async {
@@ -74,5 +72,5 @@ class HabitDetailRoute extends GoRouteData with $HabitDetailRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) =>
-      const Scaffold(key: screenKey);
+      HabitDetailScreen(habitId: id);
 }

@@ -310,5 +310,8 @@
   "habitReminderDays": "Nos dias marcados",
   "habitReminderNone": "Sem lembrete",
   "habitReminderClear": "Remover lembrete",
-  "habitIconOption": "Ícone {number}"
+  "habitIconOption": "Ícone {number}",
+  "habitDayDone": "{day}, concluído",
+  "habitDaySkipped": "{day}, folga",
+  "habitDayOpen": "{day}, não concluído"
 }

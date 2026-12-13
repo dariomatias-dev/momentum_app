@@ -38,24 +38,24 @@ extension DateLabels on AppLocalizations {
     weekdayLetterSunday,
   ][weekday - 1];
 
+  /// The abbreviated name of [month], from 1 to 12.
+  String monthShort(int month) => [
+    monthShortJanuary,
+    monthShortFebruary,
+    monthShortMarch,
+    monthShortApril,
+    monthShortMay,
+    monthShortJune,
+    monthShortJuly,
+    monthShortAugust,
+    monthShortSeptember,
+    monthShortOctober,
+    monthShortNovember,
+    monthShortDecember,
+  ][month - 1];
+
   /// [day] with its abbreviated month, as in "12 Nov".
-  String dayMonth(DateTime day) => dateDayMonth(
-    day.day,
-    [
-      monthShortJanuary,
-      monthShortFebruary,
-      monthShortMarch,
-      monthShortApril,
-      monthShortMay,
-      monthShortJune,
-      monthShortJuly,
-      monthShortAugust,
-      monthShortSeptember,
-      monthShortOctober,
-      monthShortNovember,
-      monthShortDecember,
-    ][day.month - 1],
-  );
+  String dayMonth(DateTime day) => dateDayMonth(day.day, monthShort(day.month));
 
   /// [day] in full, for the head of the day.
   String heroDate(DateTime day) =>
