@@ -4,7 +4,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:momentum/src/core/app_data.dart';
 import 'package:momentum/src/core/utils/dates.dart';
+import 'package:momentum/src/features/tasks/domain/entities/priority.dart';
 import 'package:momentum/src/features/tasks/domain/entities/task.dart';
+import 'package:momentum/src/features/tasks/domain/entities/task_category.dart';
 import 'package:momentum/src/features/tasks/presentation/widgets/task_editor/task_editor_sheet.dart';
 
 import '../../../../../helpers/app_data_overrides.dart';
@@ -66,6 +68,26 @@ void main() {
     expect(container.read(allTasksProvider).single.notes, 'soon');
     expect(find.byType(TaskEditorSheet), findsNothing);
     expect(find.text('Task added for today'), findsOneWidget);
+    await settleToast(tester);
+  });
+
+  testWidgets('saves the priority and category chosen', (tester) async {
+    final container = await open(tester);
+    await tester.enterText(title(), 'call');
+    await tester.pump();
+
+    await tester.tap(find.text('Urgent'));
+    await tester.tap(find.text('Work'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Add'));
+    await tester.tap(find.text('Add'));
+    await tester.pumpAndSettle();
+
+    final saved = container.read(allTasksProvider).single;
+    expect(
+      (saved.priority, saved.category),
+      (Priority.urgent, TaskCategory.work),
+    );
     await settleToast(tester);
   });
 

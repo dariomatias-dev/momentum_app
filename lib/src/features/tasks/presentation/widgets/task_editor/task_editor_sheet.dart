@@ -8,7 +8,9 @@ import 'package:momentum/src/core/presentation/l10n_extensions.dart';
 import 'package:momentum/src/core/services/clock/clock_provider.dart';
 import 'package:momentum/src/features/tasks/domain/entities/task.dart';
 import 'package:momentum/src/features/tasks/presentation/view_models/task_editor_view_model.dart';
+import 'package:momentum/src/features/tasks/presentation/widgets/task_editor/category_field.dart';
 import 'package:momentum/src/features/tasks/presentation/widgets/task_editor/notes_field.dart';
+import 'package:momentum/src/features/tasks/presentation/widgets/task_editor/priority_field.dart';
 import 'package:momentum/src/features/tasks/presentation/widgets/task_editor/title_field.dart';
 
 /// Opens the editor of [task], or of a new task, as a sheet.
@@ -120,6 +122,14 @@ class TaskEditorSheet extends ConsumerWidget {
                 onSubmitted: () => _save(context, ref),
               ),
               NotesField(initial: draft.notes, onChanged: editor.setNotes),
+              PriorityField(
+                selected: draft.priority,
+                onChanged: editor.setPriority,
+              ),
+              CategoryField(
+                selected: draft.category,
+                onChanged: editor.setCategory,
+              ),
               const SizedBox(height: AppSpacing.xl),
               EditorActions(
                 primaryLabel: editing == null
