@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 #
-# Fails when the localized ARB files disagree on which keys they carry.
+# Fails when the localized ARB files disagree on which keys they carry, or
+# a key of the template has no description.
 #
 # Every user-facing string ships in all four languages, and nothing else
 # enforces that: gen-l10n falls back to the template for a missing key and
@@ -59,9 +60,29 @@ for file in "$arb_dir"/app_*.arb; do
   fi
 done
 
+# A translator only has the description to go by, and it lives in the template.
+# The blocks are read at their two-space indentation, as written by the tools
+# that format ARB files.
+undescribed="$(comm -23 <(echo "$expected") <(awk '
+  /^  "@[^@"]+"[ ]*:/ {
+    key = $0
+    sub(/^  "@/, "", key)
+    sub(/".*/, "", key)
+  }
+  /^  "[^@]/ { key = "" }
+  key != "" && /"description"[ ]*:[ ]*"[^"]/ { print key }
+' "$template" | sort -u))"
+
+if [[ -n "$undescribed" ]]; then
+  status=1
+  echo "$template" >&2
+  sed 's/^/  without a description: /' <<< "$undescribed" >&2
+fi
+
 if (( status != 0 )); then
   echo "" >&2
-  echo "Every string ships in English, Spanish, Portuguese and Chinese. Add" >&2
+  echo "Every string ships in English, Spanish, Portuguese and Chinese, and" >&2
+  echo "is described in the template. Add" >&2
   echo "what is listed above, then run 'fvm flutter gen-l10n'." >&2
   exit 1
 fi
