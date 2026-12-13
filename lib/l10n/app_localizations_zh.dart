@@ -726,4 +726,16 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get commonRestored => '已恢复';
+
+  @override
+  String get commonDiscardTitle => '放弃更改？';
+
+  @override
+  String get commonDiscardMessage => '你输入的内容将不会保存。';
+
+  @override
+  String get commonDiscard => '放弃';
+
+  @override
+  String get commonKeepEditing => '继续编辑';
 }

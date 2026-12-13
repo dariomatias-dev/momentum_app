@@ -995,5 +995,21 @@
   "commonRestored": "Restored",
   "@commonRestored": {
     "description": "Said after undoing a deletion."
+  },
+  "commonDiscardTitle": "Discard changes?",
+  "@commonDiscardTitle": {
+    "description": "Asks whether to lose unsaved edits."
+  },
+  "commonDiscardMessage": "What you typed will not be saved.",
+  "@commonDiscardMessage": {
+    "description": "What discarding means."
+  },
+  "commonDiscard": "Discard",
+  "@commonDiscard": {
+    "description": "Button that throws the edits away."
+  },
+  "commonKeepEditing": "Keep editing",
+  "@commonKeepEditing": {
+    "description": "Button that goes back to editing."
   }
 }

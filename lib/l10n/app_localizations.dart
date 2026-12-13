@@ -1385,6 +1385,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Restored'**
   String get commonRestored;
+
+  /// Asks whether to lose unsaved edits.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard changes?'**
+  String get commonDiscardTitle;
+
+  /// What discarding means.
+  ///
+  /// In en, this message translates to:
+  /// **'What you typed will not be saved.'**
+  String get commonDiscardMessage;
+
+  /// Button that throws the edits away.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get commonDiscard;
+
+  /// Button that goes back to editing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get commonKeepEditing;
 }
 
 class _AppLocalizationsDelegate

@@ -213,5 +213,9 @@
   "taskEditorAddItem": "Añadir elemento",
   "taskEditorRemoveItem": "Quitar elemento",
   "taskDuePattern": "EEE, d 'de' MMM",
-  "commonRestored": "Restaurado"
+  "commonRestored": "Restaurado",
+  "commonDiscardTitle": "¿Descartar cambios?",
+  "commonDiscardMessage": "Lo que escribiste no se guardará.",
+  "commonDiscard": "Descartar",
+  "commonKeepEditing": "Seguir editando"
 }

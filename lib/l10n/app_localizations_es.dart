@@ -739,4 +739,16 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get commonRestored => 'Restaurado';
+
+  @override
+  String get commonDiscardTitle => '¿Descartar cambios?';
+
+  @override
+  String get commonDiscardMessage => 'Lo que escribiste no se guardará.';
+
+  @override
+  String get commonDiscard => 'Descartar';
+
+  @override
+  String get commonKeepEditing => 'Seguir editando';
 }
