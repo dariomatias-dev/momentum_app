@@ -1330,4 +1330,201 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get settingsThemeTitle => 'Tema';
+
+  @override
+  String get settingsAccentTitle => 'Color de acento';
+
+  @override
+  String settingsColorOption(String color) {
+    return 'Color $color';
+  }
+
+  @override
+  String get settingsPaletteStyle => 'Estilo de la paleta';
+
+  @override
+  String get settingsSystemColors => 'Colores del sistema';
+
+  @override
+  String get settingsSystemColorsHint =>
+      'Usa el fondo de pantalla (Android 12+) si está disponible';
+
+  @override
+  String get settingsMotionTitle => 'Movimiento y tacto';
+
+  @override
+  String get settingsReduceMotion => 'Reducir animaciones';
+
+  @override
+  String get settingsReduceMotionHint =>
+      'Cambia rebotes y transformaciones por cambios directos';
+
+  @override
+  String get settingsHaptics => 'Respuesta háptica';
+
+  @override
+  String get settingsHapticsHint => 'Vibraciones sutiles al completar';
+
+  @override
+  String get settingsNotificationsTitle => 'Notificaciones';
+
+  @override
+  String get settingsReminders => 'Recordatorios';
+
+  @override
+  String get settingsRemindersHint =>
+      'Avisos de hábitos y tareas a las horas elegidas';
+
+  @override
+  String get settingsWeeklySummary => 'Resumen semanal';
+
+  @override
+  String get settingsWeeklySummaryHint => 'Domingos a las 19:00, con tu semana';
+
+  @override
+  String get settingsNotificationsBlocked =>
+      'Notificaciones bloqueadas en el sistema';
+
+  @override
+  String get settingsNotificationsOpenSettings =>
+      'Los recordatorios no aparecerán. Toca para abrir los ajustes.';
+
+  @override
+  String get settingsNotificationsAllow =>
+      'Los recordatorios no aparecerán. Toca para permitir.';
+
+  @override
+  String get settingsBackupTitle => 'Copia de seguridad';
+
+  @override
+  String get settingsExport => 'Exportar copia';
+
+  @override
+  String get settingsExportHint => 'Guarda tareas y hábitos en un archivo JSON';
+
+  @override
+  String get settingsImport => 'Importar copia';
+
+  @override
+  String get settingsImportHint =>
+      'Sustituye los datos actuales por los del archivo';
+
+  @override
+  String get settingsDataTitle => 'Datos';
+
+  @override
+  String get settingsSample => 'Cargar datos de ejemplo';
+
+  @override
+  String get settingsSampleHint => 'Añade tareas y hábitos con historial';
+
+  @override
+  String get settingsSampleAdded => 'Datos de ejemplo añadidos';
+
+  @override
+  String get settingsErase => 'Borrar todos los datos';
+
+  @override
+  String get settingsEraseHint => 'Elimina tareas, hábitos e historial';
+
+  @override
+  String get settingsEraseTitle => '¿Borrar todos los datos?';
+
+  @override
+  String get settingsEraseMessage =>
+      'Todo se elimina de este dispositivo. No se puede deshacer.';
+
+  @override
+  String get settingsEraseConfirm => 'Borrar todo';
+
+  @override
+  String get settingsErased => 'Se borraron todos los datos';
+
+  @override
+  String settingsTasksCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tareas',
+      one: '$count tarea',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String settingsHabitsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hábitos',
+      one: '$count hábito',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String settingsHabitsHistoryCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hábitos y su historial',
+      one: '$count hábito y su historial',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get backupSaved => 'Copia guardada';
+
+  @override
+  String get backupSaveFailed => 'No se pudo guardar la copia';
+
+  @override
+  String get backupOpenFailed => 'No se pudo abrir el archivo';
+
+  @override
+  String get backupSaveDialogTitle => 'Guardar copia';
+
+  @override
+  String get backupOpenDialogTitle => 'Abrir copia';
+
+  @override
+  String get backupRestoreTitle => '¿Restaurar la copia?';
+
+  @override
+  String backupRestoreMessage(String date) {
+    return 'La copia del $date sustituye los datos actuales.';
+  }
+
+  @override
+  String get backupRestore => 'Restaurar';
+
+  @override
+  String get backupRestored => 'Copia restaurada';
+
+  @override
+  String get backupErrorNotMomentum =>
+      'El archivo no es una copia de Momentum.';
+
+  @override
+  String get backupErrorVersion =>
+      'Copia creada por una versión más nueva de la app.';
+
+  @override
+  String get backupErrorMalformed =>
+      'El archivo está dañado o no es un JSON válido.';
+
+  @override
+  String get backupErrorTooLarge => 'El archivo supera los 10 MB.';
+
+  @override
+  String settingsVersion(String version) {
+    return 'Momentum $version';
+  }
+
+  @override
+  String get settingsDataLocal => 'Datos guardados solo en este dispositivo';
 }

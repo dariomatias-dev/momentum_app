@@ -1263,4 +1263,172 @@ class AppLocalizationsZh extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get settingsThemeTitle => '主题';
+
+  @override
+  String get settingsAccentTitle => '强调色';
+
+  @override
+  String settingsColorOption(String color) {
+    return '$color色';
+  }
+
+  @override
+  String get settingsPaletteStyle => '配色风格';
+
+  @override
+  String get settingsSystemColors => '系统颜色';
+
+  @override
+  String get settingsSystemColorsHint => '使用壁纸颜色（Android 12+，如可用）';
+
+  @override
+  String get settingsMotionTitle => '动效与触感';
+
+  @override
+  String get settingsReduceMotion => '减少动画';
+
+  @override
+  String get settingsReduceMotionHint => '用直接切换代替弹性和形状变换';
+
+  @override
+  String get settingsHaptics => '触感反馈';
+
+  @override
+  String get settingsHapticsHint => '完成项目时轻微振动';
+
+  @override
+  String get settingsNotificationsTitle => '通知';
+
+  @override
+  String get settingsReminders => '提醒';
+
+  @override
+  String get settingsRemindersHint => '在设定时间提醒习惯和任务';
+
+  @override
+  String get settingsWeeklySummary => '每周总结';
+
+  @override
+  String get settingsWeeklySummaryHint => '每周日 19:00 回顾本周';
+
+  @override
+  String get settingsNotificationsBlocked => '系统已阻止通知';
+
+  @override
+  String get settingsNotificationsOpenSettings => '提醒不会显示。点按打开系统设置。';
+
+  @override
+  String get settingsNotificationsAllow => '提醒不会显示。点按授权。';
+
+  @override
+  String get settingsBackupTitle => '备份';
+
+  @override
+  String get settingsExport => '导出备份';
+
+  @override
+  String get settingsExportHint => '将任务和习惯保存为 JSON 文件';
+
+  @override
+  String get settingsImport => '导入备份';
+
+  @override
+  String get settingsImportHint => '用文件中的数据替换当前数据';
+
+  @override
+  String get settingsDataTitle => '数据';
+
+  @override
+  String get settingsSample => '载入示例数据';
+
+  @override
+  String get settingsSampleHint => '添加带历史记录的任务和习惯';
+
+  @override
+  String get settingsSampleAdded => '已添加示例数据';
+
+  @override
+  String get settingsErase => '清除所有数据';
+
+  @override
+  String get settingsEraseHint => '删除任务、习惯和历史记录';
+
+  @override
+  String get settingsEraseTitle => '清除所有数据？';
+
+  @override
+  String get settingsEraseMessage => '此设备上的所有内容都将删除，且无法撤销。';
+
+  @override
+  String get settingsEraseConfirm => '全部清除';
+
+  @override
+  String get settingsErased => '已清除所有数据';
+
+  @override
+  String settingsTasksCount(int count) {
+    return '$count 个任务';
+  }
+
+  @override
+  String settingsHabitsCount(int count) {
+    return '$count 个习惯';
+  }
+
+  @override
+  String settingsHabitsHistoryCount(int count) {
+    return '$count 个习惯及历史记录';
+  }
+
+  @override
+  String get backupSaved => '备份已保存';
+
+  @override
+  String get backupSaveFailed => '无法保存备份';
+
+  @override
+  String get backupOpenFailed => '无法打开文件';
+
+  @override
+  String get backupSaveDialogTitle => '保存备份';
+
+  @override
+  String get backupOpenDialogTitle => '打开备份';
+
+  @override
+  String get backupRestoreTitle => '恢复备份？';
+
+  @override
+  String backupRestoreMessage(String date) {
+    return '$date 的备份将替换当前数据。';
+  }
+
+  @override
+  String get backupRestore => '恢复';
+
+  @override
+  String get backupRestored => '备份已恢复';
+
+  @override
+  String get backupErrorNotMomentum => '该文件不是 Momentum 备份。';
+
+  @override
+  String get backupErrorVersion => '备份由更新版本的应用创建。';
+
+  @override
+  String get backupErrorMalformed => '文件已损坏或不是有效的 JSON。';
+
+  @override
+  String get backupErrorTooLarge => '文件超过 10 MB。';
+
+  @override
+  String settingsVersion(String version) {
+    return 'Momentum $version';
+  }
+
+  @override
+  String get settingsDataLocal => '数据仅保存在此设备上';
 }

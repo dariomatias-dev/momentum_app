@@ -1828,5 +1828,243 @@
         "type": "int"
       }
     }
+  },
+  "settingsThemeTitle": "Theme",
+  "@settingsThemeTitle": {
+    "description": "Title of the theme section."
+  },
+  "settingsAccentTitle": "Accent color",
+  "@settingsAccentTitle": {
+    "description": "Title of the accent colors."
+  },
+  "settingsColorOption": "{color} color",
+  "@settingsColorOption": {
+    "description": "One accent color, for screen readers.",
+    "placeholders": {
+      "color": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsPaletteStyle": "Palette style",
+  "@settingsPaletteStyle": {
+    "description": "Title of the palette styles."
+  },
+  "settingsSystemColors": "System colors",
+  "@settingsSystemColors": {
+    "description": "Switch that follows the colors of the device."
+  },
+  "settingsSystemColorsHint": "Uses the wallpaper (Android 12+) when available",
+  "@settingsSystemColorsHint": {
+    "description": "What the system colors switch does."
+  },
+  "settingsMotionTitle": "Motion and touch",
+  "@settingsMotionTitle": {
+    "description": "Title of the motion section."
+  },
+  "settingsReduceMotion": "Reduce motion",
+  "@settingsReduceMotion": {
+    "description": "Switch that reduces animations."
+  },
+  "settingsReduceMotionHint": "Replaces springs and shape morphing with direct changes",
+  "@settingsReduceMotionHint": {
+    "description": "What reducing motion does."
+  },
+  "settingsHaptics": "Haptic feedback",
+  "@settingsHaptics": {
+    "description": "Switch of the haptic feedback."
+  },
+  "settingsHapticsHint": "Subtle vibrations when completing items",
+  "@settingsHapticsHint": {
+    "description": "What haptic feedback does."
+  },
+  "settingsNotificationsTitle": "Notifications",
+  "@settingsNotificationsTitle": {
+    "description": "Title of the notifications section."
+  },
+  "settingsReminders": "Reminders",
+  "@settingsReminders": {
+    "description": "Switch of the reminders."
+  },
+  "settingsRemindersHint": "Habit and task alerts at the chosen times",
+  "@settingsRemindersHint": {
+    "description": "What the reminders are."
+  },
+  "settingsWeeklySummary": "Weekly summary",
+  "@settingsWeeklySummary": {
+    "description": "Switch of the weekly summary."
+  },
+  "settingsWeeklySummaryHint": "Sundays at 19:00, with your week",
+  "@settingsWeeklySummaryHint": {
+    "description": "When the weekly summary comes."
+  },
+  "settingsNotificationsBlocked": "Notifications are blocked by the system",
+  "@settingsNotificationsBlocked": {
+    "description": "Warning that notifications are blocked."
+  },
+  "settingsNotificationsOpenSettings": "Reminders will not show. Tap to open the settings.",
+  "@settingsNotificationsOpenSettings": {
+    "description": "Blocked warning that opens the system settings."
+  },
+  "settingsNotificationsAllow": "Reminders will not show. Tap to allow.",
+  "@settingsNotificationsAllow": {
+    "description": "Blocked warning that asks for permission."
+  },
+  "settingsBackupTitle": "Backup",
+  "@settingsBackupTitle": {
+    "description": "Title of the backup section."
+  },
+  "settingsExport": "Export backup",
+  "@settingsExport": {
+    "description": "Row that saves a backup."
+  },
+  "settingsExportHint": "Saves tasks and habits to a JSON file",
+  "@settingsExportHint": {
+    "description": "What exporting does."
+  },
+  "settingsImport": "Import backup",
+  "@settingsImport": {
+    "description": "Row that restores a backup."
+  },
+  "settingsImportHint": "Replaces the current data with the file’s",
+  "@settingsImportHint": {
+    "description": "What importing does."
+  },
+  "settingsDataTitle": "Data",
+  "@settingsDataTitle": {
+    "description": "Title of the data section."
+  },
+  "settingsSample": "Load example data",
+  "@settingsSample": {
+    "description": "Row that adds the example data."
+  },
+  "settingsSampleHint": "Adds tasks and habits with history",
+  "@settingsSampleHint": {
+    "description": "What the example data is."
+  },
+  "settingsSampleAdded": "Example data added",
+  "@settingsSampleAdded": {
+    "description": "Said after adding the example data."
+  },
+  "settingsErase": "Erase all data",
+  "@settingsErase": {
+    "description": "Row that erases everything."
+  },
+  "settingsEraseHint": "Removes tasks, habits and history",
+  "@settingsEraseHint": {
+    "description": "What erasing removes."
+  },
+  "settingsEraseTitle": "Erase all data?",
+  "@settingsEraseTitle": {
+    "description": "Title of the dialog that erases everything."
+  },
+  "settingsEraseMessage": "Everything is removed from this device. This cannot be undone.",
+  "@settingsEraseMessage": {
+    "description": "Text of the dialog that erases everything."
+  },
+  "settingsEraseConfirm": "Erase all",
+  "@settingsEraseConfirm": {
+    "description": "Button that erases everything."
+  },
+  "settingsErased": "All data was erased",
+  "@settingsErased": {
+    "description": "Said after erasing everything."
+  },
+  "settingsTasksCount": "{count, plural, one{{count} task} other{{count} tasks}}",
+  "@settingsTasksCount": {
+    "description": "Number of tasks in a dialog.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsHabitsCount": "{count, plural, one{{count} habit} other{{count} habits}}",
+  "@settingsHabitsCount": {
+    "description": "Number of habits in a dialog.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsHabitsHistoryCount": "{count, plural, one{{count} habit and its history} other{{count} habits and their history}}",
+  "@settingsHabitsHistoryCount": {
+    "description": "Habits erased with their history.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupSaved": "Backup saved",
+  "@backupSaved": {
+    "description": "Said after saving a backup."
+  },
+  "backupSaveFailed": "Could not save the backup",
+  "@backupSaveFailed": {
+    "description": "The backup could not be saved."
+  },
+  "backupOpenFailed": "Could not open the file",
+  "@backupOpenFailed": {
+    "description": "The file could not be opened."
+  },
+  "backupSaveDialogTitle": "Save backup",
+  "@backupSaveDialogTitle": {
+    "description": "Title of the system dialog that saves."
+  },
+  "backupOpenDialogTitle": "Open backup",
+  "@backupOpenDialogTitle": {
+    "description": "Title of the system dialog that opens."
+  },
+  "backupRestoreTitle": "Restore backup?",
+  "@backupRestoreTitle": {
+    "description": "Title of the dialog that restores a backup."
+  },
+  "backupRestoreMessage": "The backup of {date} replaces the current data.",
+  "@backupRestoreMessage": {
+    "description": "Text of the dialog that restores a backup.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "backupRestore": "Restore",
+  "@backupRestore": {
+    "description": "Button that restores a backup."
+  },
+  "backupRestored": "Backup restored",
+  "@backupRestored": {
+    "description": "Said after restoring a backup."
+  },
+  "backupErrorNotMomentum": "The file is not a Momentum backup.",
+  "@backupErrorNotMomentum": {
+    "description": "The file is not a backup of this app."
+  },
+  "backupErrorVersion": "Backup made by a newer version of the app.",
+  "@backupErrorVersion": {
+    "description": "The backup is from a newer app."
+  },
+  "backupErrorMalformed": "The file is corrupted or not valid JSON.",
+  "@backupErrorMalformed": {
+    "description": "The file is not readable."
+  },
+  "backupErrorTooLarge": "The file is larger than 10 MB.",
+  "@backupErrorTooLarge": {
+    "description": "The file is over the size limit."
+  },
+  "settingsVersion": "Momentum {version}",
+  "@settingsVersion": {
+    "description": "Name and version at the end of the settings.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsDataLocal": "Data saved only on this device",
+  "@settingsDataLocal": {
+    "description": "Where the data is kept."
   }
 }

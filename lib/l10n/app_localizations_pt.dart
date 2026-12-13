@@ -1330,4 +1330,199 @@ class AppLocalizationsPt extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get settingsThemeTitle => 'Tema';
+
+  @override
+  String get settingsAccentTitle => 'Cor de destaque';
+
+  @override
+  String settingsColorOption(String color) {
+    return 'Cor $color';
+  }
+
+  @override
+  String get settingsPaletteStyle => 'Estilo da paleta';
+
+  @override
+  String get settingsSystemColors => 'Cores do sistema';
+
+  @override
+  String get settingsSystemColorsHint =>
+      'Usa o papel de parede (Android 12+), quando disponível';
+
+  @override
+  String get settingsMotionTitle => 'Movimento e toque';
+
+  @override
+  String get settingsReduceMotion => 'Reduzir animações';
+
+  @override
+  String get settingsReduceMotionHint =>
+      'Troca molas e transformações de forma por mudanças diretas';
+
+  @override
+  String get settingsHaptics => 'Feedback háptico';
+
+  @override
+  String get settingsHapticsHint => 'Vibrações sutis ao concluir itens';
+
+  @override
+  String get settingsNotificationsTitle => 'Notificações';
+
+  @override
+  String get settingsReminders => 'Lembretes';
+
+  @override
+  String get settingsRemindersHint =>
+      'Avisos de hábitos e tarefas nos horários definidos';
+
+  @override
+  String get settingsWeeklySummary => 'Resumo semanal';
+
+  @override
+  String get settingsWeeklySummaryHint => 'Domingo às 19:00, com sua semana';
+
+  @override
+  String get settingsNotificationsBlocked =>
+      'Notificações bloqueadas no sistema';
+
+  @override
+  String get settingsNotificationsOpenSettings =>
+      'Os lembretes não aparecem. Toque para abrir as configurações.';
+
+  @override
+  String get settingsNotificationsAllow =>
+      'Os lembretes não aparecem. Toque para permitir.';
+
+  @override
+  String get settingsBackupTitle => 'Backup';
+
+  @override
+  String get settingsExport => 'Exportar backup';
+
+  @override
+  String get settingsExportHint => 'Salva tarefas e hábitos em um arquivo JSON';
+
+  @override
+  String get settingsImport => 'Importar backup';
+
+  @override
+  String get settingsImportHint => 'Substitui os dados atuais pelos do arquivo';
+
+  @override
+  String get settingsDataTitle => 'Dados';
+
+  @override
+  String get settingsSample => 'Carregar dados de exemplo';
+
+  @override
+  String get settingsSampleHint => 'Adiciona tarefas e hábitos com histórico';
+
+  @override
+  String get settingsSampleAdded => 'Dados de exemplo adicionados';
+
+  @override
+  String get settingsErase => 'Apagar todos os dados';
+
+  @override
+  String get settingsEraseHint => 'Remove tarefas, hábitos e histórico';
+
+  @override
+  String get settingsEraseTitle => 'Apagar todos os dados?';
+
+  @override
+  String get settingsEraseMessage =>
+      'Tudo é removido deste aparelho. Essa ação não pode ser desfeita.';
+
+  @override
+  String get settingsEraseConfirm => 'Apagar tudo';
+
+  @override
+  String get settingsErased => 'Todos os dados foram apagados';
+
+  @override
+  String settingsTasksCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tarefas',
+      one: '$count tarefa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String settingsHabitsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hábitos',
+      one: '$count hábito',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String settingsHabitsHistoryCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hábitos e o histórico',
+      one: '$count hábito e o histórico',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get backupSaved => 'Backup salvo';
+
+  @override
+  String get backupSaveFailed => 'Não foi possível salvar o backup';
+
+  @override
+  String get backupOpenFailed => 'Não foi possível abrir o arquivo';
+
+  @override
+  String get backupSaveDialogTitle => 'Salvar backup';
+
+  @override
+  String get backupOpenDialogTitle => 'Abrir backup';
+
+  @override
+  String get backupRestoreTitle => 'Restaurar backup?';
+
+  @override
+  String backupRestoreMessage(String date) {
+    return 'O backup de $date substitui os dados atuais.';
+  }
+
+  @override
+  String get backupRestore => 'Restaurar';
+
+  @override
+  String get backupRestored => 'Backup restaurado';
+
+  @override
+  String get backupErrorNotMomentum => 'O arquivo não é um backup do Momentum.';
+
+  @override
+  String get backupErrorVersion =>
+      'Backup criado por uma versão mais nova do app.';
+
+  @override
+  String get backupErrorMalformed =>
+      'O arquivo está corrompido ou não é um JSON válido.';
+
+  @override
+  String get backupErrorTooLarge => 'O arquivo tem mais de 10 MB.';
+
+  @override
+  String settingsVersion(String version) {
+    return 'Momentum $version';
+  }
+
+  @override
+  String get settingsDataLocal => 'Dados salvos apenas neste dispositivo';
 }

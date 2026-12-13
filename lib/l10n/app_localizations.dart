@@ -2243,6 +2243,318 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =0{{day}, nothing done} one{{day}, {count} completion} other{{day}, {count} completions}}'**
   String statsDayActivity(String day, int count);
+
+  /// Title of the theme section.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get settingsThemeTitle;
+
+  /// Title of the accent colors.
+  ///
+  /// In en, this message translates to:
+  /// **'Accent color'**
+  String get settingsAccentTitle;
+
+  /// One accent color, for screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'{color} color'**
+  String settingsColorOption(String color);
+
+  /// Title of the palette styles.
+  ///
+  /// In en, this message translates to:
+  /// **'Palette style'**
+  String get settingsPaletteStyle;
+
+  /// Switch that follows the colors of the device.
+  ///
+  /// In en, this message translates to:
+  /// **'System colors'**
+  String get settingsSystemColors;
+
+  /// What the system colors switch does.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses the wallpaper (Android 12+) when available'**
+  String get settingsSystemColorsHint;
+
+  /// Title of the motion section.
+  ///
+  /// In en, this message translates to:
+  /// **'Motion and touch'**
+  String get settingsMotionTitle;
+
+  /// Switch that reduces animations.
+  ///
+  /// In en, this message translates to:
+  /// **'Reduce motion'**
+  String get settingsReduceMotion;
+
+  /// What reducing motion does.
+  ///
+  /// In en, this message translates to:
+  /// **'Replaces springs and shape morphing with direct changes'**
+  String get settingsReduceMotionHint;
+
+  /// Switch of the haptic feedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Haptic feedback'**
+  String get settingsHaptics;
+
+  /// What haptic feedback does.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtle vibrations when completing items'**
+  String get settingsHapticsHint;
+
+  /// Title of the notifications section.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get settingsNotificationsTitle;
+
+  /// Switch of the reminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get settingsReminders;
+
+  /// What the reminders are.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit and task alerts at the chosen times'**
+  String get settingsRemindersHint;
+
+  /// Switch of the weekly summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly summary'**
+  String get settingsWeeklySummary;
+
+  /// When the weekly summary comes.
+  ///
+  /// In en, this message translates to:
+  /// **'Sundays at 19:00, with your week'**
+  String get settingsWeeklySummaryHint;
+
+  /// Warning that notifications are blocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are blocked by the system'**
+  String get settingsNotificationsBlocked;
+
+  /// Blocked warning that opens the system settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders will not show. Tap to open the settings.'**
+  String get settingsNotificationsOpenSettings;
+
+  /// Blocked warning that asks for permission.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders will not show. Tap to allow.'**
+  String get settingsNotificationsAllow;
+
+  /// Title of the backup section.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup'**
+  String get settingsBackupTitle;
+
+  /// Row that saves a backup.
+  ///
+  /// In en, this message translates to:
+  /// **'Export backup'**
+  String get settingsExport;
+
+  /// What exporting does.
+  ///
+  /// In en, this message translates to:
+  /// **'Saves tasks and habits to a JSON file'**
+  String get settingsExportHint;
+
+  /// Row that restores a backup.
+  ///
+  /// In en, this message translates to:
+  /// **'Import backup'**
+  String get settingsImport;
+
+  /// What importing does.
+  ///
+  /// In en, this message translates to:
+  /// **'Replaces the current data with the file’s'**
+  String get settingsImportHint;
+
+  /// Title of the data section.
+  ///
+  /// In en, this message translates to:
+  /// **'Data'**
+  String get settingsDataTitle;
+
+  /// Row that adds the example data.
+  ///
+  /// In en, this message translates to:
+  /// **'Load example data'**
+  String get settingsSample;
+
+  /// What the example data is.
+  ///
+  /// In en, this message translates to:
+  /// **'Adds tasks and habits with history'**
+  String get settingsSampleHint;
+
+  /// Said after adding the example data.
+  ///
+  /// In en, this message translates to:
+  /// **'Example data added'**
+  String get settingsSampleAdded;
+
+  /// Row that erases everything.
+  ///
+  /// In en, this message translates to:
+  /// **'Erase all data'**
+  String get settingsErase;
+
+  /// What erasing removes.
+  ///
+  /// In en, this message translates to:
+  /// **'Removes tasks, habits and history'**
+  String get settingsEraseHint;
+
+  /// Title of the dialog that erases everything.
+  ///
+  /// In en, this message translates to:
+  /// **'Erase all data?'**
+  String get settingsEraseTitle;
+
+  /// Text of the dialog that erases everything.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is removed from this device. This cannot be undone.'**
+  String get settingsEraseMessage;
+
+  /// Button that erases everything.
+  ///
+  /// In en, this message translates to:
+  /// **'Erase all'**
+  String get settingsEraseConfirm;
+
+  /// Said after erasing everything.
+  ///
+  /// In en, this message translates to:
+  /// **'All data was erased'**
+  String get settingsErased;
+
+  /// Number of tasks in a dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} task} other{{count} tasks}}'**
+  String settingsTasksCount(int count);
+
+  /// Number of habits in a dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} habit} other{{count} habits}}'**
+  String settingsHabitsCount(int count);
+
+  /// Habits erased with their history.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} habit and its history} other{{count} habits and their history}}'**
+  String settingsHabitsHistoryCount(int count);
+
+  /// Said after saving a backup.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup saved'**
+  String get backupSaved;
+
+  /// The backup could not be saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the backup'**
+  String get backupSaveFailed;
+
+  /// The file could not be opened.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the file'**
+  String get backupOpenFailed;
+
+  /// Title of the system dialog that saves.
+  ///
+  /// In en, this message translates to:
+  /// **'Save backup'**
+  String get backupSaveDialogTitle;
+
+  /// Title of the system dialog that opens.
+  ///
+  /// In en, this message translates to:
+  /// **'Open backup'**
+  String get backupOpenDialogTitle;
+
+  /// Title of the dialog that restores a backup.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore backup?'**
+  String get backupRestoreTitle;
+
+  /// Text of the dialog that restores a backup.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup of {date} replaces the current data.'**
+  String backupRestoreMessage(String date);
+
+  /// Button that restores a backup.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get backupRestore;
+
+  /// Said after restoring a backup.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup restored'**
+  String get backupRestored;
+
+  /// The file is not a backup of this app.
+  ///
+  /// In en, this message translates to:
+  /// **'The file is not a Momentum backup.'**
+  String get backupErrorNotMomentum;
+
+  /// The backup is from a newer app.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup made by a newer version of the app.'**
+  String get backupErrorVersion;
+
+  /// The file is not readable.
+  ///
+  /// In en, this message translates to:
+  /// **'The file is corrupted or not valid JSON.'**
+  String get backupErrorMalformed;
+
+  /// The file is over the size limit.
+  ///
+  /// In en, this message translates to:
+  /// **'The file is larger than 10 MB.'**
+  String get backupErrorTooLarge;
+
+  /// Name and version at the end of the settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Momentum {version}'**
+  String settingsVersion(String version);
+
+  /// Where the data is kept.
+  ///
+  /// In en, this message translates to:
+  /// **'Data saved only on this device'**
+  String get settingsDataLocal;
 }
 
 class _AppLocalizationsDelegate
