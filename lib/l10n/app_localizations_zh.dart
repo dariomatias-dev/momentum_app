@@ -251,4 +251,95 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get greetingEvening => '晚上好';
+
+  @override
+  String get weekdayLongMonday => '星期一';
+
+  @override
+  String get weekdayLongTuesday => '星期二';
+
+  @override
+  String get weekdayLongWednesday => '星期三';
+
+  @override
+  String get weekdayLongThursday => '星期四';
+
+  @override
+  String get weekdayLongFriday => '星期五';
+
+  @override
+  String get weekdayLongSaturday => '星期六';
+
+  @override
+  String get weekdayLongSunday => '星期日';
+
+  @override
+  String get monthShortJanuary => '1月';
+
+  @override
+  String get monthShortFebruary => '2月';
+
+  @override
+  String get monthShortMarch => '3月';
+
+  @override
+  String get monthShortApril => '4月';
+
+  @override
+  String get monthShortMay => '5月';
+
+  @override
+  String get monthShortJune => '6月';
+
+  @override
+  String get monthShortJuly => '7月';
+
+  @override
+  String get monthShortAugust => '8月';
+
+  @override
+  String get monthShortSeptember => '9月';
+
+  @override
+  String get monthShortOctober => '10月';
+
+  @override
+  String get monthShortNovember => '11月';
+
+  @override
+  String get monthShortDecember => '12月';
+
+  @override
+  String dateDayMonth(int day, String month) {
+    return '$month$day日';
+  }
+
+  @override
+  String get dateShortPattern => 'M月d日';
+
+  @override
+  String dayDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 天前',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recurrenceDaily => '每天';
+
+  @override
+  String get recurrenceWeekdays => '工作日';
+
+  @override
+  String recurrenceWeekly(String days) {
+    return '每$days';
+  }
+
+  @override
+  String recurrenceMonthly(int day) {
+    return '每月$day日';
+  }
 }

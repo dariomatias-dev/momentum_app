@@ -323,5 +323,132 @@
   "greetingEvening": "Good evening",
   "@greetingEvening": {
     "description": "Greeting from 6 pm to midnight."
+  },
+  "weekdayLongMonday": "Monday",
+  "@weekdayLongMonday": {
+    "description": "Monday, in full."
+  },
+  "weekdayLongTuesday": "Tuesday",
+  "@weekdayLongTuesday": {
+    "description": "Tuesday, in full."
+  },
+  "weekdayLongWednesday": "Wednesday",
+  "@weekdayLongWednesday": {
+    "description": "Wednesday, in full."
+  },
+  "weekdayLongThursday": "Thursday",
+  "@weekdayLongThursday": {
+    "description": "Thursday, in full."
+  },
+  "weekdayLongFriday": "Friday",
+  "@weekdayLongFriday": {
+    "description": "Friday, in full."
+  },
+  "weekdayLongSaturday": "Saturday",
+  "@weekdayLongSaturday": {
+    "description": "Saturday, in full."
+  },
+  "weekdayLongSunday": "Sunday",
+  "@weekdayLongSunday": {
+    "description": "Sunday, in full."
+  },
+  "monthShortJanuary": "Jan",
+  "@monthShortJanuary": {
+    "description": "January, abbreviated."
+  },
+  "monthShortFebruary": "Feb",
+  "@monthShortFebruary": {
+    "description": "February, abbreviated."
+  },
+  "monthShortMarch": "Mar",
+  "@monthShortMarch": {
+    "description": "March, abbreviated."
+  },
+  "monthShortApril": "Apr",
+  "@monthShortApril": {
+    "description": "April, abbreviated."
+  },
+  "monthShortMay": "May",
+  "@monthShortMay": {
+    "description": "May, abbreviated."
+  },
+  "monthShortJune": "Jun",
+  "@monthShortJune": {
+    "description": "June, abbreviated."
+  },
+  "monthShortJuly": "Jul",
+  "@monthShortJuly": {
+    "description": "July, abbreviated."
+  },
+  "monthShortAugust": "Aug",
+  "@monthShortAugust": {
+    "description": "August, abbreviated."
+  },
+  "monthShortSeptember": "Sep",
+  "@monthShortSeptember": {
+    "description": "September, abbreviated."
+  },
+  "monthShortOctober": "Oct",
+  "@monthShortOctober": {
+    "description": "October, abbreviated."
+  },
+  "monthShortNovember": "Nov",
+  "@monthShortNovember": {
+    "description": "November, abbreviated."
+  },
+  "monthShortDecember": "Dec",
+  "@monthShortDecember": {
+    "description": "December, abbreviated."
+  },
+  "dateDayMonth": "{month} {day}",
+  "@dateDayMonth": {
+    "description": "A day of a month, as in 12 Nov.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "dateShortPattern": "MMM d",
+  "@dateShortPattern": {
+    "description": "Date pattern of the intl package for a day of another week: day and abbreviated month."
+  },
+  "dayDaysAgo": "{count, plural, one{{count} day ago} other{{count} days ago}}",
+  "@dayDaysAgo": {
+    "description": "A due date some days in the past.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recurrenceDaily": "Every day",
+  "@recurrenceDaily": {
+    "description": "A task that repeats every day."
+  },
+  "recurrenceWeekdays": "Weekdays",
+  "@recurrenceWeekdays": {
+    "description": "A task that repeats from Monday to Friday."
+  },
+  "recurrenceWeekly": "Every {days}",
+  "@recurrenceWeekly": {
+    "description": "A task that repeats on some weekdays, listed short.",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "recurrenceMonthly": "Monthly on day {day}",
+  "@recurrenceMonthly": {
+    "description": "A task that repeats on a day of each month.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
   }
 }

@@ -587,6 +587,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Good evening'**
   String get greetingEvening;
+
+  /// Monday, in full.
+  ///
+  /// In en, this message translates to:
+  /// **'Monday'**
+  String get weekdayLongMonday;
+
+  /// Tuesday, in full.
+  ///
+  /// In en, this message translates to:
+  /// **'Tuesday'**
+  String get weekdayLongTuesday;
+
+  /// Wednesday, in full.
+  ///
+  /// In en, this message translates to:
+  /// **'Wednesday'**
+  String get weekdayLongWednesday;
+
+  /// Thursday, in full.
+  ///
+  /// In en, this message translates to:
+  /// **'Thursday'**
+  String get weekdayLongThursday;
+
+  /// Friday, in full.
+  ///
+  /// In en, this message translates to:
+  /// **'Friday'**
+  String get weekdayLongFriday;
+
+  /// Saturday, in full.
+  ///
+  /// In en, this message translates to:
+  /// **'Saturday'**
+  String get weekdayLongSaturday;
+
+  /// Sunday, in full.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunday'**
+  String get weekdayLongSunday;
+
+  /// January, abbreviated.
+  ///
+  /// In en, this message translates to:
+  /// **'Jan'**
+  String get monthShortJanuary;
+
+  /// February, abbreviated.
+  ///
+  /// In en, this message translates to:
+  /// **'Feb'**
+  String get monthShortFebruary;
+
+  /// March, abbreviated.
+  ///
+  /// In en, this message translates to:
+  /// **'Mar'**
+  String get monthShortMarch;
+
+  /// April, abbreviated.
+  ///
+  /// In en, this message translates to:
+  /// **'Apr'**
+  String get monthShortApril;
+
+  /// May, abbreviated.
+  ///
+  /// In en, this message translates to:
+  /// **'May'**
+  String get monthShortMay;
+
+  /// June, abbreviated.
+  ///
+  /// In en, this message translates to:
+  /// **'Jun'**
+  String get monthShortJune;
+
+  /// July, abbreviated.
+  ///
+  /// In en, this message translates to:
+  /// **'Jul'**
+  String get monthShortJuly;
+
+  /// August, abbreviated.
+  ///
+  /// In en, this message translates to:
+  /// **'Aug'**
+  String get monthShortAugust;
+
+  /// September, abbreviated.
+  ///
+  /// In en, this message translates to:
+  /// **'Sep'**
+  String get monthShortSeptember;
+
+  /// October, abbreviated.
+  ///
+  /// In en, this message translates to:
+  /// **'Oct'**
+  String get monthShortOctober;
+
+  /// November, abbreviated.
+  ///
+  /// In en, this message translates to:
+  /// **'Nov'**
+  String get monthShortNovember;
+
+  /// December, abbreviated.
+  ///
+  /// In en, this message translates to:
+  /// **'Dec'**
+  String get monthShortDecember;
+
+  /// A day of a month, as in 12 Nov.
+  ///
+  /// In en, this message translates to:
+  /// **'{month} {day}'**
+  String dateDayMonth(int day, String month);
+
+  /// Date pattern of the intl package for a day of another week: day and abbreviated month.
+  ///
+  /// In en, this message translates to:
+  /// **'MMM d'**
+  String get dateShortPattern;
+
+  /// A due date some days in the past.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} day ago} other{{count} days ago}}'**
+  String dayDaysAgo(int count);
+
+  /// A task that repeats every day.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day'**
+  String get recurrenceDaily;
+
+  /// A task that repeats from Monday to Friday.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekdays'**
+  String get recurrenceWeekdays;
+
+  /// A task that repeats on some weekdays, listed short.
+  ///
+  /// In en, this message translates to:
+  /// **'Every {days}'**
+  String recurrenceWeekly(String days);
+
+  /// A task that repeats on a day of each month.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly on day {day}'**
+  String recurrenceMonthly(int day);
 }
 
 class _AppLocalizationsDelegate

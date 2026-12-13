@@ -252,4 +252,96 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get greetingEvening => 'Good evening';
+
+  @override
+  String get weekdayLongMonday => 'Monday';
+
+  @override
+  String get weekdayLongTuesday => 'Tuesday';
+
+  @override
+  String get weekdayLongWednesday => 'Wednesday';
+
+  @override
+  String get weekdayLongThursday => 'Thursday';
+
+  @override
+  String get weekdayLongFriday => 'Friday';
+
+  @override
+  String get weekdayLongSaturday => 'Saturday';
+
+  @override
+  String get weekdayLongSunday => 'Sunday';
+
+  @override
+  String get monthShortJanuary => 'Jan';
+
+  @override
+  String get monthShortFebruary => 'Feb';
+
+  @override
+  String get monthShortMarch => 'Mar';
+
+  @override
+  String get monthShortApril => 'Apr';
+
+  @override
+  String get monthShortMay => 'May';
+
+  @override
+  String get monthShortJune => 'Jun';
+
+  @override
+  String get monthShortJuly => 'Jul';
+
+  @override
+  String get monthShortAugust => 'Aug';
+
+  @override
+  String get monthShortSeptember => 'Sep';
+
+  @override
+  String get monthShortOctober => 'Oct';
+
+  @override
+  String get monthShortNovember => 'Nov';
+
+  @override
+  String get monthShortDecember => 'Dec';
+
+  @override
+  String dateDayMonth(int day, String month) {
+    return '$month $day';
+  }
+
+  @override
+  String get dateShortPattern => 'MMM d';
+
+  @override
+  String dayDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days ago',
+      one: '$count day ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recurrenceDaily => 'Every day';
+
+  @override
+  String get recurrenceWeekdays => 'Weekdays';
+
+  @override
+  String recurrenceWeekly(String days) {
+    return 'Every $days';
+  }
+
+  @override
+  String recurrenceMonthly(int day) {
+    return 'Monthly on day $day';
+  }
 }
