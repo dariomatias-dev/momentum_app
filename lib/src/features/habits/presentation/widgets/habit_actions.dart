@@ -98,6 +98,48 @@ void toggleHabitDay(
   );
 }
 
+/// Asks before removing [habit], with undo afterwards. Returns whether it was
+/// removed.
+Future<bool> deleteHabit(
+  BuildContext context,
+  WidgetRef ref,
+  Habit habit,
+) async {
+  final habits = ref.read(habitsViewModelProvider.notifier);
+  final streak = HabitInsights.currentStreak(habit, ref.read(clockProvider)());
+  final l10n = context.l10n;
+  final confirmed = await confirmDestructive(
+    context,
+    title: l10n.habitDeleteTitle,
+    message: l10n.habitDeleteMessage(habit.name),
+    confirmLabel: l10n.commonDelete,
+    cancelLabel: l10n.commonCancel,
+    details: [
+      (
+        icon: Icons.event_available_rounded,
+        text: l10n.habitDeleteDays(habit.completions.length),
+      ),
+      if (streak > 0)
+        (
+          icon: Icons.local_fire_department_rounded,
+          text: l10n.habitDeleteStreak(streak),
+        ),
+      if (habit.reminder != null)
+        (icon: Icons.notifications_off_rounded, text: l10n.habitDeleteReminder),
+    ],
+  );
+  if (!confirmed || !context.mounted) return false;
+  context.haptic(HapticKind.heavy);
+  AppToast.undoable(
+    context,
+    l10n.habitDeleted(habit.name),
+    habits.remove(habit.id),
+    undoLabel: l10n.commonUndo,
+    restoredMessage: l10n.commonRestored,
+  );
+  return true;
+}
+
 // Not after the habit was deleted: undoing must not bring it back.
 void _putBack(HabitsViewModel habits, Habit before) {
   if (habits.byId(before.id) != null) habits.update(before);

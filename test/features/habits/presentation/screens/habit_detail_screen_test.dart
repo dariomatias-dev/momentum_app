@@ -143,4 +143,43 @@ void main() {
 
     expect(find.byType(HabitEditorSheet), findsOneWidget);
   });
+
+  Future<ProviderContainer> askToDelete(WidgetTester tester) async {
+    final container = await pump(
+      tester,
+      _habit(completions: {Dates.key(_yesterday)}),
+    );
+    await tester.tap(find.byTooltip('More options'));
+    await frames(tester);
+    await tester.tap(find.text('Delete habit'));
+    await frames(tester);
+    return container;
+  }
+
+  testWidgets('cancelling the deletion changes nothing', (tester) async {
+    final container = await askToDelete(tester);
+
+    expect(find.text('Delete habit?'), findsOneWidget);
+    expect(find.text('1 day logged'), findsOneWidget);
+    expect(find.text('Current streak of 1 day'), findsOneWidget);
+    expect(find.text('Reminder turned off'), findsOneWidget);
+    await tester.tap(find.text('Cancel'));
+    await frames(tester);
+
+    expect(container.read(habitsViewModelProvider), hasLength(1));
+  });
+
+  testWidgets('a deleted habit comes back with its history', (tester) async {
+    final container = await askToDelete(tester);
+
+    await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
+    await frames(tester);
+    expect(container.read(habitsViewModelProvider), isEmpty);
+    expect(find.text('Habit “Water” deleted'), findsOneWidget);
+
+    await tester.tap(find.text('Undo'));
+    await frames(tester);
+    expect(stored(container).completions, {Dates.key(_yesterday)});
+    await settleToast(tester);
+  });
 }

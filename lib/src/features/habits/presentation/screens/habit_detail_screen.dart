@@ -6,6 +6,7 @@ import 'package:momentum/src/core/presentation/theme_visuals.dart';
 import 'package:momentum/src/core/shell/widgets/home_shell/bottom_clearance.dart';
 import 'package:momentum/src/features/habits/presentation/view_models/habit_detail_stats.dart';
 import 'package:momentum/src/features/habits/presentation/view_models/habits_view_model.dart';
+import 'package:momentum/src/features/habits/presentation/widgets/habit_actions.dart';
 import 'package:momentum/src/features/habits/presentation/widgets/habit_detail_screen/detail_actions.dart';
 import 'package:momentum/src/features/habits/presentation/widgets/habit_detail_screen/history_calendar.dart';
 import 'package:momentum/src/features/habits/presentation/widgets/habit_detail_screen/stats_row.dart';
@@ -51,7 +52,22 @@ class HabitDetailScreen extends ConsumerWidget {
                       icon: const Icon(Icons.edit_rounded),
                       onPressed: () => showHabitEditor(context, habit: habit),
                     ),
-                    const SizedBox(width: AppSpacing.sm),
+                    OverflowMenuButton(
+                      tooltip: l10n.commonMoreOptions,
+                      items: [
+                        OverflowMenuItem(
+                          icon: Icons.delete_outline_rounded,
+                          label: l10n.habitDelete,
+                          destructive: true,
+                          onPressed: () async {
+                            final navigator = Navigator.of(context);
+                            final gone = await deleteHabit(context, ref, habit);
+                            if (gone) await navigator.maybePop();
+                          },
+                        ),
+                      ],
+                    ),
+                    const SizedBox(width: AppSpacing.xs),
                   ],
                 ),
                 SliverPadding(
