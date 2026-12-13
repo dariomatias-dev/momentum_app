@@ -1562,5 +1562,271 @@
         "type": "String"
       }
     }
+  },
+  "achievementHabits3Title": "Routine set",
+  "@achievementHabits3Title": {
+    "description": "Name of the milestone habits3."
+  },
+  "achievementHabits3Description": "Create 3 habits",
+  "@achievementHabits3Description": {
+    "description": "What unlocks the milestone habits3."
+  },
+  "achievementTasks10Title": "First steps",
+  "@achievementTasks10Title": {
+    "description": "Name of the milestone tasks10."
+  },
+  "achievementTasks10Description": "Complete 10 tasks",
+  "@achievementTasks10Description": {
+    "description": "What unlocks the milestone tasks10."
+  },
+  "achievementStreak7Title": "Solid week",
+  "@achievementStreak7Title": {
+    "description": "Name of the milestone streak7."
+  },
+  "achievementStreak7Description": "Keep a habit 7 days in a row",
+  "@achievementStreak7Description": {
+    "description": "What unlocks the milestone streak7."
+  },
+  "achievementPerfect1Title": "Perfect day",
+  "@achievementPerfect1Title": {
+    "description": "Name of the milestone perfect1."
+  },
+  "achievementPerfect1Description": "Do every habit of a day",
+  "@achievementPerfect1Description": {
+    "description": "What unlocks the milestone perfect1."
+  },
+  "achievementTasks100Title": "One hundred",
+  "@achievementTasks100Title": {
+    "description": "Name of the milestone tasks100."
+  },
+  "achievementTasks100Description": "Complete 100 tasks",
+  "@achievementTasks100Description": {
+    "description": "What unlocks the milestone tasks100."
+  },
+  "achievementStreak30Title": "A steady month",
+  "@achievementStreak30Title": {
+    "description": "Name of the milestone streak30."
+  },
+  "achievementStreak30Description": "Keep a habit 30 days in a row",
+  "@achievementStreak30Description": {
+    "description": "What unlocks the milestone streak30."
+  },
+  "achievementPerfect7Title": "Seven perfect days",
+  "@achievementPerfect7Title": {
+    "description": "Name of the milestone perfect7."
+  },
+  "achievementPerfect7Description": "Reach 7 perfect days",
+  "@achievementPerfect7Description": {
+    "description": "What unlocks the milestone perfect7."
+  },
+  "achievementStreak100Title": "One hundred days",
+  "@achievementStreak100Title": {
+    "description": "Name of the milestone streak100."
+  },
+  "achievementStreak100Description": "Keep a habit 100 days in a row",
+  "@achievementStreak100Description": {
+    "description": "What unlocks the milestone streak100."
+  },
+  "achievementTasks500Title": "Unstoppable",
+  "@achievementTasks500Title": {
+    "description": "Name of the milestone tasks500."
+  },
+  "achievementTasks500Description": "Complete 500 tasks",
+  "@achievementTasks500Description": {
+    "description": "What unlocks the milestone tasks500."
+  },
+  "achievementUnlocked": "Unlocked",
+  "@achievementUnlocked": {
+    "description": "A milestone already reached."
+  },
+  "achievementProgress": "{value}/{goal}",
+  "@achievementProgress": {
+    "description": "Progress of a milestone, on its badge.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      }
+    }
+  },
+  "achievementProgressSemantics": "{value} of {goal}",
+  "@achievementProgressSemantics": {
+    "description": "Progress of a milestone, for screen readers.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      }
+    }
+  },
+  "achievementSemantics": "{title}, {description}. {state}",
+  "@achievementSemantics": {
+    "description": "A badge, for screen readers.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "description": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "achievementToast": "Achievement: {title}",
+  "@achievementToast": {
+    "description": "Said when a milestone is reached.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "statsTasksSevenDays": "tasks in\n7 days",
+  "@statsTasksSevenDays": {
+    "description": "Label under the number of tasks done in a week."
+  },
+  "statsBestActiveStreak": "longest active\nstreak",
+  "@statsBestActiveStreak": {
+    "description": "Label under the longest running streak."
+  },
+  "statsThisWeek": "This week",
+  "@statsThisWeek": {
+    "description": "Title over the chart of the week."
+  },
+  "statsBestDay": "Best day: {weekday}",
+  "@statsBestDay": {
+    "description": "Weekday with the most done this week.",
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      }
+    }
+  },
+  "statsStrongestHabit": "Strongest habit: {name} · {percent}%",
+  "@statsStrongestHabit": {
+    "description": "Most consistent habit of the week.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "statsActivityTitle": "Activity ({count} weeks)",
+  "@statsActivityTitle": {
+    "description": "Title over the activity calendar.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statsBestWeekday": "Your most productive day is usually {weekday}.",
+  "@statsBestWeekday": {
+    "description": "Weekday on which the most is usually done.",
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      }
+    }
+  },
+  "statsAchievements": "Achievements · {done}/{total}",
+  "@statsAchievements": {
+    "description": "Title over the milestones, with how many were reached.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "statsCategoriesTitle": "Categories · 30 days",
+  "@statsCategoriesTitle": {
+    "description": "Title over the tasks by category."
+  },
+  "statsConsistencyTitle": "Habit consistency · 30 days",
+  "@statsConsistencyTitle": {
+    "description": "Title over the rate of each habit."
+  },
+  "statsConsistencySemantics": "Consistency of {name}",
+  "@statsConsistencySemantics": {
+    "description": "Rate of one habit, for screen readers.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "statsMomentumTitle": "Momentum of the week",
+  "@statsMomentumTitle": {
+    "description": "Title of the score of the week."
+  },
+  "statsMomentumDelta": "{delta} vs. last week",
+  "@statsMomentumDelta": {
+    "description": "Change of the score since the week before.",
+    "placeholders": {
+      "delta": {
+        "type": "String"
+      }
+    }
+  },
+  "statsNoCompletions": "Nothing completed yet",
+  "@statsNoCompletions": {
+    "description": "The categories with nothing done."
+  },
+  "statsCompletedTotal": "{count, plural, one{{count} task completed} other{{count} tasks completed}}",
+  "@statsCompletedTotal": {
+    "description": "Tasks done, over the categories.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statsDayCaption": "{count, plural, =0{{day}, no task completed} one{{day}, {count} task completed} other{{day}, {count} tasks completed}}",
+  "@statsDayCaption": {
+    "description": "Tasks done on the day picked in the chart.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statsTasksPerDayChart": "Tasks completed per day",
+  "@statsTasksPerDayChart": {
+    "description": "Chart of tasks by day, for screen readers."
+  },
+  "statsLegendLess": "Less",
+  "@statsLegendLess": {
+    "description": "Start of the legend of the activity calendar."
+  },
+  "statsLegendMore": "More",
+  "@statsLegendMore": {
+    "description": "End of the legend of the activity calendar."
+  },
+  "statsDayActivity": "{count, plural, =0{{day}, nothing done} one{{day}, {count} completion} other{{day}, {count} completions}}",
+  "@statsDayActivity": {
+    "description": "One day of the activity calendar, for screen readers.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

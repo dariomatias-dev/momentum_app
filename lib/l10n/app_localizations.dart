@@ -1985,6 +1985,264 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{day}, not done'**
   String habitDayOpen(String day);
+
+  /// Name of the milestone habits3.
+  ///
+  /// In en, this message translates to:
+  /// **'Routine set'**
+  String get achievementHabits3Title;
+
+  /// What unlocks the milestone habits3.
+  ///
+  /// In en, this message translates to:
+  /// **'Create 3 habits'**
+  String get achievementHabits3Description;
+
+  /// Name of the milestone tasks10.
+  ///
+  /// In en, this message translates to:
+  /// **'First steps'**
+  String get achievementTasks10Title;
+
+  /// What unlocks the milestone tasks10.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete 10 tasks'**
+  String get achievementTasks10Description;
+
+  /// Name of the milestone streak7.
+  ///
+  /// In en, this message translates to:
+  /// **'Solid week'**
+  String get achievementStreak7Title;
+
+  /// What unlocks the milestone streak7.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep a habit 7 days in a row'**
+  String get achievementStreak7Description;
+
+  /// Name of the milestone perfect1.
+  ///
+  /// In en, this message translates to:
+  /// **'Perfect day'**
+  String get achievementPerfect1Title;
+
+  /// What unlocks the milestone perfect1.
+  ///
+  /// In en, this message translates to:
+  /// **'Do every habit of a day'**
+  String get achievementPerfect1Description;
+
+  /// Name of the milestone tasks100.
+  ///
+  /// In en, this message translates to:
+  /// **'One hundred'**
+  String get achievementTasks100Title;
+
+  /// What unlocks the milestone tasks100.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete 100 tasks'**
+  String get achievementTasks100Description;
+
+  /// Name of the milestone streak30.
+  ///
+  /// In en, this message translates to:
+  /// **'A steady month'**
+  String get achievementStreak30Title;
+
+  /// What unlocks the milestone streak30.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep a habit 30 days in a row'**
+  String get achievementStreak30Description;
+
+  /// Name of the milestone perfect7.
+  ///
+  /// In en, this message translates to:
+  /// **'Seven perfect days'**
+  String get achievementPerfect7Title;
+
+  /// What unlocks the milestone perfect7.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach 7 perfect days'**
+  String get achievementPerfect7Description;
+
+  /// Name of the milestone streak100.
+  ///
+  /// In en, this message translates to:
+  /// **'One hundred days'**
+  String get achievementStreak100Title;
+
+  /// What unlocks the milestone streak100.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep a habit 100 days in a row'**
+  String get achievementStreak100Description;
+
+  /// Name of the milestone tasks500.
+  ///
+  /// In en, this message translates to:
+  /// **'Unstoppable'**
+  String get achievementTasks500Title;
+
+  /// What unlocks the milestone tasks500.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete 500 tasks'**
+  String get achievementTasks500Description;
+
+  /// A milestone already reached.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlocked'**
+  String get achievementUnlocked;
+
+  /// Progress of a milestone, on its badge.
+  ///
+  /// In en, this message translates to:
+  /// **'{value}/{goal}'**
+  String achievementProgress(int value, int goal);
+
+  /// Progress of a milestone, for screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} of {goal}'**
+  String achievementProgressSemantics(int value, int goal);
+
+  /// A badge, for screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}, {description}. {state}'**
+  String achievementSemantics(String title, String description, String state);
+
+  /// Said when a milestone is reached.
+  ///
+  /// In en, this message translates to:
+  /// **'Achievement: {title}'**
+  String achievementToast(String title);
+
+  /// Label under the number of tasks done in a week.
+  ///
+  /// In en, this message translates to:
+  /// **'tasks in\n7 days'**
+  String get statsTasksSevenDays;
+
+  /// Label under the longest running streak.
+  ///
+  /// In en, this message translates to:
+  /// **'longest active\nstreak'**
+  String get statsBestActiveStreak;
+
+  /// Title over the chart of the week.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get statsThisWeek;
+
+  /// Weekday with the most done this week.
+  ///
+  /// In en, this message translates to:
+  /// **'Best day: {weekday}'**
+  String statsBestDay(String weekday);
+
+  /// Most consistent habit of the week.
+  ///
+  /// In en, this message translates to:
+  /// **'Strongest habit: {name} · {percent}%'**
+  String statsStrongestHabit(String name, int percent);
+
+  /// Title over the activity calendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity ({count} weeks)'**
+  String statsActivityTitle(int count);
+
+  /// Weekday on which the most is usually done.
+  ///
+  /// In en, this message translates to:
+  /// **'Your most productive day is usually {weekday}.'**
+  String statsBestWeekday(String weekday);
+
+  /// Title over the milestones, with how many were reached.
+  ///
+  /// In en, this message translates to:
+  /// **'Achievements · {done}/{total}'**
+  String statsAchievements(int done, int total);
+
+  /// Title over the tasks by category.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories · 30 days'**
+  String get statsCategoriesTitle;
+
+  /// Title over the rate of each habit.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit consistency · 30 days'**
+  String get statsConsistencyTitle;
+
+  /// Rate of one habit, for screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'Consistency of {name}'**
+  String statsConsistencySemantics(String name);
+
+  /// Title of the score of the week.
+  ///
+  /// In en, this message translates to:
+  /// **'Momentum of the week'**
+  String get statsMomentumTitle;
+
+  /// Change of the score since the week before.
+  ///
+  /// In en, this message translates to:
+  /// **'{delta} vs. last week'**
+  String statsMomentumDelta(String delta);
+
+  /// The categories with nothing done.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing completed yet'**
+  String get statsNoCompletions;
+
+  /// Tasks done, over the categories.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} task completed} other{{count} tasks completed}}'**
+  String statsCompletedTotal(int count);
+
+  /// Tasks done on the day picked in the chart.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{{day}, no task completed} one{{day}, {count} task completed} other{{day}, {count} tasks completed}}'**
+  String statsDayCaption(String day, int count);
+
+  /// Chart of tasks by day, for screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks completed per day'**
+  String get statsTasksPerDayChart;
+
+  /// Start of the legend of the activity calendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Less'**
+  String get statsLegendLess;
+
+  /// End of the legend of the activity calendar.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get statsLegendMore;
+
+  /// One day of the activity calendar, for screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{{day}, nothing done} one{{day}, {count} completion} other{{day}, {count} completions}}'**
+  String statsDayActivity(String day, int count);
 }
 
 class _AppLocalizationsDelegate

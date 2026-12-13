@@ -1151,4 +1151,183 @@ class AppLocalizationsEs extends AppLocalizations {
   String habitDayOpen(String day) {
     return '$day, sin hacer';
   }
+
+  @override
+  String get achievementHabits3Title => 'Rutina montada';
+
+  @override
+  String get achievementHabits3Description => 'Crea 3 hábitos';
+
+  @override
+  String get achievementTasks10Title => 'Primeros pasos';
+
+  @override
+  String get achievementTasks10Description => 'Completa 10 tareas';
+
+  @override
+  String get achievementStreak7Title => 'Semana firme';
+
+  @override
+  String get achievementStreak7Description => 'Racha de 7 días en un hábito';
+
+  @override
+  String get achievementPerfect1Title => 'Día perfecto';
+
+  @override
+  String get achievementPerfect1Description =>
+      'Cumple todos los hábitos de un día';
+
+  @override
+  String get achievementTasks100Title => 'Centena';
+
+  @override
+  String get achievementTasks100Description => 'Completa 100 tareas';
+
+  @override
+  String get achievementStreak30Title => 'Un mes de constancia';
+
+  @override
+  String get achievementStreak30Description => 'Racha de 30 días en un hábito';
+
+  @override
+  String get achievementPerfect7Title => 'Siete días perfectos';
+
+  @override
+  String get achievementPerfect7Description => 'Acumula 7 días perfectos';
+
+  @override
+  String get achievementStreak100Title => 'Cien días';
+
+  @override
+  String get achievementStreak100Description =>
+      'Racha de 100 días en un hábito';
+
+  @override
+  String get achievementTasks500Title => 'Imparable';
+
+  @override
+  String get achievementTasks500Description => 'Completa 500 tareas';
+
+  @override
+  String get achievementUnlocked => 'Conseguido';
+
+  @override
+  String achievementProgress(int value, int goal) {
+    return '$value/$goal';
+  }
+
+  @override
+  String achievementProgressSemantics(int value, int goal) {
+    return '$value de $goal';
+  }
+
+  @override
+  String achievementSemantics(String title, String description, String state) {
+    return '$title, $description. $state';
+  }
+
+  @override
+  String achievementToast(String title) {
+    return 'Logro: $title';
+  }
+
+  @override
+  String get statsTasksSevenDays => 'tareas en\n7 días';
+
+  @override
+  String get statsBestActiveStreak => 'mayor racha\nactiva';
+
+  @override
+  String get statsThisWeek => 'Esta semana';
+
+  @override
+  String statsBestDay(String weekday) {
+    return 'Mejor día: $weekday';
+  }
+
+  @override
+  String statsStrongestHabit(String name, int percent) {
+    return 'Hábito más fuerte: $name · $percent%';
+  }
+
+  @override
+  String statsActivityTitle(int count) {
+    return 'Actividad ($count semanas)';
+  }
+
+  @override
+  String statsBestWeekday(String weekday) {
+    return 'Tu día más productivo suele ser $weekday.';
+  }
+
+  @override
+  String statsAchievements(int done, int total) {
+    return 'Logros · $done/$total';
+  }
+
+  @override
+  String get statsCategoriesTitle => 'Categorías · 30 días';
+
+  @override
+  String get statsConsistencyTitle => 'Constancia de los hábitos · 30 días';
+
+  @override
+  String statsConsistencySemantics(String name) {
+    return 'Constancia de $name';
+  }
+
+  @override
+  String get statsMomentumTitle => 'Momentum de la semana';
+
+  @override
+  String statsMomentumDelta(String delta) {
+    return '$delta vs. semana anterior';
+  }
+
+  @override
+  String get statsNoCompletions => 'Aún no hay completadas';
+
+  @override
+  String statsCompletedTotal(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tareas completadas',
+      one: '$count tarea completada',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsDayCaption(String day, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$day, $count tareas completadas',
+      one: '$day, $count tarea completada',
+      zero: '$day, ninguna tarea completada',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get statsTasksPerDayChart => 'Tareas completadas por día';
+
+  @override
+  String get statsLegendLess => 'Menos';
+
+  @override
+  String get statsLegendMore => 'Más';
+
+  @override
+  String statsDayActivity(String day, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$day, $count completados',
+      one: '$day, $count completado',
+      zero: '$day, nada hecho',
+    );
+    return '$_temp0';
+  }
 }

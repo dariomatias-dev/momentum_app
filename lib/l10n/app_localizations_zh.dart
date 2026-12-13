@@ -1094,4 +1094,173 @@ class AppLocalizationsZh extends AppLocalizations {
   String habitDayOpen(String day) {
     return '$day，未完成';
   }
+
+  @override
+  String get achievementHabits3Title => '习惯成型';
+
+  @override
+  String get achievementHabits3Description => '创建 3 个习惯';
+
+  @override
+  String get achievementTasks10Title => '迈出第一步';
+
+  @override
+  String get achievementTasks10Description => '完成 10 个任务';
+
+  @override
+  String get achievementStreak7Title => '稳定一周';
+
+  @override
+  String get achievementStreak7Description => '某个习惯连续 7 天';
+
+  @override
+  String get achievementPerfect1Title => '完美一天';
+
+  @override
+  String get achievementPerfect1Description => '完成一天内的所有习惯';
+
+  @override
+  String get achievementTasks100Title => '百项达成';
+
+  @override
+  String get achievementTasks100Description => '完成 100 个任务';
+
+  @override
+  String get achievementStreak30Title => '坚持一月';
+
+  @override
+  String get achievementStreak30Description => '某个习惯连续 30 天';
+
+  @override
+  String get achievementPerfect7Title => '七个完美日';
+
+  @override
+  String get achievementPerfect7Description => '累计 7 个完美日';
+
+  @override
+  String get achievementStreak100Title => '百日坚持';
+
+  @override
+  String get achievementStreak100Description => '某个习惯连续 100 天';
+
+  @override
+  String get achievementTasks500Title => '势不可挡';
+
+  @override
+  String get achievementTasks500Description => '完成 500 个任务';
+
+  @override
+  String get achievementUnlocked => '已达成';
+
+  @override
+  String achievementProgress(int value, int goal) {
+    return '$value/$goal';
+  }
+
+  @override
+  String achievementProgressSemantics(int value, int goal) {
+    return '$goal 中的 $value';
+  }
+
+  @override
+  String achievementSemantics(String title, String description, String state) {
+    return '$title，$description。$state';
+  }
+
+  @override
+  String achievementToast(String title) {
+    return '成就：$title';
+  }
+
+  @override
+  String get statsTasksSevenDays => '7 天内\n完成任务';
+
+  @override
+  String get statsBestActiveStreak => '当前最长\n连续记录';
+
+  @override
+  String get statsThisWeek => '本周';
+
+  @override
+  String statsBestDay(String weekday) {
+    return '最佳日：$weekday';
+  }
+
+  @override
+  String statsStrongestHabit(String name, int percent) {
+    return '最稳定的习惯：$name · $percent%';
+  }
+
+  @override
+  String statsActivityTitle(int count) {
+    return '活动（$count 周）';
+  }
+
+  @override
+  String statsBestWeekday(String weekday) {
+    return '你效率最高的通常是$weekday。';
+  }
+
+  @override
+  String statsAchievements(int done, int total) {
+    return '成就 · $done/$total';
+  }
+
+  @override
+  String get statsCategoriesTitle => '分类 · 30 天';
+
+  @override
+  String get statsConsistencyTitle => '习惯稳定度 · 30 天';
+
+  @override
+  String statsConsistencySemantics(String name) {
+    return '“$name”的稳定度';
+  }
+
+  @override
+  String get statsMomentumTitle => '本周动力';
+
+  @override
+  String statsMomentumDelta(String delta) {
+    return '较上周 $delta';
+  }
+
+  @override
+  String get statsNoCompletions => '还没有完成记录';
+
+  @override
+  String statsCompletedTotal(int count) {
+    return '已完成 $count 个任务';
+  }
+
+  @override
+  String statsDayCaption(String day, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$day，完成 $count 个任务',
+      zero: '$day，没有完成任务',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get statsTasksPerDayChart => '每天完成的任务';
+
+  @override
+  String get statsLegendLess => '少';
+
+  @override
+  String get statsLegendMore => '多';
+
+  @override
+  String statsDayActivity(String day, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$day，完成 $count 项',
+      zero: '$day，无记录',
+    );
+    return '$_temp0';
+  }
 }
