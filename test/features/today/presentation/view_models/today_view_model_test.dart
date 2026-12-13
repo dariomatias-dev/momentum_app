@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:momentum/src/core/app_data.dart';
 import 'package:momentum/src/core/services/clock/clock_provider.dart';
+import 'package:momentum/src/core/services/clock/midnight_ticker.dart';
 import 'package:momentum/src/core/storage/storage_providers.dart';
 import 'package:momentum/src/core/utils/dates.dart';
 import 'package:momentum/src/features/habits/data/providers/habit_data_providers.dart';
@@ -52,7 +53,9 @@ void main() {
   TodayState state() => container.read(todayStateProvider);
   TodayState at(DateTime instant) {
     now = instant;
-    container.invalidate(todayStateProvider);
+    container
+      ..invalidate(currentDayProvider)
+      ..invalidate(todayStateProvider);
     return state();
   }
 

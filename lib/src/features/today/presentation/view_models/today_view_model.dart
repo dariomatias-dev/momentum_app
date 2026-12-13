@@ -1,6 +1,6 @@
 import 'package:momentum/src/core/app_data.dart';
 import 'package:momentum/src/core/services/clock/clock_provider.dart';
-import 'package:momentum/src/core/utils/dates.dart';
+import 'package:momentum/src/core/services/clock/midnight_ticker.dart';
 import 'package:momentum/src/features/stats/domain/insights/momentum_score.dart';
 import 'package:momentum/src/features/stats/domain/insights/today_insights.dart';
 import 'package:momentum/src/features/stats/domain/insights/week_summary.dart';
@@ -16,8 +16,9 @@ TodayState todayState(Ref ref) {
   final tasks = ref.watch(allTasksProvider);
   final habits = ref.watch(allHabitsProvider);
   final settings = ref.watch(currentSettingsProvider);
+  // The day turns over on its own; the time is read when it is computed.
+  final today = ref.watch(currentDayProvider);
   final now = ref.watch(clockProvider)();
-  final today = Dates.dayOf(now);
   final summary = TodayPlan.showsSummary(settings, today)
       ? WeekSummary.of(tasks, habits, today)
       : null;

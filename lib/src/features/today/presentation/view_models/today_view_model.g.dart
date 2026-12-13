@@ -52,4 +52,4 @@ final class TodayStateProvider
   }
 }
 
-String _$todayStateHash() => r'c11ca93c3a07e08803e2d725c15762245d7296fd';
+String _$todayStateHash() => r'845ae10ffd4e9e04224b7b00ec3ee500599e8444';
