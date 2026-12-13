@@ -45,6 +45,13 @@ void main() {
   }
 
   Finder title() => find.byType(TextField).first;
+  // The actions may be below the fold of the sheet.
+  Future<void> tapAction(WidgetTester tester, String label) async {
+    await tester.ensureVisible(find.text(label));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(label));
+  }
+
   List<String> titles(ProviderContainer container) => [
     for (final task in container.read(allTasksProvider)) task.title,
   ];
@@ -59,9 +66,9 @@ void main() {
     expect(canSave(tester), isFalse);
 
     await tester.enterText(title(), 'call');
-    await tester.enterText(find.byType(TextField).last, 'soon');
+    await tester.enterText(find.byType(TextField).at(1), 'soon');
     await tester.pump();
-    await tester.tap(find.text('Add'));
+    await tapAction(tester, 'Add');
     await tester.pumpAndSettle();
 
     expect(titles(container), ['call']);
@@ -79,8 +86,7 @@ void main() {
     await tester.tap(find.text('Urgent'));
     await tester.tap(find.text('Work'));
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Add'));
-    await tester.tap(find.text('Add'));
+    await tapAction(tester, 'Add');
     await tester.pumpAndSettle();
 
     final saved = container.read(allTasksProvider).single;
@@ -110,7 +116,7 @@ void main() {
 
     await tester.enterText(title(), 'water the plants');
     await tester.pump();
-    await tester.tap(find.text('Save'));
+    await tapAction(tester, 'Save');
     await tester.pumpAndSettle();
 
     expect(titles(container), ['water the plants']);
@@ -121,7 +127,7 @@ void main() {
   testWidgets('deletes the task, with undo', (tester) async {
     final container = await open(tester, task: _task);
 
-    await tester.tap(find.text('Delete'));
+    await tapAction(tester, 'Delete');
     await tester.pumpAndSettle();
     expect(titles(container), isEmpty);
 
