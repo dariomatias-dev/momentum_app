@@ -78,10 +78,6 @@ dev_dependencies:
   # Lint rules
   very_good_analysis: ^11.1.0
 
-  # Launcher icon and native splash, generated from assets/icons/
-  flutter_launcher_icons: ^0.14.4
-  flutter_native_splash: ^2.4.8
-
 flutter:
   generate: true
   uses-material-design: true
