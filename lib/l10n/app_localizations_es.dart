@@ -541,4 +541,199 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get commonSaveOrder => 'Guardar orden';
+
+  @override
+  String get taskFilterOpen => 'Abiertas';
+
+  @override
+  String get taskFilterToday => 'Hoy';
+
+  @override
+  String get taskFilterUpcoming => 'Próximas';
+
+  @override
+  String get taskFilterNoDate => 'Sin fecha';
+
+  @override
+  String get taskFilterDone => 'Completadas';
+
+  @override
+  String get taskGroupOverdue => 'Atrasadas';
+
+  @override
+  String get taskGroupToday => 'Hoy';
+
+  @override
+  String get taskGroupTomorrow => 'Mañana';
+
+  @override
+  String get taskGroupNextDays => 'En los próximos días';
+
+  @override
+  String get taskGroupLater => 'Más adelante';
+
+  @override
+  String get taskGroupNoDate => 'Sin fecha';
+
+  @override
+  String get taskSearchHint => 'Buscar tareas';
+
+  @override
+  String get taskNoResultsTitle => 'No se encontró nada';
+
+  @override
+  String get taskNoResultsMessage =>
+      'Prueba otra búsqueda o quita los filtros.';
+
+  @override
+  String get taskNoDoneTitle => 'Aún no hay logros';
+
+  @override
+  String get taskNoDoneMessage =>
+      'Las tareas completadas aparecen aquí, agrupadas por día.';
+
+  @override
+  String get taskEmptyTitle => 'Todo al día';
+
+  @override
+  String get taskEmptyMessage =>
+      'No hay tareas. ¿Planificamos el siguiente paso?';
+
+  @override
+  String get taskComplete => 'Completar';
+
+  @override
+  String get taskReopen => 'Reabrir';
+
+  @override
+  String get taskEdit => 'Editar';
+
+  @override
+  String get taskReopened => 'Tarea reabierta';
+
+  @override
+  String taskCompletedNext(String date) {
+    return 'Completada · próxima $date';
+  }
+
+  @override
+  String taskDeleted(String title) {
+    return '“$title” eliminada';
+  }
+
+  @override
+  String get taskAdded => 'Tarea añadida';
+
+  @override
+  String taskAddedFor(String date) {
+    return 'Tarea añadida para $date';
+  }
+
+  @override
+  String get taskSaved => 'Cambios guardados';
+
+  @override
+  String taskSemantics(String title, String priority) {
+    return '$title, prioridad $priority';
+  }
+
+  @override
+  String taskOverdue(String date) {
+    return 'Atrasada · $date';
+  }
+
+  @override
+  String taskMoreItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$count elementos',
+      one: '+1 elemento',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get taskEditorEditTitle => 'Editar tarea';
+
+  @override
+  String get taskEditorTitleHint => '¿Qué hay que hacer?';
+
+  @override
+  String get taskEditorNotesHint => 'Notas (opcional)';
+
+  @override
+  String get taskEditorChecklist => 'Lista';
+
+  @override
+  String get taskEditorPriority => 'Prioridad';
+
+  @override
+  String get taskEditorWhen => 'Cuándo';
+
+  @override
+  String get taskEditorCategory => 'Categoría';
+
+  @override
+  String get taskEditorInOneWeek => 'En 1 semana';
+
+  @override
+  String get taskEditorDate => 'Fecha';
+
+  @override
+  String get taskEditorTime => 'Hora';
+
+  @override
+  String get taskEditorAllDay => 'Todo el día';
+
+  @override
+  String get taskEditorClearTime => 'Quitar hora';
+
+  @override
+  String get taskEditorDateFirst => 'Primero elige una fecha';
+
+  @override
+  String get taskEditorRepeat => 'Repetir';
+
+  @override
+  String get taskEditorNoRepeat => 'No se repite';
+
+  @override
+  String get taskEditorClearRepeat => 'No repetir';
+
+  @override
+  String get taskEditorWeekly => 'Cada semana';
+
+  @override
+  String taskEditorMonthly(int day) {
+    return 'Cada mes, el día $day';
+  }
+
+  @override
+  String get commonApply => 'Aplicar';
+
+  @override
+  String get commonAdd => 'Añadir';
+
+  @override
+  String get taskEditorReminder => 'Recordatorio';
+
+  @override
+  String taskEditorReminderDefault(String time) {
+    return 'A las $time del día';
+  }
+
+  @override
+  String taskEditorReminderAt(String time) {
+    return 'A las $time';
+  }
+
+  @override
+  String get taskEditorAddItem => 'Añadir elemento';
+
+  @override
+  String get taskEditorRemoveItem => 'Quitar elemento';
+
+  @override
+  String get taskDuePattern => 'EEE, d \'de\' MMM';
 }

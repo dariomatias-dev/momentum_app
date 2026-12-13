@@ -532,4 +532,195 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get commonSaveOrder => '保存顺序';
+
+  @override
+  String get taskFilterOpen => '未完成';
+
+  @override
+  String get taskFilterToday => '今天';
+
+  @override
+  String get taskFilterUpcoming => '即将到期';
+
+  @override
+  String get taskFilterNoDate => '无日期';
+
+  @override
+  String get taskFilterDone => '已完成';
+
+  @override
+  String get taskGroupOverdue => '已逾期';
+
+  @override
+  String get taskGroupToday => '今天';
+
+  @override
+  String get taskGroupTomorrow => '明天';
+
+  @override
+  String get taskGroupNextDays => '未来几天';
+
+  @override
+  String get taskGroupLater => '更晚';
+
+  @override
+  String get taskGroupNoDate => '无日期';
+
+  @override
+  String get taskSearchHint => '搜索任务';
+
+  @override
+  String get taskNoResultsTitle => '没有找到';
+
+  @override
+  String get taskNoResultsMessage => '换个关键词或移除筛选条件。';
+
+  @override
+  String get taskNoDoneTitle => '还没有成果';
+
+  @override
+  String get taskNoDoneMessage => '完成的任务会按日期显示在这里。';
+
+  @override
+  String get taskEmptyTitle => '一切就绪';
+
+  @override
+  String get taskEmptyMessage => '这里还没有任务，不如规划下一步？';
+
+  @override
+  String get taskComplete => '完成';
+
+  @override
+  String get taskReopen => '重新打开';
+
+  @override
+  String get taskEdit => '编辑';
+
+  @override
+  String get taskReopened => '任务已重新打开';
+
+  @override
+  String taskCompletedNext(String date) {
+    return '已完成 · 下次 $date';
+  }
+
+  @override
+  String taskDeleted(String title) {
+    return '已删除“$title”';
+  }
+
+  @override
+  String get taskAdded => '任务已添加';
+
+  @override
+  String taskAddedFor(String date) {
+    return '任务已添加到$date';
+  }
+
+  @override
+  String get taskSaved => '更改已保存';
+
+  @override
+  String taskSemantics(String title, String priority) {
+    return '$title，$priority优先级';
+  }
+
+  @override
+  String taskOverdue(String date) {
+    return '已逾期 · $date';
+  }
+
+  @override
+  String taskMoreItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '另有 $count 项',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get taskEditorEditTitle => '编辑任务';
+
+  @override
+  String get taskEditorTitleHint => '需要做什么？';
+
+  @override
+  String get taskEditorNotesHint => '备注（可选）';
+
+  @override
+  String get taskEditorChecklist => '清单';
+
+  @override
+  String get taskEditorPriority => '优先级';
+
+  @override
+  String get taskEditorWhen => '时间';
+
+  @override
+  String get taskEditorCategory => '分类';
+
+  @override
+  String get taskEditorInOneWeek => '一周后';
+
+  @override
+  String get taskEditorDate => '日期';
+
+  @override
+  String get taskEditorTime => '时间';
+
+  @override
+  String get taskEditorAllDay => '全天';
+
+  @override
+  String get taskEditorClearTime => '移除时间';
+
+  @override
+  String get taskEditorDateFirst => '请先设置日期';
+
+  @override
+  String get taskEditorRepeat => '重复';
+
+  @override
+  String get taskEditorNoRepeat => '不重复';
+
+  @override
+  String get taskEditorClearRepeat => '不再重复';
+
+  @override
+  String get taskEditorWeekly => '每周';
+
+  @override
+  String taskEditorMonthly(int day) {
+    return '每月$day日';
+  }
+
+  @override
+  String get commonApply => '应用';
+
+  @override
+  String get commonAdd => '添加';
+
+  @override
+  String get taskEditorReminder => '提醒';
+
+  @override
+  String taskEditorReminderDefault(String time) {
+    return '当天 $time';
+  }
+
+  @override
+  String taskEditorReminderAt(String time) {
+    return '$time';
+  }
+
+  @override
+  String get taskEditorAddItem => '添加项目';
+
+  @override
+  String get taskEditorRemoveItem => '移除项目';
+
+  @override
+  String get taskDuePattern => 'M月d日 EEE';
 }

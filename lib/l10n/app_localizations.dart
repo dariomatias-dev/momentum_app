@@ -1043,6 +1043,342 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save order'**
   String get commonSaveOrder;
+
+  /// Filter of the open tasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get taskFilterOpen;
+
+  /// Filter of the tasks of today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get taskFilterToday;
+
+  /// Filter of the tasks ahead.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get taskFilterUpcoming;
+
+  /// Filter of the tasks without a date.
+  ///
+  /// In en, this message translates to:
+  /// **'No date'**
+  String get taskFilterNoDate;
+
+  /// Filter of the finished tasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get taskFilterDone;
+
+  /// Group of the tasks past their day.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get taskGroupOverdue;
+
+  /// Group of the tasks of today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get taskGroupToday;
+
+  /// Group of the tasks of tomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get taskGroupTomorrow;
+
+  /// Group of the tasks of the coming days.
+  ///
+  /// In en, this message translates to:
+  /// **'In the next days'**
+  String get taskGroupNextDays;
+
+  /// Group of the tasks further ahead.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get taskGroupLater;
+
+  /// Group of the tasks without a date.
+  ///
+  /// In en, this message translates to:
+  /// **'No date'**
+  String get taskGroupNoDate;
+
+  /// Placeholder of the task search.
+  ///
+  /// In en, this message translates to:
+  /// **'Search tasks'**
+  String get taskSearchHint;
+
+  /// Nothing matches the search.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found'**
+  String get taskNoResultsTitle;
+
+  /// What to do when nothing matches.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another search or remove the filters.'**
+  String get taskNoResultsMessage;
+
+  /// Nothing finished yet.
+  ///
+  /// In en, this message translates to:
+  /// **'No achievements yet'**
+  String get taskNoDoneTitle;
+
+  /// Where finished tasks will show.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished tasks show here, grouped by day.'**
+  String get taskNoDoneMessage;
+
+  /// No tasks at all.
+  ///
+  /// In en, this message translates to:
+  /// **'All caught up'**
+  String get taskEmptyTitle;
+
+  /// Invitation to plan.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks here. How about planning the next step?'**
+  String get taskEmptyMessage;
+
+  /// Action that finishes a task.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete'**
+  String get taskComplete;
+
+  /// Action that opens a task again.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen'**
+  String get taskReopen;
+
+  /// Action that opens a task to change it.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get taskEdit;
+
+  /// Said after reopening a task.
+  ///
+  /// In en, this message translates to:
+  /// **'Task reopened'**
+  String get taskReopened;
+
+  /// Said after finishing a repeating task.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed · next {date}'**
+  String taskCompletedNext(String date);
+
+  /// Said after deleting a task.
+  ///
+  /// In en, this message translates to:
+  /// **'“{title}” deleted'**
+  String taskDeleted(String title);
+
+  /// Said after adding a task.
+  ///
+  /// In en, this message translates to:
+  /// **'Task added'**
+  String get taskAdded;
+
+  /// Said after adding a task with a date.
+  ///
+  /// In en, this message translates to:
+  /// **'Task added for {date}'**
+  String taskAddedFor(String date);
+
+  /// Said after saving changes to a task.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes saved'**
+  String get taskSaved;
+
+  /// Read out for a task.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}, {priority} priority'**
+  String taskSemantics(String title, String priority);
+
+  /// Due date of a late task.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue · {date}'**
+  String taskOverdue(String date);
+
+  /// Checklist items not listed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{+1 item} other{+{count} items}}'**
+  String taskMoreItems(int count);
+
+  /// Title of the editor of an existing task.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit task'**
+  String get taskEditorEditTitle;
+
+  /// Placeholder of the title of a task.
+  ///
+  /// In en, this message translates to:
+  /// **'What needs to be done?'**
+  String get taskEditorTitleHint;
+
+  /// Placeholder of the notes of a task.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes (optional)'**
+  String get taskEditorNotesHint;
+
+  /// Section of the checklist.
+  ///
+  /// In en, this message translates to:
+  /// **'Checklist'**
+  String get taskEditorChecklist;
+
+  /// Section of the priority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get taskEditorPriority;
+
+  /// Section of the due date.
+  ///
+  /// In en, this message translates to:
+  /// **'When'**
+  String get taskEditorWhen;
+
+  /// Section of the category.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get taskEditorCategory;
+
+  /// Shortcut for a week from now.
+  ///
+  /// In en, this message translates to:
+  /// **'In 1 week'**
+  String get taskEditorInOneWeek;
+
+  /// Field of the date.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get taskEditorDate;
+
+  /// Field of the time.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get taskEditorTime;
+
+  /// A task without a time.
+  ///
+  /// In en, this message translates to:
+  /// **'All day'**
+  String get taskEditorAllDay;
+
+  /// Button that removes the time.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove time'**
+  String get taskEditorClearTime;
+
+  /// The time and the reminder need a date.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a date first'**
+  String get taskEditorDateFirst;
+
+  /// Field of the recurrence.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat'**
+  String get taskEditorRepeat;
+
+  /// A task that does not repeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Does not repeat'**
+  String get taskEditorNoRepeat;
+
+  /// Button that removes the recurrence.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not repeat'**
+  String get taskEditorClearRepeat;
+
+  /// Recurrence on chosen weekdays.
+  ///
+  /// In en, this message translates to:
+  /// **'Every week'**
+  String get taskEditorWeekly;
+
+  /// Recurrence on the day of each month.
+  ///
+  /// In en, this message translates to:
+  /// **'Every month, on day {day}'**
+  String taskEditorMonthly(int day);
+
+  /// Button that applies a choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get commonApply;
+
+  /// Button that adds.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get commonAdd;
+
+  /// Field of the reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder'**
+  String get taskEditorReminder;
+
+  /// When a task without a time is reminded.
+  ///
+  /// In en, this message translates to:
+  /// **'At {time} on the day'**
+  String taskEditorReminderDefault(String time);
+
+  /// When a task with a time is reminded.
+  ///
+  /// In en, this message translates to:
+  /// **'At {time}'**
+  String taskEditorReminderAt(String time);
+
+  /// Placeholder of a new checklist item.
+  ///
+  /// In en, this message translates to:
+  /// **'Add item'**
+  String get taskEditorAddItem;
+
+  /// Button that removes a checklist item.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove item'**
+  String get taskEditorRemoveItem;
+
+  /// Date pattern of the intl package for the due date in the editor.
+  ///
+  /// In en, this message translates to:
+  /// **'EEE, MMM d'**
+  String get taskDuePattern;
 }
 
 class _AppLocalizationsDelegate

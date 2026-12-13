@@ -719,5 +719,277 @@
   "commonSaveOrder": "Save order",
   "@commonSaveOrder": {
     "description": "Button that saves a new order."
+  },
+  "taskFilterOpen": "Open",
+  "@taskFilterOpen": {
+    "description": "Filter of the open tasks."
+  },
+  "taskFilterToday": "Today",
+  "@taskFilterToday": {
+    "description": "Filter of the tasks of today."
+  },
+  "taskFilterUpcoming": "Upcoming",
+  "@taskFilterUpcoming": {
+    "description": "Filter of the tasks ahead."
+  },
+  "taskFilterNoDate": "No date",
+  "@taskFilterNoDate": {
+    "description": "Filter of the tasks without a date."
+  },
+  "taskFilterDone": "Done",
+  "@taskFilterDone": {
+    "description": "Filter of the finished tasks."
+  },
+  "taskGroupOverdue": "Overdue",
+  "@taskGroupOverdue": {
+    "description": "Group of the tasks past their day."
+  },
+  "taskGroupToday": "Today",
+  "@taskGroupToday": {
+    "description": "Group of the tasks of today."
+  },
+  "taskGroupTomorrow": "Tomorrow",
+  "@taskGroupTomorrow": {
+    "description": "Group of the tasks of tomorrow."
+  },
+  "taskGroupNextDays": "In the next days",
+  "@taskGroupNextDays": {
+    "description": "Group of the tasks of the coming days."
+  },
+  "taskGroupLater": "Later",
+  "@taskGroupLater": {
+    "description": "Group of the tasks further ahead."
+  },
+  "taskGroupNoDate": "No date",
+  "@taskGroupNoDate": {
+    "description": "Group of the tasks without a date."
+  },
+  "taskSearchHint": "Search tasks",
+  "@taskSearchHint": {
+    "description": "Placeholder of the task search."
+  },
+  "taskNoResultsTitle": "Nothing found",
+  "@taskNoResultsTitle": {
+    "description": "Nothing matches the search."
+  },
+  "taskNoResultsMessage": "Try another search or remove the filters.",
+  "@taskNoResultsMessage": {
+    "description": "What to do when nothing matches."
+  },
+  "taskNoDoneTitle": "No achievements yet",
+  "@taskNoDoneTitle": {
+    "description": "Nothing finished yet."
+  },
+  "taskNoDoneMessage": "Finished tasks show here, grouped by day.",
+  "@taskNoDoneMessage": {
+    "description": "Where finished tasks will show."
+  },
+  "taskEmptyTitle": "All caught up",
+  "@taskEmptyTitle": {
+    "description": "No tasks at all."
+  },
+  "taskEmptyMessage": "No tasks here. How about planning the next step?",
+  "@taskEmptyMessage": {
+    "description": "Invitation to plan."
+  },
+  "taskComplete": "Complete",
+  "@taskComplete": {
+    "description": "Action that finishes a task."
+  },
+  "taskReopen": "Reopen",
+  "@taskReopen": {
+    "description": "Action that opens a task again."
+  },
+  "taskEdit": "Edit",
+  "@taskEdit": {
+    "description": "Action that opens a task to change it."
+  },
+  "taskReopened": "Task reopened",
+  "@taskReopened": {
+    "description": "Said after reopening a task."
+  },
+  "taskCompletedNext": "Completed · next {date}",
+  "@taskCompletedNext": {
+    "description": "Said after finishing a repeating task.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "taskDeleted": "“{title}” deleted",
+  "@taskDeleted": {
+    "description": "Said after deleting a task.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "taskAdded": "Task added",
+  "@taskAdded": {
+    "description": "Said after adding a task."
+  },
+  "taskAddedFor": "Task added for {date}",
+  "@taskAddedFor": {
+    "description": "Said after adding a task with a date.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "taskSaved": "Changes saved",
+  "@taskSaved": {
+    "description": "Said after saving changes to a task."
+  },
+  "taskSemantics": "{title}, {priority} priority",
+  "@taskSemantics": {
+    "description": "Read out for a task.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "priority": {
+        "type": "String"
+      }
+    }
+  },
+  "taskOverdue": "Overdue · {date}",
+  "@taskOverdue": {
+    "description": "Due date of a late task.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "taskMoreItems": "{count, plural, one{+1 item} other{+{count} items}}",
+  "@taskMoreItems": {
+    "description": "Checklist items not listed.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "taskEditorEditTitle": "Edit task",
+  "@taskEditorEditTitle": {
+    "description": "Title of the editor of an existing task."
+  },
+  "taskEditorTitleHint": "What needs to be done?",
+  "@taskEditorTitleHint": {
+    "description": "Placeholder of the title of a task."
+  },
+  "taskEditorNotesHint": "Notes (optional)",
+  "@taskEditorNotesHint": {
+    "description": "Placeholder of the notes of a task."
+  },
+  "taskEditorChecklist": "Checklist",
+  "@taskEditorChecklist": {
+    "description": "Section of the checklist."
+  },
+  "taskEditorPriority": "Priority",
+  "@taskEditorPriority": {
+    "description": "Section of the priority."
+  },
+  "taskEditorWhen": "When",
+  "@taskEditorWhen": {
+    "description": "Section of the due date."
+  },
+  "taskEditorCategory": "Category",
+  "@taskEditorCategory": {
+    "description": "Section of the category."
+  },
+  "taskEditorInOneWeek": "In 1 week",
+  "@taskEditorInOneWeek": {
+    "description": "Shortcut for a week from now."
+  },
+  "taskEditorDate": "Date",
+  "@taskEditorDate": {
+    "description": "Field of the date."
+  },
+  "taskEditorTime": "Time",
+  "@taskEditorTime": {
+    "description": "Field of the time."
+  },
+  "taskEditorAllDay": "All day",
+  "@taskEditorAllDay": {
+    "description": "A task without a time."
+  },
+  "taskEditorClearTime": "Remove time",
+  "@taskEditorClearTime": {
+    "description": "Button that removes the time."
+  },
+  "taskEditorDateFirst": "Set a date first",
+  "@taskEditorDateFirst": {
+    "description": "The time and the reminder need a date."
+  },
+  "taskEditorRepeat": "Repeat",
+  "@taskEditorRepeat": {
+    "description": "Field of the recurrence."
+  },
+  "taskEditorNoRepeat": "Does not repeat",
+  "@taskEditorNoRepeat": {
+    "description": "A task that does not repeat."
+  },
+  "taskEditorClearRepeat": "Do not repeat",
+  "@taskEditorClearRepeat": {
+    "description": "Button that removes the recurrence."
+  },
+  "taskEditorWeekly": "Every week",
+  "@taskEditorWeekly": {
+    "description": "Recurrence on chosen weekdays."
+  },
+  "taskEditorMonthly": "Every month, on day {day}",
+  "@taskEditorMonthly": {
+    "description": "Recurrence on the day of each month.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "commonApply": "Apply",
+  "@commonApply": {
+    "description": "Button that applies a choice."
+  },
+  "commonAdd": "Add",
+  "@commonAdd": {
+    "description": "Button that adds."
+  },
+  "taskEditorReminder": "Reminder",
+  "@taskEditorReminder": {
+    "description": "Field of the reminder."
+  },
+  "taskEditorReminderDefault": "At {time} on the day",
+  "@taskEditorReminderDefault": {
+    "description": "When a task without a time is reminded.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "taskEditorReminderAt": "At {time}",
+  "@taskEditorReminderAt": {
+    "description": "When a task with a time is reminded.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "taskEditorAddItem": "Add item",
+  "@taskEditorAddItem": {
+    "description": "Placeholder of a new checklist item."
+  },
+  "taskEditorRemoveItem": "Remove item",
+  "@taskEditorRemoveItem": {
+    "description": "Button that removes a checklist item."
+  },
+  "taskDuePattern": "EEE, MMM d",
+  "@taskDuePattern": {
+    "description": "Date pattern of the intl package for the due date in the editor."
   }
 }
