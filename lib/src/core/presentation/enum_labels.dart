@@ -1,4 +1,5 @@
 import 'package:momentum/l10n/app_localizations.dart';
+import 'package:momentum/src/core/shell/home_tab_provider.dart';
 import 'package:momentum/src/features/settings/domain/entities/palette_style.dart';
 import 'package:momentum/src/features/settings/domain/entities/seed_palette.dart';
 import 'package:momentum/src/features/settings/domain/entities/theme_preference.dart';
@@ -60,5 +61,16 @@ extension ThemePreferenceLabel on ThemePreference {
     ThemePreference.system => l10n.themeSystem,
     ThemePreference.light => l10n.themeLight,
     ThemePreference.dark => l10n.themeDark,
+  };
+}
+
+/// The name of a tab of the home.
+extension HomeDestinationLabel on HomeDestination {
+  /// The name in the language of [l10n].
+  String label(AppLocalizations l10n) => switch (this) {
+    HomeDestination.today => l10n.shellTodayTab,
+    HomeDestination.tasks => l10n.shellTasksTab,
+    HomeDestination.habits => l10n.shellHabitsTab,
+    HomeDestination.stats => l10n.shellStatsTab,
   };
 }

@@ -8,6 +8,7 @@ import 'package:momentum/src/core/navigation/app_router.dart';
 import 'package:momentum/src/core/navigation/navigators/habit_detail_navigator.dart';
 import 'package:momentum/src/core/navigation/navigators/home_navigator.dart';
 import 'package:momentum/src/core/navigation/navigators/settings_navigator.dart';
+import 'package:momentum/src/core/shell/home_shell.dart';
 import 'package:momentum/src/features/habits/data/providers/habit_data_providers.dart';
 import 'package:momentum/src/features/habits/domain/entities/habit.dart';
 import 'package:momentum/src/features/tasks/data/providers/task_data_providers.dart';
@@ -47,9 +48,12 @@ void main() {
   BuildContext at(WidgetTester tester, Key screen) =>
       tester.element(find.byKey(screen));
 
+  BuildContext home(WidgetTester tester) =>
+      tester.element(find.byType(HomeShell));
+
   testWidgets('each address opens its screen', (tester) async {
     await pump(tester);
-    expect(find.byKey(HomeRoute.screenKey), findsOneWidget);
+    expect(find.byType(HomeShell), findsOneWidget);
 
     await go(tester, '/settings');
     expect(find.byKey(SettingsRoute.screenKey), findsOneWidget);
@@ -67,7 +71,7 @@ void main() {
       await go(tester, '/settings');
       await go(tester, location);
 
-      expect(find.byKey(HomeRoute.screenKey), findsOneWidget);
+      expect(find.byType(HomeShell), findsOneWidget);
       expect(find.byKey(HabitDetailRoute.screenKey), findsNothing);
     }
   });
@@ -77,7 +81,7 @@ void main() {
   ) async {
     await pump(tester);
 
-    unawaited(SettingsNavigator.openSettings(at(tester, HomeRoute.screenKey)));
+    unawaited(SettingsNavigator.openSettings(home(tester)));
     await tester.pumpAndSettle();
     expect(find.byKey(SettingsRoute.screenKey), findsOneWidget);
 
@@ -85,9 +89,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(SettingsRoute.screenKey), findsNothing);
 
-    unawaited(
-      HabitDetailNavigator.openHabit(at(tester, HomeRoute.screenKey), 'abc'),
-    );
+    unawaited(HabitDetailNavigator.openHabit(home(tester), 'abc'));
     await tester.pumpAndSettle();
     expect(find.byKey(HabitDetailRoute.screenKey), findsOneWidget);
   });

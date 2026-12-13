@@ -29,6 +29,7 @@ export 'src/components/overflow_menu_button.dart';
 export 'src/components/overflow_menu_item.dart';
 export 'src/components/page_keep_alive.dart';
 export 'src/components/picker_tile.dart';
+export 'src/components/readable_width.dart';
 export 'src/components/reorder_sheet.dart';
 export 'src/components/section_header.dart';
 export 'src/components/segmented_group.dart';
