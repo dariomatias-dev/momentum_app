@@ -13,6 +13,7 @@ import 'package:momentum/src/features/habits/presentation/widgets/habit_editor/h
 import 'package:momentum/src/features/habits/presentation/widgets/habit_editor/icon_picker.dart';
 import 'package:momentum/src/features/habits/presentation/widgets/habit_editor/name_field.dart';
 import 'package:momentum/src/features/habits/presentation/widgets/habit_editor/shape_picker.dart';
+import 'package:momentum/src/features/habits/presentation/widgets/habit_editor/target_field.dart';
 
 /// Opens the editor of [habit], or of a new habit, as a sheet.
 Future<void> showHabitEditor(BuildContext context, {Habit? habit}) =>
@@ -135,6 +136,12 @@ class HabitEditorSheet extends ConsumerWidget {
                   FrequencyField(
                     selected: draft.weekdays,
                     onChanged: editor.setWeekdays,
+                  ),
+                  TargetField(
+                    target: draft.target,
+                    unit: draft.unit,
+                    onTargetChanged: editor.setTarget,
+                    onUnitChanged: editor.setUnit,
                   ),
                   const SizedBox(height: AppSpacing.xl),
                   EditorActions(

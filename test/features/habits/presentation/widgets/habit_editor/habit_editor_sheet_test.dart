@@ -141,6 +141,26 @@ void main() {
     await settleToast(tester);
   });
 
+  testWidgets('the goal and its unit are saved', (tester) async {
+    final container = await open(tester, stored);
+
+    Future<void> pick(Finder finder) async {
+      await tester.ensureVisible(finder);
+      await frames(tester);
+      await tester.tap(finder);
+      await frames(tester);
+    }
+
+    await pick(find.byTooltip('Raise the goal'));
+    await tester.enterText(find.byType(TextField).last, ' cups ');
+    await frames(tester);
+    await pick(find.text('Save'));
+
+    final saved = container.read(habitsViewModelProvider).single;
+    expect((saved.target, saved.unit), (2, 'cups'));
+    await settleToast(tester);
+  });
+
   testWidgets('leaving an untouched sheet just closes it', (tester) async {
     await open(tester);
     expect(find.byType(AnimatedShape), findsOneWidget);

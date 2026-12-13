@@ -29,6 +29,12 @@ class HabitEditorViewModel extends _$HabitEditorViewModel {
   /// Changes the days it is kept on.
   void setWeekdays(Set<int> days) => state = state.copyWith(weekdays: days);
 
+  /// Changes how many times a day completes it.
+  void setTarget(int target) => state = state.copyWith(target: target);
+
+  /// Changes what is counted.
+  void setUnit(String unit) => state = state.copyWith(unit: unit);
+
   /// Stores the draft. Returns false, storing nothing, when it can't be saved.
   bool save() {
     final draft = state;
