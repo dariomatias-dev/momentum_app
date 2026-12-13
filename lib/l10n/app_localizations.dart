@@ -803,6 +803,234 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Close menu'**
   String get commonCloseMenu;
+
+  /// Title of the sheet that orders the tasks of the day.
+  ///
+  /// In en, this message translates to:
+  /// **'Order of the day'**
+  String get todayOrderTitle;
+
+  /// Section of the habits of the day.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s habits'**
+  String get todayHabitsTitle;
+
+  /// Section of the tasks of the day.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get todayTasksTitle;
+
+  /// Section of the tasks of the day, with how many are open.
+  ///
+  /// In en, this message translates to:
+  /// **'For today · {count}'**
+  String todayTasksCountTitle(int count);
+
+  /// Button that orders the tasks of the day.
+  ///
+  /// In en, this message translates to:
+  /// **'Reorder tasks'**
+  String get todayReorderTooltip;
+
+  /// Heading of the tasks finished today, with how many.
+  ///
+  /// In en, this message translates to:
+  /// **'Done today · {count}'**
+  String todayDoneTitle(int count);
+
+  /// Every task of the day is finished.
+  ///
+  /// In en, this message translates to:
+  /// **'All of today\'s tasks are done.'**
+  String get todayAllDoneMessage;
+
+  /// No task for the day.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks for today.'**
+  String get todayNoTasksMessage;
+
+  /// Heading of the card with the progress of the day.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s progress'**
+  String get todayHeroTitle;
+
+  /// Read out for the progress bar of the day.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress of the day'**
+  String get todayHeroSemantics;
+
+  /// How many tasks and habits of the day are done.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} items'**
+  String todayHeroItems(int done, int total);
+
+  /// The momentum score. The first word is a brand name.
+  ///
+  /// In en, this message translates to:
+  /// **'Momentum {score}'**
+  String todayHeroMomentum(int score);
+
+  /// Said when nothing is planned.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing planned. A free day to get ahead.'**
+  String get todayStageNothingPlanned;
+
+  /// Said when nothing is done yet.
+  ///
+  /// In en, this message translates to:
+  /// **'One step at a time.'**
+  String get todayStageNotStarted;
+
+  /// Said under a third of the day.
+  ///
+  /// In en, this message translates to:
+  /// **'You started! Every step counts.'**
+  String get todayStageStarted;
+
+  /// Said from a third of the day.
+  ///
+  /// In en, this message translates to:
+  /// **'Good pace. Keep it up.'**
+  String get todayStageSteady;
+
+  /// Said from two thirds of the day.
+  ///
+  /// In en, this message translates to:
+  /// **'Final stretch — almost there.'**
+  String get todayStageClosing;
+
+  /// Said when the day is complete.
+  ///
+  /// In en, this message translates to:
+  /// **'Day complete! You kept the rhythm.'**
+  String get todayStageComplete;
+
+  /// Title of the first use.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Momentum'**
+  String get todayWelcomeTitle;
+
+  /// What the app is for, on the first use.
+  ///
+  /// In en, this message translates to:
+  /// **'Organize tasks, grow habits and watch your rhythm build day by day.'**
+  String get todayWelcomeMessage;
+
+  /// Button to create the first task.
+  ///
+  /// In en, this message translates to:
+  /// **'First task'**
+  String get todayWelcomeFirstTask;
+
+  /// Button that loads the example data.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore with example data'**
+  String get todayWelcomeSample;
+
+  /// Said after loading the example data.
+  ///
+  /// In en, this message translates to:
+  /// **'Example data loaded. Explore freely!'**
+  String get todayWelcomeSampleLoaded;
+
+  /// Closes a card for good.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get commonDismiss;
+
+  /// Said after finishing a task.
+  ///
+  /// In en, this message translates to:
+  /// **'Task completed'**
+  String get commonTaskCompleted;
+
+  /// Title of the recap of the week.
+  ///
+  /// In en, this message translates to:
+  /// **'Your week'**
+  String get todaySummaryTitle;
+
+  /// The momentum did not change.
+  ///
+  /// In en, this message translates to:
+  /// **'same as last week'**
+  String get todaySummarySameWeek;
+
+  /// Change of momentum, already signed.
+  ///
+  /// In en, this message translates to:
+  /// **'{delta} vs. last week'**
+  String todaySummaryDelta(String delta);
+
+  /// Label under the score of the week.
+  ///
+  /// In en, this message translates to:
+  /// **'momentum · {delta}'**
+  String todaySummaryMomentum(String delta);
+
+  /// Label under the number of tasks of the week.
+  ///
+  /// In en, this message translates to:
+  /// **'tasks'**
+  String get todaySummaryTasks;
+
+  /// Label under the number of habit days of the week.
+  ///
+  /// In en, this message translates to:
+  /// **'check-ins'**
+  String get todaySummaryCheckIns;
+
+  /// Best day of the week.
+  ///
+  /// In en, this message translates to:
+  /// **'Best day: {weekday}, {date}'**
+  String todaySummaryBestDay(String weekday, String date);
+
+  /// Habit kept best, with its rate.
+  ///
+  /// In en, this message translates to:
+  /// **'Strongest habit: {name} ({percent}%)'**
+  String todaySummaryStrongestHabit(String name, int percent);
+
+  /// Title of the offer to move open tasks to tomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan tomorrow'**
+  String get todayPlanTitle;
+
+  /// How many tasks are still open.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 task was left open today.} other{{count} tasks were left open today.}}'**
+  String todayPlanMessage(int count);
+
+  /// Tasks not listed on the card.
+  ///
+  /// In en, this message translates to:
+  /// **'and {count} more'**
+  String todayPlanMore(int count);
+
+  /// Button that moves the open tasks to tomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Move to tomorrow} other{Move {count} to tomorrow}}'**
+  String todayPlanMove(int count);
+
+  /// Said after moving tasks to tomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Task moved to tomorrow} other{{count} tasks moved to tomorrow}}'**
+  String todayPlanMoved(int count);
 }
 
 class _AppLocalizationsDelegate

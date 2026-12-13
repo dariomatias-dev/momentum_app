@@ -372,4 +372,158 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get commonCloseMenu => '关闭菜单';
+
+  @override
+  String get todayOrderTitle => '今日顺序';
+
+  @override
+  String get todayHabitsTitle => '今日习惯';
+
+  @override
+  String get todayTasksTitle => '任务';
+
+  @override
+  String todayTasksCountTitle(int count) {
+    return '今日待办 · $count';
+  }
+
+  @override
+  String get todayReorderTooltip => '重新排序任务';
+
+  @override
+  String todayDoneTitle(int count) {
+    return '今日已完成 · $count';
+  }
+
+  @override
+  String get todayAllDoneMessage => '今天的任务已全部完成。';
+
+  @override
+  String get todayNoTasksMessage => '今天没有任务。';
+
+  @override
+  String get todayHeroTitle => '今日进度';
+
+  @override
+  String get todayHeroSemantics => '当日进度';
+
+  @override
+  String todayHeroItems(int done, int total) {
+    return '已完成 $done/$total 项';
+  }
+
+  @override
+  String todayHeroMomentum(int score) {
+    return 'Momentum $score';
+  }
+
+  @override
+  String get todayStageNothingPlanned => '暂无安排，正好自由发挥。';
+
+  @override
+  String get todayStageNotStarted => '一步一步来。';
+
+  @override
+  String get todayStageStarted => '开始啦！每一步都算数。';
+
+  @override
+  String get todayStageSteady => '节奏不错，继续保持。';
+
+  @override
+  String get todayStageClosing => '最后冲刺，就快完成了。';
+
+  @override
+  String get todayStageComplete => '今天圆满完成！节奏保持得很好。';
+
+  @override
+  String get todayWelcomeTitle => '欢迎使用 Momentum';
+
+  @override
+  String get todayWelcomeMessage => '整理任务，养成习惯，看着节奏一天天提升。';
+
+  @override
+  String get todayWelcomeFirstTask => '第一个任务';
+
+  @override
+  String get todayWelcomeSample => '用示例数据体验';
+
+  @override
+  String get todayWelcomeSampleLoaded => '示例数据已载入，尽情探索吧！';
+
+  @override
+  String get commonDismiss => '忽略';
+
+  @override
+  String get commonTaskCompleted => '任务已完成';
+
+  @override
+  String get todaySummaryTitle => '你的一周';
+
+  @override
+  String get todaySummarySameWeek => '与上周持平';
+
+  @override
+  String todaySummaryDelta(String delta) {
+    return '较上周 $delta';
+  }
+
+  @override
+  String todaySummaryMomentum(String delta) {
+    return '势头 · $delta';
+  }
+
+  @override
+  String get todaySummaryTasks => '任务';
+
+  @override
+  String get todaySummaryCheckIns => '打卡';
+
+  @override
+  String todaySummaryBestDay(String weekday, String date) {
+    return '最佳日期：$weekday，$date';
+  }
+
+  @override
+  String todaySummaryStrongestHabit(String name, int percent) {
+    return '最稳的习惯：$name（$percent%）';
+  }
+
+  @override
+  String get todayPlanTitle => '规划明天';
+
+  @override
+  String todayPlanMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '今天还有 $count 个任务未完成。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todayPlanMore(int count) {
+    return '另有 $count 项';
+  }
+
+  @override
+  String todayPlanMove(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '将 $count 项移到明天',
+      one: '移到明天',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todayPlanMoved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已将 $count 项任务移到明天',
+    );
+    return '$_temp0';
+  }
 }

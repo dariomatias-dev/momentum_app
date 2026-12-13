@@ -490,5 +490,226 @@
   "commonCloseMenu": "Close menu",
   "@commonCloseMenu": {
     "description": "Read out for the button that closes a menu."
+  },
+  "todayOrderTitle": "Order of the day",
+  "@todayOrderTitle": {
+    "description": "Title of the sheet that orders the tasks of the day."
+  },
+  "todayHabitsTitle": "Today's habits",
+  "@todayHabitsTitle": {
+    "description": "Section of the habits of the day."
+  },
+  "todayTasksTitle": "Tasks",
+  "@todayTasksTitle": {
+    "description": "Section of the tasks of the day."
+  },
+  "todayTasksCountTitle": "For today · {count}",
+  "@todayTasksCountTitle": {
+    "description": "Section of the tasks of the day, with how many are open.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayReorderTooltip": "Reorder tasks",
+  "@todayReorderTooltip": {
+    "description": "Button that orders the tasks of the day."
+  },
+  "todayDoneTitle": "Done today · {count}",
+  "@todayDoneTitle": {
+    "description": "Heading of the tasks finished today, with how many.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayAllDoneMessage": "All of today's tasks are done.",
+  "@todayAllDoneMessage": {
+    "description": "Every task of the day is finished."
+  },
+  "todayNoTasksMessage": "No tasks for today.",
+  "@todayNoTasksMessage": {
+    "description": "No task for the day."
+  },
+  "todayHeroTitle": "Today's progress",
+  "@todayHeroTitle": {
+    "description": "Heading of the card with the progress of the day."
+  },
+  "todayHeroSemantics": "Progress of the day",
+  "@todayHeroSemantics": {
+    "description": "Read out for the progress bar of the day."
+  },
+  "todayHeroItems": "{done} of {total} items",
+  "@todayHeroItems": {
+    "description": "How many tasks and habits of the day are done.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "todayHeroMomentum": "Momentum {score}",
+  "@todayHeroMomentum": {
+    "description": "The momentum score. The first word is a brand name.",
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "todayStageNothingPlanned": "Nothing planned. A free day to get ahead.",
+  "@todayStageNothingPlanned": {
+    "description": "Said when nothing is planned."
+  },
+  "todayStageNotStarted": "One step at a time.",
+  "@todayStageNotStarted": {
+    "description": "Said when nothing is done yet."
+  },
+  "todayStageStarted": "You started! Every step counts.",
+  "@todayStageStarted": {
+    "description": "Said under a third of the day."
+  },
+  "todayStageSteady": "Good pace. Keep it up.",
+  "@todayStageSteady": {
+    "description": "Said from a third of the day."
+  },
+  "todayStageClosing": "Final stretch — almost there.",
+  "@todayStageClosing": {
+    "description": "Said from two thirds of the day."
+  },
+  "todayStageComplete": "Day complete! You kept the rhythm.",
+  "@todayStageComplete": {
+    "description": "Said when the day is complete."
+  },
+  "todayWelcomeTitle": "Welcome to Momentum",
+  "@todayWelcomeTitle": {
+    "description": "Title of the first use."
+  },
+  "todayWelcomeMessage": "Organize tasks, grow habits and watch your rhythm build day by day.",
+  "@todayWelcomeMessage": {
+    "description": "What the app is for, on the first use."
+  },
+  "todayWelcomeFirstTask": "First task",
+  "@todayWelcomeFirstTask": {
+    "description": "Button to create the first task."
+  },
+  "todayWelcomeSample": "Explore with example data",
+  "@todayWelcomeSample": {
+    "description": "Button that loads the example data."
+  },
+  "todayWelcomeSampleLoaded": "Example data loaded. Explore freely!",
+  "@todayWelcomeSampleLoaded": {
+    "description": "Said after loading the example data."
+  },
+  "commonDismiss": "Dismiss",
+  "@commonDismiss": {
+    "description": "Closes a card for good."
+  },
+  "commonTaskCompleted": "Task completed",
+  "@commonTaskCompleted": {
+    "description": "Said after finishing a task."
+  },
+  "todaySummaryTitle": "Your week",
+  "@todaySummaryTitle": {
+    "description": "Title of the recap of the week."
+  },
+  "todaySummarySameWeek": "same as last week",
+  "@todaySummarySameWeek": {
+    "description": "The momentum did not change."
+  },
+  "todaySummaryDelta": "{delta} vs. last week",
+  "@todaySummaryDelta": {
+    "description": "Change of momentum, already signed.",
+    "placeholders": {
+      "delta": {
+        "type": "String"
+      }
+    }
+  },
+  "todaySummaryMomentum": "momentum · {delta}",
+  "@todaySummaryMomentum": {
+    "description": "Label under the score of the week.",
+    "placeholders": {
+      "delta": {
+        "type": "String"
+      }
+    }
+  },
+  "todaySummaryTasks": "tasks",
+  "@todaySummaryTasks": {
+    "description": "Label under the number of tasks of the week."
+  },
+  "todaySummaryCheckIns": "check-ins",
+  "@todaySummaryCheckIns": {
+    "description": "Label under the number of habit days of the week."
+  },
+  "todaySummaryBestDay": "Best day: {weekday}, {date}",
+  "@todaySummaryBestDay": {
+    "description": "Best day of the week.",
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "todaySummaryStrongestHabit": "Strongest habit: {name} ({percent}%)",
+  "@todaySummaryStrongestHabit": {
+    "description": "Habit kept best, with its rate.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "todayPlanTitle": "Plan tomorrow",
+  "@todayPlanTitle": {
+    "description": "Title of the offer to move open tasks to tomorrow."
+  },
+  "todayPlanMessage": "{count, plural, one{1 task was left open today.} other{{count} tasks were left open today.}}",
+  "@todayPlanMessage": {
+    "description": "How many tasks are still open.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayPlanMore": "and {count} more",
+  "@todayPlanMore": {
+    "description": "Tasks not listed on the card.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayPlanMove": "{count, plural, one{Move to tomorrow} other{Move {count} to tomorrow}}",
+  "@todayPlanMove": {
+    "description": "Button that moves the open tasks to tomorrow.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayPlanMoved": "{count, plural, one{Task moved to tomorrow} other{{count} tasks moved to tomorrow}}",
+  "@todayPlanMoved": {
+    "description": "Said after moving tasks to tomorrow.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

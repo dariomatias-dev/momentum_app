@@ -375,4 +375,162 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get commonCloseMenu => 'Close menu';
+
+  @override
+  String get todayOrderTitle => 'Order of the day';
+
+  @override
+  String get todayHabitsTitle => 'Today\'s habits';
+
+  @override
+  String get todayTasksTitle => 'Tasks';
+
+  @override
+  String todayTasksCountTitle(int count) {
+    return 'For today · $count';
+  }
+
+  @override
+  String get todayReorderTooltip => 'Reorder tasks';
+
+  @override
+  String todayDoneTitle(int count) {
+    return 'Done today · $count';
+  }
+
+  @override
+  String get todayAllDoneMessage => 'All of today\'s tasks are done.';
+
+  @override
+  String get todayNoTasksMessage => 'No tasks for today.';
+
+  @override
+  String get todayHeroTitle => 'Today\'s progress';
+
+  @override
+  String get todayHeroSemantics => 'Progress of the day';
+
+  @override
+  String todayHeroItems(int done, int total) {
+    return '$done of $total items';
+  }
+
+  @override
+  String todayHeroMomentum(int score) {
+    return 'Momentum $score';
+  }
+
+  @override
+  String get todayStageNothingPlanned =>
+      'Nothing planned. A free day to get ahead.';
+
+  @override
+  String get todayStageNotStarted => 'One step at a time.';
+
+  @override
+  String get todayStageStarted => 'You started! Every step counts.';
+
+  @override
+  String get todayStageSteady => 'Good pace. Keep it up.';
+
+  @override
+  String get todayStageClosing => 'Final stretch — almost there.';
+
+  @override
+  String get todayStageComplete => 'Day complete! You kept the rhythm.';
+
+  @override
+  String get todayWelcomeTitle => 'Welcome to Momentum';
+
+  @override
+  String get todayWelcomeMessage =>
+      'Organize tasks, grow habits and watch your rhythm build day by day.';
+
+  @override
+  String get todayWelcomeFirstTask => 'First task';
+
+  @override
+  String get todayWelcomeSample => 'Explore with example data';
+
+  @override
+  String get todayWelcomeSampleLoaded => 'Example data loaded. Explore freely!';
+
+  @override
+  String get commonDismiss => 'Dismiss';
+
+  @override
+  String get commonTaskCompleted => 'Task completed';
+
+  @override
+  String get todaySummaryTitle => 'Your week';
+
+  @override
+  String get todaySummarySameWeek => 'same as last week';
+
+  @override
+  String todaySummaryDelta(String delta) {
+    return '$delta vs. last week';
+  }
+
+  @override
+  String todaySummaryMomentum(String delta) {
+    return 'momentum · $delta';
+  }
+
+  @override
+  String get todaySummaryTasks => 'tasks';
+
+  @override
+  String get todaySummaryCheckIns => 'check-ins';
+
+  @override
+  String todaySummaryBestDay(String weekday, String date) {
+    return 'Best day: $weekday, $date';
+  }
+
+  @override
+  String todaySummaryStrongestHabit(String name, int percent) {
+    return 'Strongest habit: $name ($percent%)';
+  }
+
+  @override
+  String get todayPlanTitle => 'Plan tomorrow';
+
+  @override
+  String todayPlanMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks were left open today.',
+      one: '1 task was left open today.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todayPlanMore(int count) {
+    return 'and $count more';
+  }
+
+  @override
+  String todayPlanMove(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Move $count to tomorrow',
+      one: 'Move to tomorrow',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todayPlanMoved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks moved to tomorrow',
+      one: 'Task moved to tomorrow',
+    );
+    return '$_temp0';
+  }
 }
