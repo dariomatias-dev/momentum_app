@@ -62,6 +62,12 @@ class HabitDao extends DatabaseAccessor<AppDatabase> with _$HabitDaoMixin {
     ];
   });
 
+  /// The place of each habit in the list, by id.
+  Future<Map<String, int>> sortIndexes() async => {
+    for (final habit in await select(habitsTable).get())
+      habit.id: habit.sortIndex,
+  };
+
   static Map<String, List<T>> _byHabit<T>(
     List<T> rows,
     String Function(T) habitId,
