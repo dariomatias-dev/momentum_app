@@ -96,4 +96,160 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sampleDonePlants => 'Water the plants';
+
+  @override
+  String get shellTodayTab => 'Today';
+
+  @override
+  String get shellTasksTab => 'Tasks';
+
+  @override
+  String get shellHabitsTab => 'Habits';
+
+  @override
+  String get shellStatsTab => 'Stats';
+
+  @override
+  String get shellSettings => 'Settings';
+
+  @override
+  String get commonCreate => 'Create';
+
+  @override
+  String get commonNewTask => 'New task';
+
+  @override
+  String get commonNewHabit => 'New habit';
+
+  @override
+  String get commonUndo => 'Undo';
+
+  @override
+  String get commonSave => 'Save';
+
+  @override
+  String get commonDelete => 'Delete';
+
+  @override
+  String get commonCancel => 'Cancel';
+
+  @override
+  String get commonNotNow => 'Not now';
+
+  @override
+  String get commonContinue => 'Continue';
+
+  @override
+  String get commonMoreOptions => 'More options';
+
+  @override
+  String get priorityLow => 'Low';
+
+  @override
+  String get priorityMedium => 'Medium';
+
+  @override
+  String get priorityHigh => 'High';
+
+  @override
+  String get priorityUrgent => 'Urgent';
+
+  @override
+  String get categoryPersonal => 'Personal';
+
+  @override
+  String get categoryWork => 'Work';
+
+  @override
+  String get categoryStudy => 'Study';
+
+  @override
+  String get categoryHealth => 'Health';
+
+  @override
+  String get categoryHome => 'Home';
+
+  @override
+  String get categoryErrands => 'Errands';
+
+  @override
+  String get paletteBlue => 'Blue';
+
+  @override
+  String get paletteIndigo => 'Indigo';
+
+  @override
+  String get paletteTeal => 'Teal';
+
+  @override
+  String get paletteViolet => 'Violet';
+
+  @override
+  String get paletteRose => 'Rose';
+
+  @override
+  String get paletteAmber => 'Amber';
+
+  @override
+  String get styleFidelity => 'Faithful';
+
+  @override
+  String get styleTonal => 'Tonal';
+
+  @override
+  String get styleVibrant => 'Vibrant';
+
+  @override
+  String get styleExpressive => 'Expressive';
+
+  @override
+  String get themeSystem => 'System';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get weekdayShortMonday => 'Mon';
+
+  @override
+  String get weekdayShortTuesday => 'Tue';
+
+  @override
+  String get weekdayShortWednesday => 'Wed';
+
+  @override
+  String get weekdayShortThursday => 'Thu';
+
+  @override
+  String get weekdayShortFriday => 'Fri';
+
+  @override
+  String get weekdayShortSaturday => 'Sat';
+
+  @override
+  String get weekdayShortSunday => 'Sun';
+
+  @override
+  String get dayToday => 'Today';
+
+  @override
+  String get dayTomorrow => 'Tomorrow';
+
+  @override
+  String get dayYesterday => 'Yesterday';
+
+  @override
+  String get greetingDawn => 'Good night';
+
+  @override
+  String get greetingMorning => 'Good morning';
+
+  @override
+  String get greetingAfternoon => 'Good afternoon';
+
+  @override
+  String get greetingEvening => 'Good evening';
 }

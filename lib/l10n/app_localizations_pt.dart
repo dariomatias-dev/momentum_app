@@ -96,4 +96,160 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get sampleDonePlants => 'Regar as plantas';
+
+  @override
+  String get shellTodayTab => 'Hoje';
+
+  @override
+  String get shellTasksTab => 'Tarefas';
+
+  @override
+  String get shellHabitsTab => 'Hábitos';
+
+  @override
+  String get shellStatsTab => 'Estatísticas';
+
+  @override
+  String get shellSettings => 'Ajustes';
+
+  @override
+  String get commonCreate => 'Criar';
+
+  @override
+  String get commonNewTask => 'Nova tarefa';
+
+  @override
+  String get commonNewHabit => 'Novo hábito';
+
+  @override
+  String get commonUndo => 'Desfazer';
+
+  @override
+  String get commonSave => 'Salvar';
+
+  @override
+  String get commonDelete => 'Excluir';
+
+  @override
+  String get commonCancel => 'Cancelar';
+
+  @override
+  String get commonNotNow => 'Agora não';
+
+  @override
+  String get commonContinue => 'Continuar';
+
+  @override
+  String get commonMoreOptions => 'Mais opções';
+
+  @override
+  String get priorityLow => 'Baixa';
+
+  @override
+  String get priorityMedium => 'Média';
+
+  @override
+  String get priorityHigh => 'Alta';
+
+  @override
+  String get priorityUrgent => 'Urgente';
+
+  @override
+  String get categoryPersonal => 'Pessoal';
+
+  @override
+  String get categoryWork => 'Trabalho';
+
+  @override
+  String get categoryStudy => 'Estudos';
+
+  @override
+  String get categoryHealth => 'Saúde';
+
+  @override
+  String get categoryHome => 'Casa';
+
+  @override
+  String get categoryErrands => 'Compras';
+
+  @override
+  String get paletteBlue => 'Azul';
+
+  @override
+  String get paletteIndigo => 'Índigo';
+
+  @override
+  String get paletteTeal => 'Petróleo';
+
+  @override
+  String get paletteViolet => 'Violeta';
+
+  @override
+  String get paletteRose => 'Rosa';
+
+  @override
+  String get paletteAmber => 'Âmbar';
+
+  @override
+  String get styleFidelity => 'Fiel';
+
+  @override
+  String get styleTonal => 'Tonal';
+
+  @override
+  String get styleVibrant => 'Vibrante';
+
+  @override
+  String get styleExpressive => 'Expressiva';
+
+  @override
+  String get themeSystem => 'Sistema';
+
+  @override
+  String get themeLight => 'Claro';
+
+  @override
+  String get themeDark => 'Escuro';
+
+  @override
+  String get weekdayShortMonday => 'seg';
+
+  @override
+  String get weekdayShortTuesday => 'ter';
+
+  @override
+  String get weekdayShortWednesday => 'qua';
+
+  @override
+  String get weekdayShortThursday => 'qui';
+
+  @override
+  String get weekdayShortFriday => 'sex';
+
+  @override
+  String get weekdayShortSaturday => 'sáb';
+
+  @override
+  String get weekdayShortSunday => 'dom';
+
+  @override
+  String get dayToday => 'Hoje';
+
+  @override
+  String get dayTomorrow => 'Amanhã';
+
+  @override
+  String get dayYesterday => 'Ontem';
+
+  @override
+  String get greetingDawn => 'Boa madrugada';
+
+  @override
+  String get greetingMorning => 'Bom dia';
+
+  @override
+  String get greetingAfternoon => 'Boa tarde';
+
+  @override
+  String get greetingEvening => 'Boa noite';
 }

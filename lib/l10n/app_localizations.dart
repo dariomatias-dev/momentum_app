@@ -275,6 +275,318 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Water the plants'**
   String get sampleDonePlants;
+
+  /// Navigation tab of the day.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get shellTodayTab;
+
+  /// Navigation tab of the tasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get shellTasksTab;
+
+  /// Navigation tab of the habits.
+  ///
+  /// In en, this message translates to:
+  /// **'Habits'**
+  String get shellHabitsTab;
+
+  /// Navigation tab of the statistics.
+  ///
+  /// In en, this message translates to:
+  /// **'Stats'**
+  String get shellStatsTab;
+
+  /// Title of the settings screen and of the button that opens it.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get shellSettings;
+
+  /// Button that creates something.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get commonCreate;
+
+  /// Action and title to create a task.
+  ///
+  /// In en, this message translates to:
+  /// **'New task'**
+  String get commonNewTask;
+
+  /// Action and title to create a habit.
+  ///
+  /// In en, this message translates to:
+  /// **'New habit'**
+  String get commonNewHabit;
+
+  /// Reverts the last action.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get commonUndo;
+
+  /// Button that saves.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get commonSave;
+
+  /// Button that deletes.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get commonDelete;
+
+  /// Button that gives up.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get commonCancel;
+
+  /// Puts an offer off.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get commonNotNow;
+
+  /// Button that goes on.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get commonContinue;
+
+  /// Button that opens a menu of further actions.
+  ///
+  /// In en, this message translates to:
+  /// **'More options'**
+  String get commonMoreOptions;
+
+  /// Task priority.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get priorityLow;
+
+  /// Task priority.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get priorityMedium;
+
+  /// Task priority.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get priorityHigh;
+
+  /// Task priority.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent'**
+  String get priorityUrgent;
+
+  /// Task category.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal'**
+  String get categoryPersonal;
+
+  /// Task category.
+  ///
+  /// In en, this message translates to:
+  /// **'Work'**
+  String get categoryWork;
+
+  /// Task category.
+  ///
+  /// In en, this message translates to:
+  /// **'Study'**
+  String get categoryStudy;
+
+  /// Task category.
+  ///
+  /// In en, this message translates to:
+  /// **'Health'**
+  String get categoryHealth;
+
+  /// Task category: the house.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get categoryHome;
+
+  /// Task category: shopping and errands.
+  ///
+  /// In en, this message translates to:
+  /// **'Errands'**
+  String get categoryErrands;
+
+  /// Name of a color of the theme.
+  ///
+  /// In en, this message translates to:
+  /// **'Blue'**
+  String get paletteBlue;
+
+  /// Name of a color of the theme.
+  ///
+  /// In en, this message translates to:
+  /// **'Indigo'**
+  String get paletteIndigo;
+
+  /// Name of a color of the theme.
+  ///
+  /// In en, this message translates to:
+  /// **'Teal'**
+  String get paletteTeal;
+
+  /// Name of a color of the theme.
+  ///
+  /// In en, this message translates to:
+  /// **'Violet'**
+  String get paletteViolet;
+
+  /// Name of a color of the theme.
+  ///
+  /// In en, this message translates to:
+  /// **'Rose'**
+  String get paletteRose;
+
+  /// Name of a color of the theme.
+  ///
+  /// In en, this message translates to:
+  /// **'Amber'**
+  String get paletteAmber;
+
+  /// Palette style that keeps the chosen color.
+  ///
+  /// In en, this message translates to:
+  /// **'Faithful'**
+  String get styleFidelity;
+
+  /// Palette style of soft tones.
+  ///
+  /// In en, this message translates to:
+  /// **'Tonal'**
+  String get styleTonal;
+
+  /// Palette style of saturated colors.
+  ///
+  /// In en, this message translates to:
+  /// **'Vibrant'**
+  String get styleVibrant;
+
+  /// Palette style that mixes hues.
+  ///
+  /// In en, this message translates to:
+  /// **'Expressive'**
+  String get styleExpressive;
+
+  /// Brightness following the system.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get themeSystem;
+
+  /// Light brightness.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeLight;
+
+  /// Dark brightness.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeDark;
+
+  /// Monday, abbreviated.
+  ///
+  /// In en, this message translates to:
+  /// **'Mon'**
+  String get weekdayShortMonday;
+
+  /// Tuesday, abbreviated.
+  ///
+  /// In en, this message translates to:
+  /// **'Tue'**
+  String get weekdayShortTuesday;
+
+  /// Wednesday, abbreviated.
+  ///
+  /// In en, this message translates to:
+  /// **'Wed'**
+  String get weekdayShortWednesday;
+
+  /// Thursday, abbreviated.
+  ///
+  /// In en, this message translates to:
+  /// **'Thu'**
+  String get weekdayShortThursday;
+
+  /// Friday, abbreviated.
+  ///
+  /// In en, this message translates to:
+  /// **'Fri'**
+  String get weekdayShortFriday;
+
+  /// Saturday, abbreviated.
+  ///
+  /// In en, this message translates to:
+  /// **'Sat'**
+  String get weekdayShortSaturday;
+
+  /// Sunday, abbreviated.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun'**
+  String get weekdayShortSunday;
+
+  /// The current day, as a due date.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get dayToday;
+
+  /// The next day, as a due date.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get dayTomorrow;
+
+  /// The previous day, as a due date.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get dayYesterday;
+
+  /// Greeting from midnight to 5 am.
+  ///
+  /// In en, this message translates to:
+  /// **'Good night'**
+  String get greetingDawn;
+
+  /// Greeting from 5 am to noon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning'**
+  String get greetingMorning;
+
+  /// Greeting from noon to 6 pm.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon'**
+  String get greetingAfternoon;
+
+  /// Greeting from 6 pm to midnight.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening'**
+  String get greetingEvening;
 }
 
 class _AppLocalizationsDelegate

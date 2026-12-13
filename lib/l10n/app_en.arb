@@ -115,5 +115,213 @@
   "sampleDonePlants": "Water the plants",
   "@sampleDonePlants": {
     "description": "Content of the example data."
+  },
+  "shellTodayTab": "Today",
+  "@shellTodayTab": {
+    "description": "Navigation tab of the day."
+  },
+  "shellTasksTab": "Tasks",
+  "@shellTasksTab": {
+    "description": "Navigation tab of the tasks."
+  },
+  "shellHabitsTab": "Habits",
+  "@shellHabitsTab": {
+    "description": "Navigation tab of the habits."
+  },
+  "shellStatsTab": "Stats",
+  "@shellStatsTab": {
+    "description": "Navigation tab of the statistics."
+  },
+  "shellSettings": "Settings",
+  "@shellSettings": {
+    "description": "Title of the settings screen and of the button that opens it."
+  },
+  "commonCreate": "Create",
+  "@commonCreate": {
+    "description": "Button that creates something."
+  },
+  "commonNewTask": "New task",
+  "@commonNewTask": {
+    "description": "Action and title to create a task."
+  },
+  "commonNewHabit": "New habit",
+  "@commonNewHabit": {
+    "description": "Action and title to create a habit."
+  },
+  "commonUndo": "Undo",
+  "@commonUndo": {
+    "description": "Reverts the last action."
+  },
+  "commonSave": "Save",
+  "@commonSave": {
+    "description": "Button that saves."
+  },
+  "commonDelete": "Delete",
+  "@commonDelete": {
+    "description": "Button that deletes."
+  },
+  "commonCancel": "Cancel",
+  "@commonCancel": {
+    "description": "Button that gives up."
+  },
+  "commonNotNow": "Not now",
+  "@commonNotNow": {
+    "description": "Puts an offer off."
+  },
+  "commonContinue": "Continue",
+  "@commonContinue": {
+    "description": "Button that goes on."
+  },
+  "commonMoreOptions": "More options",
+  "@commonMoreOptions": {
+    "description": "Button that opens a menu of further actions."
+  },
+  "priorityLow": "Low",
+  "@priorityLow": {
+    "description": "Task priority."
+  },
+  "priorityMedium": "Medium",
+  "@priorityMedium": {
+    "description": "Task priority."
+  },
+  "priorityHigh": "High",
+  "@priorityHigh": {
+    "description": "Task priority."
+  },
+  "priorityUrgent": "Urgent",
+  "@priorityUrgent": {
+    "description": "Task priority."
+  },
+  "categoryPersonal": "Personal",
+  "@categoryPersonal": {
+    "description": "Task category."
+  },
+  "categoryWork": "Work",
+  "@categoryWork": {
+    "description": "Task category."
+  },
+  "categoryStudy": "Study",
+  "@categoryStudy": {
+    "description": "Task category."
+  },
+  "categoryHealth": "Health",
+  "@categoryHealth": {
+    "description": "Task category."
+  },
+  "categoryHome": "Home",
+  "@categoryHome": {
+    "description": "Task category: the house."
+  },
+  "categoryErrands": "Errands",
+  "@categoryErrands": {
+    "description": "Task category: shopping and errands."
+  },
+  "paletteBlue": "Blue",
+  "@paletteBlue": {
+    "description": "Name of a color of the theme."
+  },
+  "paletteIndigo": "Indigo",
+  "@paletteIndigo": {
+    "description": "Name of a color of the theme."
+  },
+  "paletteTeal": "Teal",
+  "@paletteTeal": {
+    "description": "Name of a color of the theme."
+  },
+  "paletteViolet": "Violet",
+  "@paletteViolet": {
+    "description": "Name of a color of the theme."
+  },
+  "paletteRose": "Rose",
+  "@paletteRose": {
+    "description": "Name of a color of the theme."
+  },
+  "paletteAmber": "Amber",
+  "@paletteAmber": {
+    "description": "Name of a color of the theme."
+  },
+  "styleFidelity": "Faithful",
+  "@styleFidelity": {
+    "description": "Palette style that keeps the chosen color."
+  },
+  "styleTonal": "Tonal",
+  "@styleTonal": {
+    "description": "Palette style of soft tones."
+  },
+  "styleVibrant": "Vibrant",
+  "@styleVibrant": {
+    "description": "Palette style of saturated colors."
+  },
+  "styleExpressive": "Expressive",
+  "@styleExpressive": {
+    "description": "Palette style that mixes hues."
+  },
+  "themeSystem": "System",
+  "@themeSystem": {
+    "description": "Brightness following the system."
+  },
+  "themeLight": "Light",
+  "@themeLight": {
+    "description": "Light brightness."
+  },
+  "themeDark": "Dark",
+  "@themeDark": {
+    "description": "Dark brightness."
+  },
+  "weekdayShortMonday": "Mon",
+  "@weekdayShortMonday": {
+    "description": "Monday, abbreviated."
+  },
+  "weekdayShortTuesday": "Tue",
+  "@weekdayShortTuesday": {
+    "description": "Tuesday, abbreviated."
+  },
+  "weekdayShortWednesday": "Wed",
+  "@weekdayShortWednesday": {
+    "description": "Wednesday, abbreviated."
+  },
+  "weekdayShortThursday": "Thu",
+  "@weekdayShortThursday": {
+    "description": "Thursday, abbreviated."
+  },
+  "weekdayShortFriday": "Fri",
+  "@weekdayShortFriday": {
+    "description": "Friday, abbreviated."
+  },
+  "weekdayShortSaturday": "Sat",
+  "@weekdayShortSaturday": {
+    "description": "Saturday, abbreviated."
+  },
+  "weekdayShortSunday": "Sun",
+  "@weekdayShortSunday": {
+    "description": "Sunday, abbreviated."
+  },
+  "dayToday": "Today",
+  "@dayToday": {
+    "description": "The current day, as a due date."
+  },
+  "dayTomorrow": "Tomorrow",
+  "@dayTomorrow": {
+    "description": "The next day, as a due date."
+  },
+  "dayYesterday": "Yesterday",
+  "@dayYesterday": {
+    "description": "The previous day, as a due date."
+  },
+  "greetingDawn": "Good night",
+  "@greetingDawn": {
+    "description": "Greeting from midnight to 5 am."
+  },
+  "greetingMorning": "Good morning",
+  "@greetingMorning": {
+    "description": "Greeting from 5 am to noon."
+  },
+  "greetingAfternoon": "Good afternoon",
+  "@greetingAfternoon": {
+    "description": "Greeting from noon to 6 pm."
+  },
+  "greetingEvening": "Good evening",
+  "@greetingEvening": {
+    "description": "Greeting from 6 pm to midnight."
   }
 }

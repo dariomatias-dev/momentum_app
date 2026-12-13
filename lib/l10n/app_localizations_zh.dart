@@ -95,4 +95,160 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get sampleDonePlants => '浇花';
+
+  @override
+  String get shellTodayTab => '今天';
+
+  @override
+  String get shellTasksTab => '任务';
+
+  @override
+  String get shellHabitsTab => '习惯';
+
+  @override
+  String get shellStatsTab => '统计';
+
+  @override
+  String get shellSettings => '设置';
+
+  @override
+  String get commonCreate => '创建';
+
+  @override
+  String get commonNewTask => '新任务';
+
+  @override
+  String get commonNewHabit => '新习惯';
+
+  @override
+  String get commonUndo => '撤销';
+
+  @override
+  String get commonSave => '保存';
+
+  @override
+  String get commonDelete => '删除';
+
+  @override
+  String get commonCancel => '取消';
+
+  @override
+  String get commonNotNow => '暂不';
+
+  @override
+  String get commonContinue => '继续';
+
+  @override
+  String get commonMoreOptions => '更多选项';
+
+  @override
+  String get priorityLow => '低';
+
+  @override
+  String get priorityMedium => '中';
+
+  @override
+  String get priorityHigh => '高';
+
+  @override
+  String get priorityUrgent => '紧急';
+
+  @override
+  String get categoryPersonal => '个人';
+
+  @override
+  String get categoryWork => '工作';
+
+  @override
+  String get categoryStudy => '学习';
+
+  @override
+  String get categoryHealth => '健康';
+
+  @override
+  String get categoryHome => '家庭';
+
+  @override
+  String get categoryErrands => '购物';
+
+  @override
+  String get paletteBlue => '蓝色';
+
+  @override
+  String get paletteIndigo => '靛蓝';
+
+  @override
+  String get paletteTeal => '青色';
+
+  @override
+  String get paletteViolet => '紫色';
+
+  @override
+  String get paletteRose => '玫红';
+
+  @override
+  String get paletteAmber => '琥珀';
+
+  @override
+  String get styleFidelity => '忠实';
+
+  @override
+  String get styleTonal => '柔和';
+
+  @override
+  String get styleVibrant => '鲜艳';
+
+  @override
+  String get styleExpressive => '表现';
+
+  @override
+  String get themeSystem => '跟随系统';
+
+  @override
+  String get themeLight => '浅色';
+
+  @override
+  String get themeDark => '深色';
+
+  @override
+  String get weekdayShortMonday => '周一';
+
+  @override
+  String get weekdayShortTuesday => '周二';
+
+  @override
+  String get weekdayShortWednesday => '周三';
+
+  @override
+  String get weekdayShortThursday => '周四';
+
+  @override
+  String get weekdayShortFriday => '周五';
+
+  @override
+  String get weekdayShortSaturday => '周六';
+
+  @override
+  String get weekdayShortSunday => '周日';
+
+  @override
+  String get dayToday => '今天';
+
+  @override
+  String get dayTomorrow => '明天';
+
+  @override
+  String get dayYesterday => '昨天';
+
+  @override
+  String get greetingDawn => '凌晨好';
+
+  @override
+  String get greetingMorning => '早上好';
+
+  @override
+  String get greetingAfternoon => '下午好';
+
+  @override
+  String get greetingEvening => '晚上好';
 }
