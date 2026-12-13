@@ -12,6 +12,7 @@ import 'package:momentum/src/core/shell/widgets/home_shell/nav_destination.dart'
 import 'package:momentum/src/core/shell/widgets/home_shell/page_placeholder.dart';
 import 'package:momentum/src/core/shell/widgets/home_shell/rail_create_button.dart';
 import 'package:momentum/src/core/shell/widgets/home_shell/sheet_warm_up.dart';
+import 'package:momentum/src/features/tasks/presentation/screens/tasks_screen.dart';
 import 'package:momentum/src/features/today/presentation/screens/today_screen.dart';
 
 /// The home: one page per [HomeDestination], swiped between. A page is kept
@@ -61,7 +62,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
       widget.pages ??
       [
         TodayScreen(onNewTask: widget.onNewTask, onNewHabit: widget.onNewHabit),
-        const PagePlaceholder(destination: HomeDestination.tasks),
+        TasksScreen(onNewTask: widget.onNewTask),
         const PagePlaceholder(destination: HomeDestination.habits),
         const PagePlaceholder(destination: HomeDestination.stats),
       ];

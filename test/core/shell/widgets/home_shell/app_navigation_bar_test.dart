@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:momentum/src/core/shell/home_shell.dart';
 import 'package:momentum/src/core/shell/home_tab_provider.dart';
 import 'package:momentum/src/core/shell/widgets/home_shell/app_navigation_bar.dart';
+import 'package:momentum/src/core/shell/widgets/home_shell/page_placeholder.dart';
 
 import '../../../../helpers/pump_app.dart';
 
@@ -12,7 +13,16 @@ void main() {
     tester.view.physicalSize = const Size(400, 800);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    await pumpApp(tester, const HomeShell());
+    // Pages without endless animations, so the tests can settle.
+    await pumpApp(
+      tester,
+      HomeShell(
+        pages: [
+          for (final destination in HomeDestination.values)
+            PagePlaceholder(destination: destination),
+        ],
+      ),
+    );
   }
 
   Rect indicator(WidgetTester tester) =>
