@@ -107,6 +107,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Momentum'**
   String get appTitle;
+
+  /// Content of the example data.
+  ///
+  /// In en, this message translates to:
+  /// **'Drink water'**
+  String get sampleHabitWater;
+
+  /// Content of the example data.
+  ///
+  /// In en, this message translates to:
+  /// **'Read 20 pages'**
+  String get sampleHabitRead;
+
+  /// Content of the example data.
+  ///
+  /// In en, this message translates to:
+  /// **'Meditate'**
+  String get sampleHabitMeditate;
+
+  /// Content of the example data.
+  ///
+  /// In en, this message translates to:
+  /// **'Work out'**
+  String get sampleHabitWorkout;
+
+  /// Content of the example data.
+  ///
+  /// In en, this message translates to:
+  /// **'No phone after 10 pm'**
+  String get sampleHabitNoPhone;
+
+  /// Content of the example data.
+  ///
+  /// In en, this message translates to:
+  /// **'glasses'**
+  String get sampleUnitGlasses;
+
+  /// Content of the example data.
+  ///
+  /// In en, this message translates to:
+  /// **'Do the month\'s shopping'**
+  String get sampleTaskGroceries;
+
+  /// Content of the example data.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the flyer deals before leaving.'**
+  String get sampleTaskGroceriesNotes;
+
+  /// Content of the example data.
+  ///
+  /// In en, this message translates to:
+  /// **'Rice and beans'**
+  String get sampleChecklistRice;
+
+  /// Content of the example data.
+  ///
+  /// In en, this message translates to:
+  /// **'Fruit'**
+  String get sampleChecklistFruit;
+
+  /// Content of the example data.
+  ///
+  /// In en, this message translates to:
+  /// **'Cleaning supplies'**
+  String get sampleChecklistCleaning;
+
+  /// Content of the example data.
+  ///
+  /// In en, this message translates to:
+  /// **'Book the dentist'**
+  String get sampleTaskDentist;
+
+  /// Content of the example data.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick up medicine at the pharmacy'**
+  String get sampleTaskPharmacy;
+
+  /// Content of the example data.
+  ///
+  /// In en, this message translates to:
+  /// **'Study for the English test'**
+  String get sampleTaskExam;
+
+  /// Content of the example data.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan the week'**
+  String get sampleTaskPlanWeek;
+
+  /// Content of the example data.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the air filter'**
+  String get sampleTaskAirFilter;
+
+  /// Content of the example data.
+  ///
+  /// In en, this message translates to:
+  /// **'Renew the driver\'s license'**
+  String get sampleTaskLicense;
+
+  /// Content of the example data.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort the trip photos'**
+  String get sampleTaskPhotos;
+
+  /// Content of the example data.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign up for the cooking course'**
+  String get sampleTaskCourse;
+
+  /// Content of the example data.
+  ///
+  /// In en, this message translates to:
+  /// **'Hand in the month\'s schedule'**
+  String get sampleTaskSchedule;
+
+  /// Content of the example data.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the cash register'**
+  String get sampleDoneRegister;
+
+  /// Content of the example data.
+  ///
+  /// In en, this message translates to:
+  /// **'Do the laundry'**
+  String get sampleDoneLaundry;
+
+  /// Content of the example data.
+  ///
+  /// In en, this message translates to:
+  /// **'Run 5 km'**
+  String get sampleDoneRun;
+
+  /// Content of the example data.
+  ///
+  /// In en, this message translates to:
+  /// **'English lesson'**
+  String get sampleDoneLesson;
+
+  /// Content of the example data.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay the bills'**
+  String get sampleDoneBills;
+
+  /// Content of the example data.
+  ///
+  /// In en, this message translates to:
+  /// **'Call the family'**
+  String get sampleDoneFamily;
+
+  /// Content of the example data.
+  ///
+  /// In en, this message translates to:
+  /// **'Team meeting'**
+  String get sampleDoneMeeting;
+
+  /// Content of the example data.
+  ///
+  /// In en, this message translates to:
+  /// **'Water the plants'**
+  String get sampleDonePlants;
 }
 
 class _AppLocalizationsDelegate

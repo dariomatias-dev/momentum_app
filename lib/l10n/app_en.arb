@@ -3,5 +3,117 @@
   "appTitle": "Momentum",
   "@appTitle": {
     "description": "The app name, shown by the operating system. A brand name: not translated."
+  },
+  "sampleHabitWater": "Drink water",
+  "@sampleHabitWater": {
+    "description": "Content of the example data."
+  },
+  "sampleHabitRead": "Read 20 pages",
+  "@sampleHabitRead": {
+    "description": "Content of the example data."
+  },
+  "sampleHabitMeditate": "Meditate",
+  "@sampleHabitMeditate": {
+    "description": "Content of the example data."
+  },
+  "sampleHabitWorkout": "Work out",
+  "@sampleHabitWorkout": {
+    "description": "Content of the example data."
+  },
+  "sampleHabitNoPhone": "No phone after 10 pm",
+  "@sampleHabitNoPhone": {
+    "description": "Content of the example data."
+  },
+  "sampleUnitGlasses": "glasses",
+  "@sampleUnitGlasses": {
+    "description": "Content of the example data."
+  },
+  "sampleTaskGroceries": "Do the month's shopping",
+  "@sampleTaskGroceries": {
+    "description": "Content of the example data."
+  },
+  "sampleTaskGroceriesNotes": "Check the flyer deals before leaving.",
+  "@sampleTaskGroceriesNotes": {
+    "description": "Content of the example data."
+  },
+  "sampleChecklistRice": "Rice and beans",
+  "@sampleChecklistRice": {
+    "description": "Content of the example data."
+  },
+  "sampleChecklistFruit": "Fruit",
+  "@sampleChecklistFruit": {
+    "description": "Content of the example data."
+  },
+  "sampleChecklistCleaning": "Cleaning supplies",
+  "@sampleChecklistCleaning": {
+    "description": "Content of the example data."
+  },
+  "sampleTaskDentist": "Book the dentist",
+  "@sampleTaskDentist": {
+    "description": "Content of the example data."
+  },
+  "sampleTaskPharmacy": "Pick up medicine at the pharmacy",
+  "@sampleTaskPharmacy": {
+    "description": "Content of the example data."
+  },
+  "sampleTaskExam": "Study for the English test",
+  "@sampleTaskExam": {
+    "description": "Content of the example data."
+  },
+  "sampleTaskPlanWeek": "Plan the week",
+  "@sampleTaskPlanWeek": {
+    "description": "Content of the example data."
+  },
+  "sampleTaskAirFilter": "Change the air filter",
+  "@sampleTaskAirFilter": {
+    "description": "Content of the example data."
+  },
+  "sampleTaskLicense": "Renew the driver's license",
+  "@sampleTaskLicense": {
+    "description": "Content of the example data."
+  },
+  "sampleTaskPhotos": "Sort the trip photos",
+  "@sampleTaskPhotos": {
+    "description": "Content of the example data."
+  },
+  "sampleTaskCourse": "Sign up for the cooking course",
+  "@sampleTaskCourse": {
+    "description": "Content of the example data."
+  },
+  "sampleTaskSchedule": "Hand in the month's schedule",
+  "@sampleTaskSchedule": {
+    "description": "Content of the example data."
+  },
+  "sampleDoneRegister": "Close the cash register",
+  "@sampleDoneRegister": {
+    "description": "Content of the example data."
+  },
+  "sampleDoneLaundry": "Do the laundry",
+  "@sampleDoneLaundry": {
+    "description": "Content of the example data."
+  },
+  "sampleDoneRun": "Run 5 km",
+  "@sampleDoneRun": {
+    "description": "Content of the example data."
+  },
+  "sampleDoneLesson": "English lesson",
+  "@sampleDoneLesson": {
+    "description": "Content of the example data."
+  },
+  "sampleDoneBills": "Pay the bills",
+  "@sampleDoneBills": {
+    "description": "Content of the example data."
+  },
+  "sampleDoneFamily": "Call the family",
+  "@sampleDoneFamily": {
+    "description": "Content of the example data."
+  },
+  "sampleDoneMeeting": "Team meeting",
+  "@sampleDoneMeeting": {
+    "description": "Content of the example data."
+  },
+  "sampleDonePlants": "Water the plants",
+  "@sampleDonePlants": {
+    "description": "Content of the example data."
   }
 }
