@@ -1,9 +1,17 @@
+import 'package:app_ui/app_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:momentum/l10n/app_localizations.dart';
 import 'package:momentum/src/app.dart';
+import 'package:momentum/src/core/services/system_colors/system_colors_providers.dart';
+import 'package:momentum/src/core/storage/storage_providers.dart';
+import 'package:momentum/src/features/settings/domain/entities/seed_palette.dart';
+import 'package:momentum/src/features/settings/domain/entities/theme_preference.dart';
+import 'package:momentum/src/features/settings/presentation/view_models/settings_view_model.dart';
 
+import 'helpers/fake_key_value_storage.dart';
+import 'helpers/fake_system_colors.dart';
 import 'helpers/pump_app.dart';
 import 'helpers/pump_golden.dart';
 
@@ -48,6 +56,100 @@ void main() {
         );
       });
     }
+  });
+
+  group('settings', () {
+    late ProviderContainer container;
+
+    Future<SettingsViewModel> pump(WidgetTester tester) async {
+      container = ProviderContainer(
+        overrides: [
+          keyValueStorageProvider.overrideWithValue(FakeKeyValueStorage()),
+          systemColorsProvider.overrideWithValue(
+            FakeSystemColors(() async => const Color(0xFF006600)),
+          ),
+        ],
+      );
+      addTearDown(container.dispose);
+      await container.read(systemAccentProvider.notifier).load();
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: const MomentumApp(),
+        ),
+      );
+      final settings = container.read(settingsViewModelProvider.notifier);
+      return settings;
+    }
+
+    MaterialApp app(WidgetTester tester) =>
+        tester.widget(find.byType(MaterialApp));
+    BuildContext inside(WidgetTester tester) =>
+        tester.element(find.byType(Scaffold));
+    Color primaryOf(Color seed) =>
+        AppTheme.scheme(seed, Brightness.light).primary;
+
+    testWidgets('the seed, or the system accent, colors the app', (
+      tester,
+    ) async {
+      final settings = await pump(tester);
+      final first = app(tester).theme;
+
+      settings.setSeed(SeedPalette.rose);
+      await tester.pump();
+
+      expect(app(tester).theme, isNot(same(first)));
+
+      settings.setUseDynamicColor(value: true);
+      await tester.pump();
+
+      expect(
+        app(tester).theme!.colorScheme.primary,
+        primaryOf(const Color(0xFF006600)),
+      );
+    });
+
+    testWidgets('the brightness follows the choice', (tester) async {
+      (await pump(tester)).setThemeMode(ThemePreference.dark);
+      await tester.pumpAndSettle();
+
+      expect(app(tester).themeMode, ThemeMode.dark);
+      expect(Theme.of(inside(tester)).brightness, Brightness.dark);
+    });
+
+    testWidgets('turning haptics off keeps the theme', (tester) async {
+      final settings = await pump(tester);
+      final first = app(tester).theme;
+
+      settings.setHaptics(value: false);
+      await tester.pump();
+
+      expect(app(tester).theme, same(first));
+      expect(
+        tester.widget<HapticScope>(find.byType(HapticScope)).enabled,
+        isFalse,
+      );
+    });
+
+    testWidgets('motion is reduced by the setting or by the system', (
+      tester,
+    ) async {
+      final settings = await pump(tester);
+      expect(MotionScope.reducedOf(inside(tester)), isFalse);
+
+      settings.setReduceMotion(value: true);
+      await tester.pump();
+      expect(MotionScope.reducedOf(inside(tester)), isTrue);
+
+      settings.setReduceMotion(value: false);
+      tester.platformDispatcher.accessibilityFeaturesTestValue =
+          const FakeAccessibilityFeatures(disableAnimations: true);
+      addTearDown(
+        tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
+      );
+      await tester.pump();
+      expect(MotionScope.reducedOf(inside(tester)), isTrue);
+    });
   });
 
   group('test helpers', () {
