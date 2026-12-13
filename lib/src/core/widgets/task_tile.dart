@@ -16,23 +16,21 @@ import 'package:momentum/src/core/widgets/task_tile/task_swipe_background.dart';
 import 'package:momentum/src/features/tasks/domain/entities/task.dart';
 import 'package:momentum/src/features/tasks/domain/rules/recurrence_rules.dart';
 import 'package:momentum/src/features/tasks/presentation/view_models/tasks_view_model.dart';
+import 'package:momentum/src/features/tasks/presentation/widgets/task_editor/task_editor_sheet.dart';
 
-/// A task row: swipe right to complete or reopen, left to delete.
+/// A task row: tap to edit, swipe right to complete or reopen, left to delete.
 ///
 /// Completing by the check shows the finished row at once and saves it after a
 /// beat, so it doesn't jump away before the result of the tap is seen.
 class TaskTile extends ConsumerStatefulWidget {
   /// The row of [task].
-  const new({required this.task, super.key, this.showDue = true, this.onOpen});
+  const new({required this.task, super.key, this.showDue = true});
 
   /// The task.
   final Task task;
 
   /// Whether the due day is worth telling.
   final bool showDue;
-
-  /// Opens the task.
-  final VoidCallback? onOpen;
 
   /// The beat between checking and saving.
   static const Duration commitDelay = AppDurations.morphStep;
@@ -185,7 +183,7 @@ class _TaskTileState extends ConsumerState<TaskTile> {
         },
         onDismissed: (_) => _delete(),
         child: InkWell(
-          onTap: widget.onOpen,
+          onTap: () => unawaited(showTaskEditor(context, task: _task)),
           child: Padding(
             padding: const EdgeInsets.fromLTRB(
               AppSpacing.xs,

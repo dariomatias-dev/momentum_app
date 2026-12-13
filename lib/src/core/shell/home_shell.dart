@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:app_ui/app_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -13,6 +15,7 @@ import 'package:momentum/src/core/shell/widgets/home_shell/page_placeholder.dart
 import 'package:momentum/src/core/shell/widgets/home_shell/rail_create_button.dart';
 import 'package:momentum/src/core/shell/widgets/home_shell/sheet_warm_up.dart';
 import 'package:momentum/src/features/tasks/presentation/screens/tasks_screen.dart';
+import 'package:momentum/src/features/tasks/presentation/widgets/task_editor/task_editor_sheet.dart';
 import 'package:momentum/src/features/today/presentation/screens/today_screen.dart';
 
 /// The home: one page per [HomeDestination], swiped between. A page is kept
@@ -26,15 +29,15 @@ class HomeShell extends ConsumerStatefulWidget {
     super.key,
     this.pages,
     this.sheets = const [],
-    this.onNewTask = _nothing,
+    this.onNewTask,
     this.onNewHabit = _nothing,
   });
 
   /// What to build ahead, so it opens smoothly later.
   final List<Widget> sheets;
 
-  /// Starts a new task.
-  final VoidCallback onNewTask;
+  /// Starts a new task; opens the task editor when null.
+  final VoidCallback? onNewTask;
 
   /// Starts a new habit.
   final VoidCallback onNewHabit;
@@ -57,12 +60,14 @@ class _HomeShellState extends ConsumerState<HomeShell> {
   static const _endOfList = 8.0;
 
   bool _fabShown = true;
+  late final VoidCallback _newTask =
+      widget.onNewTask ?? () => unawaited(showTaskEditor(context));
   // Kept, so rebuilding the shell doesn't rebuild the pages.
   late final List<Widget> _screens =
       widget.pages ??
       [
-        TodayScreen(onNewTask: widget.onNewTask, onNewHabit: widget.onNewHabit),
-        TasksScreen(onNewTask: widget.onNewTask),
+        TodayScreen(onNewTask: _newTask, onNewHabit: widget.onNewHabit),
+        TasksScreen(onNewTask: _newTask),
         const PagePlaceholder(destination: HomeDestination.habits),
         const PagePlaceholder(destination: HomeDestination.stats),
       ];
@@ -194,7 +199,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
                 leading: SafeArea(
                   bottom: false,
                   child: RailCreateButton(
-                    onNewTask: widget.onNewTask,
+                    onNewTask: _newTask,
                     onNewHabit: widget.onNewHabit,
                   ),
                 ),
@@ -222,7 +227,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
           CreateFab(
             // There is nothing to create from the statistics.
             visible: _fabShown && _index != HomeDestination.stats.index,
-            onNewTask: widget.onNewTask,
+            onNewTask: _newTask,
             onNewHabit: widget.onNewHabit,
           ),
       ],
