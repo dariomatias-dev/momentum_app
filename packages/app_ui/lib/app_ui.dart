@@ -7,6 +7,7 @@ library;
 
 export 'src/components/app_switch.dart';
 export 'src/components/button_group_item.dart';
+export 'src/components/charts/calendar_heatmap.dart';
 export 'src/components/charts/spring_bar_chart.dart';
 export 'src/components/charts/stacked_bar.dart';
 export 'src/components/chip_avatar.dart';
@@ -66,3 +67,4 @@ export 'src/tokens/app_elevations.dart';
 export 'src/tokens/app_radius.dart';
 export 'src/tokens/app_sizes.dart';
 export 'src/tokens/app_spacing.dart';
+export 'src/utils/calendar.dart';
