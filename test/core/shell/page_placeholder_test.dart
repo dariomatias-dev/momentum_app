@@ -30,7 +30,7 @@ void main() {
     await tester.pumpAndSettle();
 
     const names = ['', 'Tarefas', 'Hábitos', 'Estatísticas'];
-    for (final destination in HomeDestination.values.skip(2)) {
+    for (final destination in HomeDestination.values.skip(3)) {
       container.read(homeTabProvider.notifier).select(destination);
       await tester.pumpAndSettle();
 

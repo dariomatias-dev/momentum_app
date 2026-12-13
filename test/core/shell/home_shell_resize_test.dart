@@ -67,6 +67,12 @@ void main() {
   testWidgets('the rail changes tab and starts a task or a habit', (
     tester,
   ) async {
+    // The empty habits page never stops moving.
+    Future<void> frames(WidgetTester tester) async {
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+    }
+
     useWindow(tester, _unfolded);
     final started = <String>[];
     await pumpApp(
@@ -83,7 +89,7 @@ void main() {
         matching: find.text('Habits'),
       ),
     );
-    await tester.pumpAndSettle();
+    await frames(tester);
     expect(
       tester.widget<NavigationRail>(find.byType(NavigationRail)).selectedIndex,
       HomeDestination.habits.index,
@@ -91,15 +97,15 @@ void main() {
 
     for (final item in ['New task', 'New habit']) {
       await tester.tap(find.byTooltip('Create'));
-      await tester.pumpAndSettle();
+      await frames(tester);
       await tester.tap(find.text(item));
-      await tester.pumpAndSettle();
+      await frames(tester);
     }
     // The button closes a menu it opened.
     await tester.tap(find.byTooltip('Create'));
-    await tester.pumpAndSettle();
+    await frames(tester);
     await tester.tap(find.byTooltip('Create'));
-    await tester.pumpAndSettle();
+    await frames(tester);
 
     expect(find.text('New task'), findsNothing);
     expect(started, ['task', 'habit']);

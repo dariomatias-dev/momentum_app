@@ -4,6 +4,7 @@ import 'package:app_ui/app_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:momentum/src/core/navigation/navigators/habit_detail_navigator.dart';
 import 'package:momentum/src/core/presentation/enum_labels.dart';
 import 'package:momentum/src/core/presentation/l10n_extensions.dart';
 import 'package:momentum/src/core/presentation/model_visuals.dart';
@@ -14,6 +15,7 @@ import 'package:momentum/src/core/shell/widgets/home_shell/nav_destination.dart'
 import 'package:momentum/src/core/shell/widgets/home_shell/page_placeholder.dart';
 import 'package:momentum/src/core/shell/widgets/home_shell/rail_create_button.dart';
 import 'package:momentum/src/core/shell/widgets/home_shell/sheet_warm_up.dart';
+import 'package:momentum/src/features/habits/presentation/screens/habits_screen.dart';
 import 'package:momentum/src/features/tasks/presentation/screens/tasks_screen.dart';
 import 'package:momentum/src/features/tasks/presentation/widgets/task_editor/task_editor_sheet.dart';
 import 'package:momentum/src/features/today/presentation/screens/today_screen.dart';
@@ -68,7 +70,11 @@ class _HomeShellState extends ConsumerState<HomeShell> {
       [
         TodayScreen(onNewTask: _newTask, onNewHabit: widget.onNewHabit),
         TasksScreen(onNewTask: _newTask),
-        const PagePlaceholder(destination: HomeDestination.habits),
+        HabitsScreen(
+          onNewHabit: widget.onNewHabit,
+          onOpenHabit: (id) =>
+              unawaited(HabitDetailNavigator.openHabit(context, id)),
+        ),
         const PagePlaceholder(destination: HomeDestination.stats),
       ];
   late int _index = ref.read(homeTabProvider).index;
