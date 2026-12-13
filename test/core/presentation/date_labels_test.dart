@@ -6,6 +6,7 @@ import 'package:momentum/l10n/app_localizations.dart';
 import 'package:momentum/src/app.dart';
 import 'package:momentum/src/core/presentation/date_labels.dart';
 import 'package:momentum/src/core/presentation/l10n_extensions.dart';
+import 'package:momentum/src/core/shell/home_shell.dart';
 import 'package:momentum/src/features/tasks/domain/entities/recurrence.dart';
 
 final _now = DateTime(2026, 12, 8, 10); // A Tuesday.
@@ -88,7 +89,7 @@ void main() {
       addTearDown(tester.platformDispatcher.clearLocalesTestValue);
 
       await tester.pumpWidget(const ProviderScope(child: MomentumApp()));
-      final l10n = tester.element(find.byType(Scaffold)).l10n;
+      final l10n = tester.element(find.byType(HomeShell)).l10n;
 
       expect(l10n.heroDate(_now), isNotEmpty);
       expect(l10n.relativeDay(_day(20), now: _now), isNotEmpty);

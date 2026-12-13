@@ -7,6 +7,7 @@ import 'package:momentum/src/core/presentation/l10n_extensions.dart';
 import 'package:momentum/src/core/presentation/theme_visuals.dart';
 import 'package:momentum/src/core/services/system_colors/system_colors_providers.dart';
 import 'package:momentum/src/features/settings/presentation/view_models/settings_view_model.dart';
+import 'package:momentum/src/features/splash/presentation/widgets/splash_overlay.dart';
 
 /// Root widget of Momentum: theme, language and the settings that reach the
 /// whole tree.
@@ -54,7 +55,7 @@ class MomentumApp extends ConsumerWidget {
           enabled: settings.haptics,
           child: MotionScope(
             reduceMotion: settings.reduceMotion,
-            child: KeyboardFocusGuard(child: child!),
+            child: KeyboardFocusGuard(child: SplashOverlay(child: child!)),
           ),
         ),
       ),

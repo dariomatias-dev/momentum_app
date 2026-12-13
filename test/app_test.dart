@@ -5,13 +5,18 @@ import 'package:material_ui/material_ui.dart';
 import 'package:momentum/l10n/app_localizations.dart';
 import 'package:momentum/src/app.dart';
 import 'package:momentum/src/core/services/system_colors/system_colors_providers.dart';
+import 'package:momentum/src/core/shell/home_shell.dart';
 import 'package:momentum/src/core/storage/storage_providers.dart';
+import 'package:momentum/src/features/habits/data/providers/habit_data_providers.dart';
 import 'package:momentum/src/features/settings/domain/entities/seed_palette.dart';
 import 'package:momentum/src/features/settings/domain/entities/theme_preference.dart';
 import 'package:momentum/src/features/settings/presentation/view_models/settings_view_model.dart';
+import 'package:momentum/src/features/tasks/data/providers/task_data_providers.dart';
 
+import 'helpers/fake_habit_repository.dart';
 import 'helpers/fake_key_value_storage.dart';
 import 'helpers/fake_system_colors.dart';
+import 'helpers/fake_task_repository.dart';
 import 'helpers/pump_app.dart';
 import 'helpers/pump_golden.dart';
 
@@ -28,7 +33,7 @@ void main() {
       await tester.pumpWidget(const ProviderScope(child: MomentumApp()));
 
       expect(find.byType(MaterialApp), findsOneWidget);
-      expect(find.byType(Scaffold), findsOneWidget);
+      expect(find.byType(HomeShell), findsOneWidget);
     });
 
     testWidgets('uses Momentum as the app title', (tester) async {
@@ -47,7 +52,7 @@ void main() {
         addTearDown(tester.platformDispatcher.clearLocalesTestValue);
 
         await tester.pumpWidget(const ProviderScope(child: MomentumApp()));
-        final context = tester.element(find.byType(Scaffold));
+        final context = tester.element(find.byType(HomeShell));
 
         expect(tester.takeException(), isNull);
         expect(
@@ -65,6 +70,8 @@ void main() {
       container = ProviderContainer(
         overrides: [
           keyValueStorageProvider.overrideWithValue(FakeKeyValueStorage()),
+          taskRepositoryProvider.overrideWithValue(FakeTaskRepository()),
+          habitRepositoryProvider.overrideWithValue(FakeHabitRepository()),
           systemColorsProvider.overrideWithValue(
             FakeSystemColors(() async => const Color(0xFF006600)),
           ),
@@ -85,7 +92,7 @@ void main() {
     MaterialApp app(WidgetTester tester) =>
         tester.widget(find.byType(MaterialApp));
     BuildContext inside(WidgetTester tester) =>
-        tester.element(find.byType(Scaffold));
+        tester.element(find.byType(HomeShell));
     Color primaryOf(Color seed) =>
         AppTheme.scheme(seed, Brightness.light).primary;
 

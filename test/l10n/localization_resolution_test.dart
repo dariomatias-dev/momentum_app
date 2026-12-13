@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:momentum/l10n/app_localizations.dart';
 import 'package:momentum/src/app.dart';
 import 'package:momentum/src/core/presentation/l10n_extensions.dart';
+import 'package:momentum/src/core/shell/home_shell.dart';
 
 void main() {
   const cases = {
@@ -21,7 +22,7 @@ void main() {
       addTearDown(tester.platformDispatcher.clearLocalesTestValue);
 
       await tester.pumpWidget(const ProviderScope(child: MomentumApp()));
-      final context = tester.element(find.byType(Scaffold));
+      final context = tester.element(find.byType(HomeShell));
 
       expect(context.l10n.localeName, language);
     });
