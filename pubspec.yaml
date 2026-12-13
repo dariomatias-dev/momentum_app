@@ -72,6 +72,8 @@ dev_dependencies:
 
   # Testing
   mocktail: ^1.0.5
+  # In-memory preferences for the storage tests.
+  shared_preferences_platform_interface: ^2.4.2
 
   # Lint rules
   very_good_analysis: ^11.1.0
