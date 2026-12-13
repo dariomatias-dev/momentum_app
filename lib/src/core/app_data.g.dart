@@ -45,3 +45,141 @@ final class AppDataProvider
 }
 
 String _$appDataHash() => r'18d0b5154a774ccd6b8a512bcc57da065912f6fe';
+
+/// The tasks, for any feature.
+
+@ProviderFor(allTasks)
+final allTasksProvider = AllTasksProvider._();
+
+/// The tasks, for any feature.
+
+final class AllTasksProvider
+    extends $FunctionalProvider<List<Task>, List<Task>, List<Task>>
+    with $Provider<List<Task>> {
+  /// The tasks, for any feature.
+  AllTasksProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'allTasksProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$allTasksHash();
+
+  @$internal
+  @override
+  $ProviderElement<List<Task>> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  List<Task> create(Ref ref) {
+    return allTasks(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(List<Task> value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<List<Task>>(value),
+    );
+  }
+}
+
+String _$allTasksHash() => r'b063ea9ee6ef731c537e17cd3b8ef74bfe18c42d';
+
+/// The habits, for any feature.
+
+@ProviderFor(allHabits)
+final allHabitsProvider = AllHabitsProvider._();
+
+/// The habits, for any feature.
+
+final class AllHabitsProvider
+    extends $FunctionalProvider<List<Habit>, List<Habit>, List<Habit>>
+    with $Provider<List<Habit>> {
+  /// The habits, for any feature.
+  AllHabitsProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'allHabitsProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$allHabitsHash();
+
+  @$internal
+  @override
+  $ProviderElement<List<Habit>> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  List<Habit> create(Ref ref) {
+    return allHabits(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(List<Habit> value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<List<Habit>>(value),
+    );
+  }
+}
+
+String _$allHabitsHash() => r'4692a7cd8cae5926caf504c7337fac5b9e063834';
+
+/// The settings, for any feature.
+
+@ProviderFor(currentSettings)
+final currentSettingsProvider = CurrentSettingsProvider._();
+
+/// The settings, for any feature.
+
+final class CurrentSettingsProvider
+    extends $FunctionalProvider<AppSettings, AppSettings, AppSettings>
+    with $Provider<AppSettings> {
+  /// The settings, for any feature.
+  CurrentSettingsProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'currentSettingsProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$currentSettingsHash();
+
+  @$internal
+  @override
+  $ProviderElement<AppSettings> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  AppSettings create(Ref ref) {
+    return currentSettings(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(AppSettings value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<AppSettings>(value),
+    );
+  }
+}
+
+String _$currentSettingsHash() => r'037768211c6dc4d45d363398ab88f9ba29b77397';

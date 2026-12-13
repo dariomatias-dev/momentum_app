@@ -1,4 +1,8 @@
+import 'package:momentum/src/features/habits/domain/entities/habit.dart';
 import 'package:momentum/src/features/habits/presentation/view_models/habits_view_model.dart';
+import 'package:momentum/src/features/settings/domain/entities/app_settings.dart';
+import 'package:momentum/src/features/settings/presentation/view_models/settings_view_model.dart';
+import 'package:momentum/src/features/tasks/domain/entities/task.dart';
 import 'package:momentum/src/features/tasks/presentation/view_models/tasks_view_model.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -10,3 +14,18 @@ Future<void> appData(Ref ref) => Future.wait([
   ref.read(tasksViewModelProvider.notifier).load(),
   ref.read(habitsViewModelProvider.notifier).load(),
 ]);
+
+// A feature reads the data of another through these, never through its
+// presentation.
+
+/// The tasks, for any feature.
+@riverpod
+List<Task> allTasks(Ref ref) => ref.watch(tasksViewModelProvider);
+
+/// The habits, for any feature.
+@riverpod
+List<Habit> allHabits(Ref ref) => ref.watch(habitsViewModelProvider);
+
+/// The settings, for any feature.
+@riverpod
+AppSettings currentSettings(Ref ref) => ref.watch(settingsViewModelProvider);
