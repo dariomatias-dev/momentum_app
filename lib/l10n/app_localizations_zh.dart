@@ -354,4 +354,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get styleExpressiveDescription => '多色相混合，更大胆';
+
+  @override
+  String get errorStartupTitle => '出错了';
+
+  @override
+  String get errorStartupMessage => '无法打开 Momentum。你的数据仍保存在本设备上。';
+
+  @override
+  String get commonRetry => '重试';
 }

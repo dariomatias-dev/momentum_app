@@ -1,12 +1,12 @@
 import 'package:flutter/widgets.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:momentum/src/app.dart';
 import 'package:momentum/src/core/bootstrap.dart';
+import 'package:momentum/src/core/errors/error_handlers.dart';
+import 'package:momentum/src/core/errors/log_error_reporter.dart';
 
-Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  final container = await bootstrap();
-  runApp(
-    UncontrolledProviderScope(container: container, child: const MomentumApp()),
-  );
+void main() {
+  const reporter = LogErrorReporter();
+  runGuarded(reporter, () async {
+    WidgetsFlutterBinding.ensureInitialized();
+    await launch(reporter: reporter);
+  });
 }

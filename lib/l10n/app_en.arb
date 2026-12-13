@@ -466,5 +466,17 @@
   "styleExpressiveDescription": "A bolder mix of hues",
   "@styleExpressiveDescription": {
     "description": "What the expressive palette style does."
+  },
+  "errorStartupTitle": "Something went wrong",
+  "@errorStartupTitle": {
+    "description": "Title of the screen shown when the app cannot start."
+  },
+  "errorStartupMessage": "Momentum could not open. Your data is still on this device.",
+  "@errorStartupMessage": {
+    "description": "Explains that the app cannot start and that nothing was lost."
+  },
+  "commonRetry": "Try again",
+  "@commonRetry": {
+    "description": "Button that tries again."
   }
 }

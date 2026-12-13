@@ -110,5 +110,8 @@
   "styleFidelityDescription": "忠于所选颜色",
   "styleTonalDescription": "柔和均衡的色调",
   "styleVibrantDescription": "更饱和的颜色",
-  "styleExpressiveDescription": "多色相混合，更大胆"
+  "styleExpressiveDescription": "多色相混合，更大胆",
+  "errorStartupTitle": "出错了",
+  "errorStartupMessage": "无法打开 Momentum。你的数据仍保存在本设备上。",
+  "commonRetry": "重试"
 }

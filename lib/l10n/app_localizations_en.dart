@@ -356,4 +356,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get styleExpressiveDescription => 'A bolder mix of hues';
+
+  @override
+  String get errorStartupTitle => 'Something went wrong';
+
+  @override
+  String get errorStartupMessage =>
+      'Momentum could not open. Your data is still on this device.';
+
+  @override
+  String get commonRetry => 'Try again';
 }

@@ -110,5 +110,8 @@
   "styleFidelityDescription": "Fiel al color elegido",
   "styleTonalDescription": "Tonos suaves y equilibrados",
   "styleVibrantDescription": "Colores más saturados",
-  "styleExpressiveDescription": "Mezcla de matices, más atrevida"
+  "styleExpressiveDescription": "Mezcla de matices, más atrevida",
+  "errorStartupTitle": "Algo salió mal",
+  "errorStartupMessage": "No se pudo abrir Momentum. Tus datos siguen en el dispositivo.",
+  "commonRetry": "Intentar de nuevo"
 }

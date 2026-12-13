@@ -767,6 +767,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A bolder mix of hues'**
   String get styleExpressiveDescription;
+
+  /// Title of the screen shown when the app cannot start.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get errorStartupTitle;
+
+  /// Explains that the app cannot start and that nothing was lost.
+  ///
+  /// In en, this message translates to:
+  /// **'Momentum could not open. Your data is still on this device.'**
+  String get errorStartupMessage;
+
+  /// Button that tries again.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get commonRetry;
 }
 
 class _AppLocalizationsDelegate

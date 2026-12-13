@@ -356,4 +356,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get styleExpressiveDescription => 'Mezcla de matices, más atrevida';
+
+  @override
+  String get errorStartupTitle => 'Algo salió mal';
+
+  @override
+  String get errorStartupMessage =>
+      'No se pudo abrir Momentum. Tus datos siguen en el dispositivo.';
+
+  @override
+  String get commonRetry => 'Intentar de nuevo';
 }
