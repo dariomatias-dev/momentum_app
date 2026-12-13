@@ -1,5 +1,6 @@
 import 'package:momentum/l10n/app_localizations.dart';
 import 'package:momentum/src/core/shell/home_tab_provider.dart';
+import 'package:momentum/src/features/achievements/domain/achievement.dart';
 import 'package:momentum/src/features/settings/domain/entities/palette_style.dart';
 import 'package:momentum/src/features/settings/domain/entities/seed_palette.dart';
 import 'package:momentum/src/features/settings/domain/entities/theme_preference.dart';
@@ -86,5 +87,34 @@ extension DayStageMessage on DayStage {
     DayStage.steady => l10n.todayStageSteady,
     DayStage.closing => l10n.todayStageClosing,
     DayStage.complete => l10n.todayStageComplete,
+  };
+}
+
+/// What a milestone is called and what reaches it.
+extension MilestoneLabel on Milestone {
+  /// The name in the language of [l10n].
+  String title(AppLocalizations l10n) => switch (this) {
+    Milestone.habits3 => l10n.achievementHabits3Title,
+    Milestone.tasks10 => l10n.achievementTasks10Title,
+    Milestone.streak7 => l10n.achievementStreak7Title,
+    Milestone.perfect1 => l10n.achievementPerfect1Title,
+    Milestone.tasks100 => l10n.achievementTasks100Title,
+    Milestone.streak30 => l10n.achievementStreak30Title,
+    Milestone.perfect7 => l10n.achievementPerfect7Title,
+    Milestone.streak100 => l10n.achievementStreak100Title,
+    Milestone.tasks500 => l10n.achievementTasks500Title,
+  };
+
+  /// What it takes, in the language of [l10n].
+  String description(AppLocalizations l10n) => switch (this) {
+    Milestone.habits3 => l10n.achievementHabits3Description,
+    Milestone.tasks10 => l10n.achievementTasks10Description,
+    Milestone.streak7 => l10n.achievementStreak7Description,
+    Milestone.perfect1 => l10n.achievementPerfect1Description,
+    Milestone.tasks100 => l10n.achievementTasks100Description,
+    Milestone.streak30 => l10n.achievementStreak30Description,
+    Milestone.perfect7 => l10n.achievementPerfect7Description,
+    Milestone.streak100 => l10n.achievementStreak100Description,
+    Milestone.tasks500 => l10n.achievementTasks500Description,
   };
 }

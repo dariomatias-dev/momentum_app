@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:momentum/l10n/app_localizations.dart';
 import 'package:momentum/src/core/presentation/enum_labels.dart';
+import 'package:momentum/src/features/achievements/domain/achievement.dart';
 import 'package:momentum/src/features/settings/domain/entities/palette_style.dart';
 import 'package:momentum/src/features/settings/domain/entities/seed_palette.dart';
 import 'package:momentum/src/features/settings/domain/entities/theme_preference.dart';
@@ -35,4 +36,16 @@ void main() {
       expect(labels.where((label) => label.isEmpty), isEmpty);
     });
   }
+
+  test('each milestone has its own name and description', () {
+    final l10n = lookupAppLocalizations(const Locale('en'));
+
+    expect({
+      for (final item in Milestone.values) item.title(l10n),
+    }, hasLength(Milestone.values.length));
+    expect({
+      for (final item in Milestone.values) item.description(l10n),
+    }, hasLength(Milestone.values.length));
+    expect(Milestone.tasks10.title(l10n), 'First steps');
+  });
 }

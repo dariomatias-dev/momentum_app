@@ -2,6 +2,7 @@ import 'package:app_ui/app_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:momentum/src/core/presentation/model_visuals.dart';
+import 'package:momentum/src/features/achievements/domain/achievement.dart';
 import 'package:momentum/src/features/habits/domain/entities/habit.dart';
 import 'package:momentum/src/features/tasks/domain/entities/priority.dart';
 import 'package:momentum/src/features/tasks/domain/entities/task_category.dart';
@@ -68,4 +69,13 @@ void main() {
       expect(habit.copyWith(unit: 'glasses').countLabel(3), '3/8 glasses');
     },
   );
+
+  test('each kind of milestone has its own icon and shape', () {
+    expect({
+      for (final kind in AchievementKind.values) kind.icon,
+    }, hasLength(AchievementKind.values.length));
+    expect({
+      for (final kind in AchievementKind.values) kind.shape,
+    }, hasLength(AchievementKind.values.length));
+  });
 }

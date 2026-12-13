@@ -1,6 +1,7 @@
 import 'package:app_ui/app_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:momentum/src/core/shell/home_tab_provider.dart';
+import 'package:momentum/src/features/achievements/domain/achievement.dart';
 import 'package:momentum/src/features/habits/domain/entities/habit.dart';
 import 'package:momentum/src/features/tasks/domain/entities/priority.dart';
 import 'package:momentum/src/features/tasks/domain/entities/task_category.dart';
@@ -95,5 +96,24 @@ extension HomeDestinationVisuals on HomeDestination {
     HomeDestination.tasks => Icons.check_circle_rounded,
     HomeDestination.habits => Icons.spa_rounded,
     HomeDestination.stats => Icons.insights_rounded,
+  };
+}
+
+/// How the milestones of a kind look.
+extension AchievementKindVisuals on AchievementKind {
+  /// Its icon once reached.
+  IconData get icon => switch (this) {
+    AchievementKind.streak => Icons.local_fire_department_rounded,
+    AchievementKind.tasks => Icons.task_alt_rounded,
+    AchievementKind.perfectDays => Icons.wb_sunny_rounded,
+    AchievementKind.habits => Icons.self_improvement_rounded,
+  };
+
+  /// The shape of its badge.
+  MShape get shape => switch (this) {
+    AchievementKind.streak => MShape.sunny,
+    AchievementKind.tasks => MShape.cookie12,
+    AchievementKind.perfectDays => MShape.flower,
+    AchievementKind.habits => MShape.clover8,
   };
 }

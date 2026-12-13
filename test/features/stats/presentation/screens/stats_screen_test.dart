@@ -61,6 +61,7 @@ void main() {
     expect(tiles(tester), [1, 2]);
     for (final title in [
       'This week',
+      'Achievements · 1/9',
       'Activity (18 weeks)',
       'Categories · 30 days',
       'Habit consistency · 30 days',

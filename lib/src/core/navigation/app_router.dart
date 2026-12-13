@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:momentum/src/core/app_data.dart';
 import 'package:momentum/src/core/presentation/l10n_extensions.dart';
 import 'package:momentum/src/core/shell/home_shell.dart';
+import 'package:momentum/src/features/achievements/presentation/widgets/achievement_celebration.dart';
 import 'package:momentum/src/features/achievements/presentation/widgets/achievement_watcher.dart';
 import 'package:momentum/src/features/habits/presentation/screens/habit_detail_screen.dart';
 import 'package:momentum/src/features/habits/presentation/view_models/habits_view_model.dart';
@@ -33,7 +34,10 @@ class HomeRoute extends GoRouteData with $HomeRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) =>
-      const AchievementWatcher(child: HomeShell());
+      const AchievementWatcher(
+        onUnlocked: announceAchievement,
+        child: HomeShell(),
+      );
 }
 
 /// The settings.
