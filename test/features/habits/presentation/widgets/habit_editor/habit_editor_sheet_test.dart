@@ -117,6 +117,30 @@ void main() {
     await settleToast(tester);
   });
 
+  testWidgets('without a day it says so and cannot be saved', (tester) async {
+    final container = await open(tester, stored);
+
+    Future<void> pick(Finder finder) async {
+      await tester.ensureVisible(finder);
+      await frames(tester);
+      await tester.tap(finder);
+      await frames(tester);
+    }
+
+    await pick(find.text('Weekends'));
+    await pick(find.bySemanticsLabel('Saturday'));
+    await pick(find.bySemanticsLabel('Sunday'));
+
+    expect(find.text('Choose at least one day.'), findsOneWidget);
+    final save = find.widgetWithText(FilledButton, 'Save');
+    expect(tester.widget<FilledButton>(save).onPressed, isNull);
+
+    await pick(find.bySemanticsLabel('Monday'));
+    await pick(save);
+    expect(container.read(habitsViewModelProvider).single.weekdays, {1});
+    await settleToast(tester);
+  });
+
   testWidgets('leaving an untouched sheet just closes it', (tester) async {
     await open(tester);
     expect(find.byType(AnimatedShape), findsOneWidget);

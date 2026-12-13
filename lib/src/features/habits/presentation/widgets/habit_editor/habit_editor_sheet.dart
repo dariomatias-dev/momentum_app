@@ -8,6 +8,7 @@ import 'package:momentum/src/core/presentation/model_visuals.dart';
 import 'package:momentum/src/core/presentation/theme_visuals.dart';
 import 'package:momentum/src/features/habits/domain/entities/habit.dart';
 import 'package:momentum/src/features/habits/presentation/view_models/habit_editor_view_model.dart';
+import 'package:momentum/src/features/habits/presentation/widgets/habit_editor/frequency_field.dart';
 import 'package:momentum/src/features/habits/presentation/widgets/habit_editor/hue_picker.dart';
 import 'package:momentum/src/features/habits/presentation/widgets/habit_editor/icon_picker.dart';
 import 'package:momentum/src/features/habits/presentation/widgets/habit_editor/name_field.dart';
@@ -130,6 +131,10 @@ class HabitEditorSheet extends ConsumerWidget {
                   ShapePicker(
                     selected: draft.shapeKey,
                     onChanged: editor.setShape,
+                  ),
+                  FrequencyField(
+                    selected: draft.weekdays,
+                    onChanged: editor.setWeekdays,
                   ),
                   const SizedBox(height: AppSpacing.xl),
                   EditorActions(

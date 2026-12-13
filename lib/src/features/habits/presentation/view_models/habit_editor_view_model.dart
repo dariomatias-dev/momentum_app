@@ -26,6 +26,9 @@ class HabitEditorViewModel extends _$HabitEditorViewModel {
   /// Changes the shape.
   void setShape(String key) => state = state.copyWith(shapeKey: key);
 
+  /// Changes the days it is kept on.
+  void setWeekdays(Set<int> days) => state = state.copyWith(weekdays: days);
+
   /// Stores the draft. Returns false, storing nothing, when it can't be saved.
   bool save() {
     final draft = state;
