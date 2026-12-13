@@ -1129,4 +1129,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get habitReminderClear => 'Remover lembrete';
+
+  @override
+  String habitIconOption(int number) {
+    return 'Ícone $number';
+  }
 }

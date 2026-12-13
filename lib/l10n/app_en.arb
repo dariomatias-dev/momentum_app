@@ -1526,5 +1526,14 @@
   "habitReminderClear": "Remove reminder",
   "@habitReminderClear": {
     "description": "Button that removes the reminder."
+  },
+  "habitIconOption": "Icon {number}",
+  "@habitIconOption": {
+    "description": "One icon, for screen readers.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
   }
 }

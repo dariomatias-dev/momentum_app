@@ -309,5 +309,6 @@
   "habitReminderTime": "提醒时间",
   "habitReminderDays": "在所选日期",
   "habitReminderNone": "无提醒",
-  "habitReminderClear": "移除提醒"
+  "habitReminderClear": "移除提醒",
+  "habitIconOption": "图标 {number}"
 }

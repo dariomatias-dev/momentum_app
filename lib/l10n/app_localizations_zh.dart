@@ -1074,4 +1074,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get habitReminderClear => '移除提醒';
+
+  @override
+  String habitIconOption(int number) {
+    return '图标 $number';
+  }
 }

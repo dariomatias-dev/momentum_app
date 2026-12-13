@@ -1131,4 +1131,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get habitReminderClear => 'Quitar recordatorio';
+
+  @override
+  String habitIconOption(int number) {
+    return 'Icono $number';
+  }
 }

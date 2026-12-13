@@ -1128,4 +1128,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get habitReminderClear => 'Remove reminder';
+
+  @override
+  String habitIconOption(int number) {
+    return 'Icon $number';
+  }
 }

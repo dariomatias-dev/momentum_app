@@ -1961,6 +1961,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remove reminder'**
   String get habitReminderClear;
+
+  /// One icon, for screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon {number}'**
+  String habitIconOption(int number);
 }
 
 class _AppLocalizationsDelegate

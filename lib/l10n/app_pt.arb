@@ -309,5 +309,6 @@
   "habitReminderTime": "Horário do lembrete",
   "habitReminderDays": "Nos dias marcados",
   "habitReminderNone": "Sem lembrete",
-  "habitReminderClear": "Remover lembrete"
+  "habitReminderClear": "Remover lembrete",
+  "habitIconOption": "Ícone {number}"
 }

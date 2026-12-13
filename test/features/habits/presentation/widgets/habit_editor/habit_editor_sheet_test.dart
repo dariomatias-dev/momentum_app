@@ -97,6 +97,26 @@ void main() {
     expect(find.byType(HabitEditorSheet), findsNothing);
   });
 
+  testWidgets('the icon, color and shape picked are saved', (tester) async {
+    final container = await open(tester, stored);
+
+    Future<void> pick(Finder finder) async {
+      await tester.ensureVisible(finder);
+      await frames(tester);
+      await tester.tap(finder);
+      await frames(tester);
+    }
+
+    await pick(find.byTooltip('Icon 3'));
+    await pick(find.bySemanticsLabel('Color 2'));
+    await pick(find.bySemanticsLabel('Shape 6'));
+    await pick(find.text('Save'));
+
+    final saved = container.read(habitsViewModelProvider).single;
+    expect((saved.iconKey, saved.hue, saved.shapeKey), ('book', 200, 'gem'));
+    await settleToast(tester);
+  });
+
   testWidgets('leaving an untouched sheet just closes it', (tester) async {
     await open(tester);
     expect(find.byType(AnimatedShape), findsOneWidget);

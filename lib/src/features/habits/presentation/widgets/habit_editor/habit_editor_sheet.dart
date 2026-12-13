@@ -8,7 +8,10 @@ import 'package:momentum/src/core/presentation/model_visuals.dart';
 import 'package:momentum/src/core/presentation/theme_visuals.dart';
 import 'package:momentum/src/features/habits/domain/entities/habit.dart';
 import 'package:momentum/src/features/habits/presentation/view_models/habit_editor_view_model.dart';
+import 'package:momentum/src/features/habits/presentation/widgets/habit_editor/hue_picker.dart';
+import 'package:momentum/src/features/habits/presentation/widgets/habit_editor/icon_picker.dart';
 import 'package:momentum/src/features/habits/presentation/widgets/habit_editor/name_field.dart';
+import 'package:momentum/src/features/habits/presentation/widgets/habit_editor/shape_picker.dart';
 
 /// Opens the editor of [habit], or of a new habit, as a sheet.
 Future<void> showHabitEditor(BuildContext context, {Habit? habit}) =>
@@ -118,6 +121,15 @@ class HabitEditorSheet extends ConsumerWidget {
                         ),
                       ),
                     ],
+                  ),
+                  IconPicker(
+                    selected: draft.iconKey,
+                    onChanged: editor.setIcon,
+                  ),
+                  HuePicker(selected: draft.hue, onChanged: editor.setHue),
+                  ShapePicker(
+                    selected: draft.shapeKey,
+                    onChanged: editor.setShape,
                   ),
                   const SizedBox(height: AppSpacing.xl),
                   EditorActions(

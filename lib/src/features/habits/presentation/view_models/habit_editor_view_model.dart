@@ -17,6 +17,15 @@ class HabitEditorViewModel extends _$HabitEditorViewModel {
   /// Changes the name.
   void setName(String name) => state = state.copyWith(name: name);
 
+  /// Changes the icon.
+  void setIcon(String key) => state = state.copyWith(iconKey: key);
+
+  /// Changes the color.
+  void setHue(double hue) => state = state.copyWith(hue: hue);
+
+  /// Changes the shape.
+  void setShape(String key) => state = state.copyWith(shapeKey: key);
+
   /// Stores the draft. Returns false, storing nothing, when it can't be saved.
   bool save() {
     final draft = state;
