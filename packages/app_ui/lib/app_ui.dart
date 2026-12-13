@@ -5,6 +5,7 @@
 /// providers.
 library;
 
+export 'src/components/app_logo.dart';
 export 'src/components/app_switch.dart';
 export 'src/components/button_group_item.dart';
 export 'src/components/charts/calendar_heatmap.dart';
