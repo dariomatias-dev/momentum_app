@@ -134,6 +134,8 @@ class TaskEditorSheet extends ConsumerWidget {
                 time: draft.time,
                 onDueChanged: editor.setDue,
                 onTimeChanged: editor.setTime,
+                recurrence: draft.recurrence,
+                onRecurrenceChanged: editor.setRecurrence,
               ),
               CategoryField(
                 selected: draft.category,

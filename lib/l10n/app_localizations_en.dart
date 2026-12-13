@@ -751,4 +751,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get commonPickTime => 'Choose the time';
+
+  @override
+  String get weekdayLetterMonday => 'M';
+
+  @override
+  String get weekdayLetterTuesday => 'T';
+
+  @override
+  String get weekdayLetterWednesday => 'W';
+
+  @override
+  String get weekdayLetterThursday => 'T';
+
+  @override
+  String get weekdayLetterFriday => 'F';
+
+  @override
+  String get weekdayLetterSaturday => 'S';
+
+  @override
+  String get weekdayLetterSunday => 'S';
 }

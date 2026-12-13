@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:momentum/src/core/presentation/date_labels.dart';
 import 'package:momentum/src/core/presentation/l10n_extensions.dart';
 import 'package:momentum/src/core/utils/dates.dart';
+import 'package:momentum/src/features/tasks/domain/entities/recurrence.dart';
+import 'package:momentum/src/features/tasks/presentation/widgets/task_editor/repeat_field.dart';
 import 'package:momentum/src/features/tasks/presentation/widgets/task_editor/time_field.dart';
 
 /// When the task is due: shortcuts for the usual days, a calendar and the
@@ -16,6 +18,8 @@ class WhenField extends StatelessWidget {
     required this.time,
     required this.onDueChanged,
     required this.onTimeChanged,
+    required this.recurrence,
+    required this.onRecurrenceChanged,
     super.key,
   });
 
@@ -33,6 +37,12 @@ class WhenField extends StatelessWidget {
 
   /// Told the new time, or null to remove it.
   final ValueChanged<int?> onTimeChanged;
+
+  /// How it repeats, if it does.
+  final Recurrence? recurrence;
+
+  /// Told the new repetition, or null for none.
+  final ValueChanged<Recurrence?> onRecurrenceChanged;
 
   // How far the calendar reaches.
   static const _daysBack = 365;
@@ -130,6 +140,12 @@ class WhenField extends StatelessWidget {
               time: time,
               hasDay: due != null,
               onChanged: onTimeChanged,
+            ),
+            RepeatField(
+              key: const ValueKey('repeat'),
+              recurrence: recurrence,
+              anchor: due ?? today,
+              onChanged: onRecurrenceChanged,
             ),
           ],
         ),

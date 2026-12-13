@@ -137,13 +137,13 @@ void main() {
     await tester.enterText(title(), 'call');
     await tester.pump();
 
-    await tester.tapAt(const Offset(10, 10));
+    await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     await tester.tap(find.text('Keep editing'));
     await tester.pumpAndSettle();
     expect(find.byType(TaskEditorSheet), findsOneWidget);
 
-    await tester.tapAt(const Offset(10, 10));
+    await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     await tester.tap(find.text('Discard'));
     await tester.pumpAndSettle();
@@ -155,7 +155,7 @@ void main() {
   testWidgets('closes at once without changes', (tester) async {
     await open(tester, task: _task);
 
-    await tester.tapAt(const Offset(10, 10));
+    await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
 
     expect(find.byType(TaskEditorSheet), findsNothing);

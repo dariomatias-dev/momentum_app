@@ -27,6 +27,17 @@ extension DateLabels on AppLocalizations {
     weekdayLongSunday,
   ][weekday - 1];
 
+  /// The single letter of a [weekday], from [DateTime.monday].
+  String weekdayLetter(int weekday) => [
+    weekdayLetterMonday,
+    weekdayLetterTuesday,
+    weekdayLetterWednesday,
+    weekdayLetterThursday,
+    weekdayLetterFriday,
+    weekdayLetterSaturday,
+    weekdayLetterSunday,
+  ][weekday - 1];
+
   /// [day] with its abbreviated month, as in "12 Nov".
   String dayMonth(DateTime day) => dateDayMonth(
     day.day,

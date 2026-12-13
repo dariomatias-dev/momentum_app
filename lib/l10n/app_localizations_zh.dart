@@ -741,4 +741,25 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get commonPickTime => '选择时间';
+
+  @override
+  String get weekdayLetterMonday => '一';
+
+  @override
+  String get weekdayLetterTuesday => '二';
+
+  @override
+  String get weekdayLetterWednesday => '三';
+
+  @override
+  String get weekdayLetterThursday => '四';
+
+  @override
+  String get weekdayLetterFriday => '五';
+
+  @override
+  String get weekdayLetterSaturday => '六';
+
+  @override
+  String get weekdayLetterSunday => '日';
 }

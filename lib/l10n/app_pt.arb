@@ -218,5 +218,12 @@
   "commonDiscardMessage": "O que você digitou não será salvo.",
   "commonDiscard": "Descartar",
   "commonKeepEditing": "Continuar editando",
-  "commonPickTime": "Escolha o horário"
+  "commonPickTime": "Escolha o horário",
+  "weekdayLetterMonday": "S",
+  "weekdayLetterTuesday": "T",
+  "weekdayLetterWednesday": "Q",
+  "weekdayLetterThursday": "Q",
+  "weekdayLetterFriday": "S",
+  "weekdayLetterSaturday": "S",
+  "weekdayLetterSunday": "D"
 }

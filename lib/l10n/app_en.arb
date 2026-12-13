@@ -1015,5 +1015,33 @@
   "commonPickTime": "Choose the time",
   "@commonPickTime": {
     "description": "Title of the time picker."
+  },
+  "weekdayLetterMonday": "M",
+  "@weekdayLetterMonday": {
+    "description": "Monday as a single letter."
+  },
+  "weekdayLetterTuesday": "T",
+  "@weekdayLetterTuesday": {
+    "description": "Tuesday as a single letter."
+  },
+  "weekdayLetterWednesday": "W",
+  "@weekdayLetterWednesday": {
+    "description": "Wednesday as a single letter."
+  },
+  "weekdayLetterThursday": "T",
+  "@weekdayLetterThursday": {
+    "description": "Thursday as a single letter."
+  },
+  "weekdayLetterFriday": "F",
+  "@weekdayLetterFriday": {
+    "description": "Friday as a single letter."
+  },
+  "weekdayLetterSaturday": "S",
+  "@weekdayLetterSaturday": {
+    "description": "Saturday as a single letter."
+  },
+  "weekdayLetterSunday": "S",
+  "@weekdayLetterSunday": {
+    "description": "Sunday as a single letter."
   }
 }

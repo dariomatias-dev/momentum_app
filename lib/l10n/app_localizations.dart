@@ -1415,6 +1415,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose the time'**
   String get commonPickTime;
+
+  /// Monday as a single letter.
+  ///
+  /// In en, this message translates to:
+  /// **'M'**
+  String get weekdayLetterMonday;
+
+  /// Tuesday as a single letter.
+  ///
+  /// In en, this message translates to:
+  /// **'T'**
+  String get weekdayLetterTuesday;
+
+  /// Wednesday as a single letter.
+  ///
+  /// In en, this message translates to:
+  /// **'W'**
+  String get weekdayLetterWednesday;
+
+  /// Thursday as a single letter.
+  ///
+  /// In en, this message translates to:
+  /// **'T'**
+  String get weekdayLetterThursday;
+
+  /// Friday as a single letter.
+  ///
+  /// In en, this message translates to:
+  /// **'F'**
+  String get weekdayLetterFriday;
+
+  /// Saturday as a single letter.
+  ///
+  /// In en, this message translates to:
+  /// **'S'**
+  String get weekdayLetterSaturday;
+
+  /// Sunday as a single letter.
+  ///
+  /// In en, this message translates to:
+  /// **'S'**
+  String get weekdayLetterSunday;
 }
 
 class _AppLocalizationsDelegate

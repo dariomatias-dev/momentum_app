@@ -27,6 +27,8 @@ void main() {
             time: time,
             onDueChanged: (day) => setState(() => due = day),
             onTimeChanged: (minutes) => setState(() => time = minutes),
+            recurrence: null,
+            onRecurrenceChanged: (_) {},
           ),
         ),
       ),
