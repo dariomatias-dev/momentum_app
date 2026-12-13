@@ -95,7 +95,9 @@ class HabitDao extends DatabaseAccessor<AppDatabase> with _$HabitDaoMixin {
     await batch((batch) {
       batch
         ..insertAllOnConflictUpdate(habitsTable, [
-          for (final record in records) record.habit,
+          // As a data class, a null would be left out of the update and
+          // the old value would stay.
+          for (final record in records) record.habit.toCompanion(false),
         ])
         ..insertAll(habitCompletionsTable, [
           for (final record in records) ...record.completions,

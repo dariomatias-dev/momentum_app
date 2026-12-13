@@ -1,3 +1,4 @@
+import 'package:drift/drift.dart' hide isNull;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:momentum/src/core/database/app_database.dart';
@@ -72,6 +73,22 @@ void main() {
     expect(record.completions.single.day, '2026-12-08');
     expect(record.progress.single.day, '2026-12-08');
     expect(record.skips.single.day, '2026-12-08');
+  });
+
+  test('upserting clears what became empty', () async {
+    final record = _record('a');
+    await dao.upsertAll([
+      (
+        habit: record.habit.copyWith(reminder: const Value(540)),
+        completions: record.completions,
+        progress: record.progress,
+        skips: record.skips,
+      ),
+    ]);
+
+    await dao.upsertAll([record]);
+
+    expect((await dao.loadAll()).single.habit.reminder, isNull);
   });
 
   test('deletes by id', () async {

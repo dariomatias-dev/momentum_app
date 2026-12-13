@@ -1,3 +1,4 @@
+import 'package:drift/drift.dart' hide isNull;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:momentum/src/core/database/app_database.dart';
@@ -68,6 +69,17 @@ void main() {
     ]);
 
     expect(await stored(), ['a:new:2', 'b:x:']);
+  });
+
+  test('upserting clears what became empty', () async {
+    final record = _record('a');
+    await dao.upsertAll([
+      (task: record.task.copyWith(position: const Value(1)), subtasks: []),
+    ]);
+
+    await dao.upsertAll([record]);
+
+    expect((await dao.loadAll()).single.task.position, isNull);
   });
 
   test('deletes by id', () async {

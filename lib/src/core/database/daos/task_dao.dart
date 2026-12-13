@@ -42,7 +42,9 @@ class TaskDao extends DatabaseAccessor<AppDatabase> with _$TaskDaoMixin {
     await batch((batch) {
       batch
         ..insertAllOnConflictUpdate(tasksTable, [
-          for (final record in records) record.task,
+          // As a data class, a null would be left out of the update and
+          // the old value would stay.
+          for (final record in records) record.task.toCompanion(false),
         ])
         ..insertAll(subtasksTable, [
           for (final record in records) ...record.subtasks,
