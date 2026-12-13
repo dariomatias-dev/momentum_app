@@ -1,0 +1,109 @@
+import 'package:app_ui/app_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:momentum/src/features/habits/domain/entities/habit.dart';
+import 'package:momentum/src/features/habits/presentation/view_models/habits_view_model.dart';
+import 'package:momentum/src/features/habits/presentation/widgets/habit_editor/habit_editor_sheet.dart';
+
+import '../../../../../helpers/app_data_overrides.dart';
+import '../../../../../helpers/pump_with_data.dart';
+import '../../../../../helpers/settle_toast.dart';
+import '../../../../../helpers/use_window.dart';
+
+class _Host extends StatelessWidget {
+  const new(this.habit);
+
+  final Habit? habit;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    body: TextButton(
+      onPressed: () => showHabitEditor(context, habit: habit),
+      child: const Icon(Icons.add),
+    ),
+  );
+}
+
+void main() {
+  final stored = Habit(id: 'h', name: 'Water', createdAt: DateTime(2026));
+
+  Future<void> frames(WidgetTester tester) async {
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+  }
+
+  Future<ProviderContainer> open(WidgetTester tester, [Habit? habit]) async {
+    useWindow(tester);
+    final container = await pumpWithData(
+      tester,
+      _Host(habit),
+      overrides: appDataOverrides(habits: [stored]),
+    );
+    await tester.tap(find.byType(TextButton));
+    await frames(tester);
+    await frames(tester);
+    return container;
+  }
+
+  List<String> names(ProviderContainer container) => [
+    for (final habit in container.read(habitsViewModelProvider)) habit.name,
+  ];
+
+  testWidgets('a named habit can be created', (tester) async {
+    final container = await open(tester);
+
+    final create = find.widgetWithText(FilledButton, 'Create habit');
+    expect(tester.widget<FilledButton>(create).onPressed, isNull);
+    await tester.enterText(find.byType(TextField), 'Read');
+    await frames(tester);
+    await tester.tap(create);
+    await frames(tester);
+
+    expect(names(container), ['Water', 'Read']);
+    expect(find.byType(HabitEditorSheet), findsNothing);
+    expect(find.text('Habit “Read” created'), findsOneWidget);
+    await settleToast(tester);
+  });
+
+  testWidgets('the keyboard saves an edited habit', (tester) async {
+    final container = await open(tester, stored);
+
+    expect(find.text('Save'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), 'Tea');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await frames(tester);
+
+    expect(names(container), ['Tea']);
+    expect(find.text('Habit updated'), findsOneWidget);
+    await settleToast(tester);
+  });
+
+  testWidgets('leaving with something typed asks first', (tester) async {
+    await open(tester);
+    await tester.enterText(find.byType(TextField), 'Read');
+    await frames(tester);
+
+    await tester.binding.handlePopRoute();
+    await frames(tester);
+    await tester.tap(find.text('Keep editing'));
+    await frames(tester);
+    expect(find.byType(HabitEditorSheet), findsOneWidget);
+
+    await tester.binding.handlePopRoute();
+    await frames(tester);
+    await tester.tap(find.text('Discard'));
+    await frames(tester);
+    expect(find.byType(HabitEditorSheet), findsNothing);
+  });
+
+  testWidgets('leaving an untouched sheet just closes it', (tester) async {
+    await open(tester);
+    expect(find.byType(AnimatedShape), findsOneWidget);
+
+    await tester.binding.handlePopRoute();
+    await frames(tester);
+
+    expect(find.byType(HabitEditorSheet), findsNothing);
+  });
+}

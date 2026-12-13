@@ -16,6 +16,7 @@ import 'package:momentum/src/core/shell/widgets/home_shell/page_placeholder.dart
 import 'package:momentum/src/core/shell/widgets/home_shell/rail_create_button.dart';
 import 'package:momentum/src/core/shell/widgets/home_shell/sheet_warm_up.dart';
 import 'package:momentum/src/features/habits/presentation/screens/habits_screen.dart';
+import 'package:momentum/src/features/habits/presentation/widgets/habit_editor/habit_editor_sheet.dart';
 import 'package:momentum/src/features/tasks/presentation/screens/tasks_screen.dart';
 import 'package:momentum/src/features/tasks/presentation/widgets/task_editor/task_editor_sheet.dart';
 import 'package:momentum/src/features/today/presentation/screens/today_screen.dart';
@@ -32,7 +33,7 @@ class HomeShell extends ConsumerStatefulWidget {
     this.pages,
     this.sheets = const [],
     this.onNewTask,
-    this.onNewHabit = _nothing,
+    this.onNewHabit,
   });
 
   /// What to build ahead, so it opens smoothly later.
@@ -42,9 +43,7 @@ class HomeShell extends ConsumerStatefulWidget {
   final VoidCallback? onNewTask;
 
   /// Starts a new habit.
-  final VoidCallback onNewHabit;
-
-  static void _nothing() {}
+  final VoidCallback? onNewHabit;
 
   /// The pages, in the order of the destinations. The app's own when null.
   final List<Widget>? pages;
@@ -64,14 +63,16 @@ class _HomeShellState extends ConsumerState<HomeShell> {
   bool _fabShown = true;
   late final VoidCallback _newTask =
       widget.onNewTask ?? () => unawaited(showTaskEditor(context));
+  late final VoidCallback _newHabit =
+      widget.onNewHabit ?? () => unawaited(showHabitEditor(context));
   // Kept, so rebuilding the shell doesn't rebuild the pages.
   late final List<Widget> _screens =
       widget.pages ??
       [
-        TodayScreen(onNewTask: _newTask, onNewHabit: widget.onNewHabit),
+        TodayScreen(onNewTask: _newTask, onNewHabit: _newHabit),
         TasksScreen(onNewTask: _newTask),
         HabitsScreen(
-          onNewHabit: widget.onNewHabit,
+          onNewHabit: _newHabit,
           onOpenHabit: (id) =>
               unawaited(HabitDetailNavigator.openHabit(context, id)),
         ),
@@ -206,7 +207,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
                   bottom: false,
                   child: RailCreateButton(
                     onNewTask: _newTask,
-                    onNewHabit: widget.onNewHabit,
+                    onNewHabit: _newHabit,
                   ),
                 ),
                 destinations: [
@@ -234,7 +235,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
             // There is nothing to create from the statistics.
             visible: _fabShown && _index != HomeDestination.stats.index,
             onNewTask: _newTask,
-            onNewHabit: widget.onNewHabit,
+            onNewHabit: _newHabit,
           ),
       ],
     );
