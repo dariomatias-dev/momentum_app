@@ -102,6 +102,8 @@ class AchievementBadge extends StatelessWidget {
                           achievement.value,
                           milestone.goal,
                         ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: text.labelSmall!.copyWith(
                     color: unlocked
                         ? scheme.onTertiaryContainer.withValues(
