@@ -1031,6 +1031,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{Task moved to tomorrow} other{{count} tasks moved to tomorrow}}'**
   String todayPlanMoved(int count);
+
+  /// How to reorder a list.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag by the handle to change the order'**
+  String get commonReorderHint;
+
+  /// Button that saves a new order.
+  ///
+  /// In en, this message translates to:
+  /// **'Save order'**
+  String get commonSaveOrder;
 }
 
 class _AppLocalizationsDelegate

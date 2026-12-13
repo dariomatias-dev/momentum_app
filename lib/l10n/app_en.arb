@@ -711,5 +711,13 @@
         "type": "int"
       }
     }
+  },
+  "commonReorderHint": "Drag by the handle to change the order",
+  "@commonReorderHint": {
+    "description": "How to reorder a list."
+  },
+  "commonSaveOrder": "Save order",
+  "@commonSaveOrder": {
+    "description": "Button that saves a new order."
   }
 }

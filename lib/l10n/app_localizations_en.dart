@@ -533,4 +533,10 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get commonReorderHint => 'Drag by the handle to change the order';
+
+  @override
+  String get commonSaveOrder => 'Save order';
 }

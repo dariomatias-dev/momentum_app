@@ -29,3 +29,8 @@ List<Habit> allHabits(Ref ref) => ref.watch(habitsViewModelProvider);
 /// The settings, for any feature.
 @riverpod
 AppSettings currentSettings(Ref ref) => ref.watch(settingsViewModelProvider);
+
+/// The intents on tasks, for any feature.
+@riverpod
+TasksViewModel taskActions(Ref ref) =>
+    ref.watch(tasksViewModelProvider.notifier);

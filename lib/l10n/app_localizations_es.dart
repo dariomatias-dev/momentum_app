@@ -535,4 +535,10 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get commonReorderHint => 'Arrastra por el asa para cambiar el orden';
+
+  @override
+  String get commonSaveOrder => 'Guardar orden';
 }

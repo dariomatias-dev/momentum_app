@@ -154,5 +154,7 @@
   "todayPlanMessage": "{count, plural, other{今天还有 {count} 个任务未完成。}}",
   "todayPlanMore": "另有 {count} 项",
   "todayPlanMove": "{count, plural, one{移到明天} other{将 {count} 项移到明天}}",
-  "todayPlanMoved": "{count, plural, other{已将 {count} 项任务移到明天}}"
+  "todayPlanMoved": "{count, plural, other{已将 {count} 项任务移到明天}}",
+  "commonReorderHint": "拖动手柄调整顺序",
+  "commonSaveOrder": "保存顺序"
 }

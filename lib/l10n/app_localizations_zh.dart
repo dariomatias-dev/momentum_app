@@ -526,4 +526,10 @@ class AppLocalizationsZh extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get commonReorderHint => '拖动手柄调整顺序';
+
+  @override
+  String get commonSaveOrder => '保存顺序';
 }

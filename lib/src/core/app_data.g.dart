@@ -183,3 +183,49 @@ final class CurrentSettingsProvider
 }
 
 String _$currentSettingsHash() => r'037768211c6dc4d45d363398ab88f9ba29b77397';
+
+/// The intents on tasks, for any feature.
+
+@ProviderFor(taskActions)
+final taskActionsProvider = TaskActionsProvider._();
+
+/// The intents on tasks, for any feature.
+
+final class TaskActionsProvider
+    extends $FunctionalProvider<TasksViewModel, TasksViewModel, TasksViewModel>
+    with $Provider<TasksViewModel> {
+  /// The intents on tasks, for any feature.
+  TaskActionsProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'taskActionsProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$taskActionsHash();
+
+  @$internal
+  @override
+  $ProviderElement<TasksViewModel> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  TasksViewModel create(Ref ref) {
+    return taskActions(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(TasksViewModel value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<TasksViewModel>(value),
+    );
+  }
+}
+
+String _$taskActionsHash() => r'729bb62ea16c65b5eb29fb591d6381184d92a35b';

@@ -154,5 +154,7 @@
   "todayPlanMessage": "{count, plural, one{Ficou 1 tarefa aberta hoje.} other{Ficaram {count} tarefas abertas hoje.}}",
   "todayPlanMore": "e mais {count}",
   "todayPlanMove": "{count, plural, one{Mover para amanhã} other{Mover {count} para amanhã}}",
-  "todayPlanMoved": "{count, plural, one{Tarefa movida para amanhã} other{{count} tarefas movidas para amanhã}}"
+  "todayPlanMoved": "{count, plural, one{Tarefa movida para amanhã} other{{count} tarefas movidas para amanhã}}",
+  "commonReorderHint": "Arraste pela alça para mudar a ordem",
+  "commonSaveOrder": "Salvar ordem"
 }
