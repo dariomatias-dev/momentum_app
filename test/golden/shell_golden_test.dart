@@ -30,4 +30,28 @@ void main() {
       );
     });
   }
+
+  for (final (name, size) in const [
+    ('tablet', Size(800, 1280)),
+    ('landscape', Size(1280, 800)),
+    ('phone_landscape', Size(915, 412)),
+  ]) {
+    testWidgets('shell on $name', (tester) async {
+      tester.platformDispatcher.localesTestValue = [const Locale('pt')];
+      addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+      await pumpGolden(
+        tester,
+        const HomeShell(),
+        theme: AppTheme.build(
+          AppTheme.scheme(const Color(0xFF0B57D0), Brightness.light),
+        ),
+        surfaceSize: size,
+      );
+
+      await expectLater(
+        find.byType(HomeShell),
+        matchesGoldenFile('goldens/shell_$name.png'),
+      );
+    });
+  }
 }

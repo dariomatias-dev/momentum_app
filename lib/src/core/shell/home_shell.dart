@@ -10,10 +10,14 @@ import 'package:momentum/src/core/shell/widgets/home_shell/app_navigation_bar.da
 import 'package:momentum/src/core/shell/widgets/home_shell/create_fab.dart';
 import 'package:momentum/src/core/shell/widgets/home_shell/nav_destination.dart';
 import 'package:momentum/src/core/shell/widgets/home_shell/page_placeholder.dart';
+import 'package:momentum/src/core/shell/widgets/home_shell/rail_create_button.dart';
 import 'package:momentum/src/core/shell/widgets/home_shell/sheet_warm_up.dart';
 
 /// The home: one page per [HomeDestination], swiped between. A page is kept
 /// once built, so coming back to it costs nothing and keeps its scroll.
+///
+/// Compact windows navigate with a bar at the bottom; wider ones with a rail
+/// at the side.
 class HomeShell extends ConsumerStatefulWidget {
   /// The home with [pages], one for each destination.
   const new({
@@ -50,6 +54,10 @@ class HomeShell extends ConsumerStatefulWidget {
 }
 
 class _HomeShellState extends ConsumerState<HomeShell> {
+  // Below this height the rail no longer fits and scrolls.
+  static const _scrollingRailHeight = 560.0;
+  static const _railAlignment = -0.6;
+
   // Distance from the end of a list at which the button comes back.
   static const _endOfList = 8.0;
 
@@ -128,38 +136,76 @@ class _HomeShellState extends ConsumerState<HomeShell> {
   Widget build(BuildContext context) {
     ref.listen(homeTabProvider, (_, next) => _show(next.index));
 
-    final scaffold = Scaffold(
-      // Only the bar follows the selection, so the pages aren't rebuilt.
-      bottomNavigationBar: Consumer(
-        builder: (context, ref, _) => AppNavigationBar(
-          destinations: [
-            for (final destination in HomeDestination.values)
-              NavDestination(
-                label: destination.label(context.l10n),
-                icon: destination.icon,
-                selectedIcon: destination.selectedIcon,
-              ),
-          ],
-          position: _position,
-          selectedIndex: ref.watch(homeTabProvider).index,
-          onSelected: _select,
+    final size = MediaQuery.sizeOf(context);
+    final wide = !WindowClass.of(size.width).isCompact;
+    List<NavDestination> destinations(BuildContext context) => [
+      for (final destination in HomeDestination.values)
+        NavDestination(
+          label: destination.label(context.l10n),
+          icon: destination.icon,
+          selectedIcon: destination.selectedIcon,
         ),
+    ];
+
+    final pages = NotificationListener<ScrollNotification>(
+      onNotification: _onScroll,
+      child: PageView(
+        controller: _pages,
+        onPageChanged: _onPageChanged,
+        children: [
+          for (final destination in HomeDestination.values)
+            PageKeepAlive(
+              child: ReadableWidth(
+                maxWidth: _maxWidth(destination),
+                child: widget.pages[destination.index],
+              ),
+            ),
+        ],
       ),
-      body: NotificationListener<ScrollNotification>(
-        onNotification: _onScroll,
-        child: PageView(
-          controller: _pages,
-          onPageChanged: _onPageChanged,
-          children: [
-            for (final destination in HomeDestination.values)
-              PageKeepAlive(
-                child: ReadableWidth(
-                  maxWidth: _maxWidth(destination),
-                  child: widget.pages[destination.index],
-                ),
+    );
+
+    // Only the bar and the rail follow the selection, so the pages aren't
+    // rebuilt. The pages keep their place in the tree when the window changes
+    // size, and with it their state.
+    final scaffold = Scaffold(
+      bottomNavigationBar: wide
+          ? null
+          : Consumer(
+              builder: (context, ref, _) => AppNavigationBar(
+                destinations: destinations(context),
+                position: _position,
+                selectedIndex: ref.watch(homeTabProvider).index,
+                onSelected: _select,
               ),
-          ],
-        ),
+            ),
+      body: Row(
+        children: [
+          if (wide)
+            Consumer(
+              builder: (context, ref, _) => NavigationRail(
+                selectedIndex: ref.watch(homeTabProvider).index,
+                onDestinationSelected: _select,
+                groupAlignment: _railAlignment,
+                scrollable: size.height < _scrollingRailHeight,
+                leading: SafeArea(
+                  bottom: false,
+                  child: RailCreateButton(
+                    onNewTask: widget.onNewTask,
+                    onNewHabit: widget.onNewHabit,
+                  ),
+                ),
+                destinations: [
+                  for (final item in destinations(context))
+                    NavigationRailDestination(
+                      icon: Icon(item.icon),
+                      selectedIcon: Icon(item.selectedIcon),
+                      label: Text(item.label),
+                    ),
+                ],
+              ),
+            ),
+          Expanded(key: const ValueKey('pages'), child: pages),
+        ],
       ),
     );
 
@@ -167,12 +213,14 @@ class _HomeShellState extends ConsumerState<HomeShell> {
       children: [
         SheetWarmUp(sheets: widget.sheets),
         scaffold,
-        CreateFab(
-          // There is nothing to create from the statistics.
-          visible: _fabShown && _index != HomeDestination.stats.index,
-          onNewTask: widget.onNewTask,
-          onNewHabit: widget.onNewHabit,
-        ),
+        // The rail has its own create button.
+        if (!wide)
+          CreateFab(
+            // There is nothing to create from the statistics.
+            visible: _fabShown && _index != HomeDestination.stats.index,
+            onNewTask: widget.onNewTask,
+            onNewHabit: widget.onNewHabit,
+          ),
       ],
     );
   }

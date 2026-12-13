@@ -8,6 +8,7 @@ import 'package:momentum/src/core/shell/home_tab_provider.dart';
 import 'package:momentum/src/core/shell/widgets/home_shell/create_fab.dart';
 
 import '../../helpers/pump_app.dart';
+import '../../helpers/use_window.dart';
 
 class _Page extends StatelessWidget {
   const new(this.name, this.builds);
@@ -133,6 +134,7 @@ void main() {
       tester.widget<CreateFab>(find.byType(CreateFab)).visible;
 
   testWidgets('the create button hides over a list being read', (tester) async {
+    useWindow(tester);
     await pumpApp(
       tester,
       HomeShell(
@@ -153,6 +155,7 @@ void main() {
   });
 
   testWidgets('there is no create button on the statistics', (tester) async {
+    useWindow(tester);
     await pump(tester);
     expect(fabShown(tester), isTrue);
 

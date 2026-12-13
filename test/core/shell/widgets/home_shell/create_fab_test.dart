@@ -4,9 +4,11 @@ import 'package:momentum/src/core/shell/home_shell.dart';
 import 'package:momentum/src/core/shell/widgets/home_shell/create_fab.dart';
 
 import '../../../../helpers/pump_app.dart';
+import '../../../../helpers/use_window.dart';
 
 void main() {
   testWidgets('the menu starts a task or a habit', (tester) async {
+    useWindow(tester);
     final started = <String>[];
     await pumpApp(
       tester,
@@ -27,6 +29,7 @@ void main() {
   });
 
   testWidgets('it moves up for a toast', (tester) async {
+    useWindow(tester);
     await pumpApp(tester, const HomeShell());
     double margin() =>
         tester.widget<FabMenu>(find.byType(FabMenu)).margin.bottom;
