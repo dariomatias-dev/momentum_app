@@ -1409,6 +1409,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Keep editing'**
   String get commonKeepEditing;
+
+  /// Title of the time picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the time'**
+  String get commonPickTime;
 }
 
 class _AppLocalizationsDelegate

@@ -738,4 +738,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get commonKeepEditing => '继续编辑';
+
+  @override
+  String get commonPickTime => '选择时间';
 }

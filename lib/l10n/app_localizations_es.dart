@@ -751,4 +751,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get commonKeepEditing => 'Seguir editando';
+
+  @override
+  String get commonPickTime => 'Elige la hora';
 }

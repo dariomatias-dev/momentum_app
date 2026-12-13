@@ -6,12 +6,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:momentum/src/core/presentation/date_labels.dart';
 import 'package:momentum/src/core/presentation/l10n_extensions.dart';
 import 'package:momentum/src/core/services/clock/clock_provider.dart';
+import 'package:momentum/src/core/utils/dates.dart';
 import 'package:momentum/src/features/tasks/domain/entities/task.dart';
 import 'package:momentum/src/features/tasks/presentation/view_models/task_editor_view_model.dart';
 import 'package:momentum/src/features/tasks/presentation/widgets/task_editor/category_field.dart';
 import 'package:momentum/src/features/tasks/presentation/widgets/task_editor/notes_field.dart';
 import 'package:momentum/src/features/tasks/presentation/widgets/task_editor/priority_field.dart';
 import 'package:momentum/src/features/tasks/presentation/widgets/task_editor/title_field.dart';
+import 'package:momentum/src/features/tasks/presentation/widgets/task_editor/when_field.dart';
 
 /// Opens the editor of [task], or of a new task, as a sheet.
 Future<void> showTaskEditor(BuildContext context, {Task? task}) =>
@@ -125,6 +127,13 @@ class TaskEditorSheet extends ConsumerWidget {
               PriorityField(
                 selected: draft.priority,
                 onChanged: editor.setPriority,
+              ),
+              WhenField(
+                today: Dates.dayOf(ref.watch(clockProvider)()),
+                due: draft.due,
+                time: draft.time,
+                onDueChanged: editor.setDue,
+                onTimeChanged: editor.setTime,
               ),
               CategoryField(
                 selected: draft.category,

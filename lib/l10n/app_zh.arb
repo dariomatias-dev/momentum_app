@@ -217,5 +217,6 @@
   "commonDiscardTitle": "放弃更改？",
   "commonDiscardMessage": "你输入的内容将不会保存。",
   "commonDiscard": "放弃",
-  "commonKeepEditing": "继续编辑"
+  "commonKeepEditing": "继续编辑",
+  "commonPickTime": "选择时间"
 }

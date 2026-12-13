@@ -217,5 +217,6 @@
   "commonDiscardTitle": "¿Descartar cambios?",
   "commonDiscardMessage": "Lo que escribiste no se guardará.",
   "commonDiscard": "Descartar",
-  "commonKeepEditing": "Seguir editando"
+  "commonKeepEditing": "Seguir editando",
+  "commonPickTime": "Elige la hora"
 }

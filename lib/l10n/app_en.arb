@@ -1011,5 +1011,9 @@
   "commonKeepEditing": "Keep editing",
   "@commonKeepEditing": {
     "description": "Button that goes back to editing."
+  },
+  "commonPickTime": "Choose the time",
+  "@commonPickTime": {
+    "description": "Title of the time picker."
   }
 }
