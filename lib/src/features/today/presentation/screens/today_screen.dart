@@ -2,6 +2,7 @@ import 'package:app_ui/app_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:momentum/src/core/shell/widgets/home_shell/bottom_clearance.dart';
+import 'package:momentum/src/core/widgets/task_tile.dart';
 import 'package:momentum/src/features/habits/domain/entities/habit.dart';
 import 'package:momentum/src/features/tasks/domain/entities/task.dart';
 import 'package:momentum/src/features/today/presentation/view_models/today_view_model.dart';
@@ -21,7 +22,7 @@ class TodayScreen extends ConsumerWidget {
     required this.onNewTask,
     required this.onNewHabit,
     super.key,
-    this.taskBuilder = _taskTitle,
+    this.taskBuilder = _taskRow,
     this.habitBuilder = _habitName,
   });
 
@@ -37,7 +38,8 @@ class TodayScreen extends ConsumerWidget {
   /// Builds the card of a habit.
   final Widget Function(Habit habit) habitBuilder;
 
-  static Widget _taskTitle(Task task) => ListTile(title: Text(task.title));
+  static Widget _taskRow(Task task) => TaskTile(task: task);
+
   static Widget _habitName(Habit habit) => Card(
     child: Padding(
       padding: const EdgeInsets.all(AppSpacing.md),

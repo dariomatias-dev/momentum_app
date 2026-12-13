@@ -212,5 +212,6 @@
   "taskEditorReminderAt": "{time}",
   "taskEditorAddItem": "添加项目",
   "taskEditorRemoveItem": "移除项目",
-  "taskDuePattern": "M月d日 EEE"
+  "taskDuePattern": "M月d日 EEE",
+  "commonRestored": "已恢复"
 }

@@ -733,4 +733,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get taskDuePattern => 'EEE, MMM d';
+
+  @override
+  String get commonRestored => 'Restored';
 }

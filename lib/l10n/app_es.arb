@@ -212,5 +212,6 @@
   "taskEditorReminderAt": "A las {time}",
   "taskEditorAddItem": "Añadir elemento",
   "taskEditorRemoveItem": "Quitar elemento",
-  "taskDuePattern": "EEE, d 'de' MMM"
+  "taskDuePattern": "EEE, d 'de' MMM",
+  "commonRestored": "Restaurado"
 }

@@ -734,4 +734,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get taskDuePattern => 'EEE, d \'de\' MMM';
+
+  @override
+  String get commonRestored => 'Restaurado';
 }

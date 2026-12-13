@@ -1379,6 +1379,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'EEE, MMM d'**
   String get taskDuePattern;
+
+  /// Said after undoing a deletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Restored'**
+  String get commonRestored;
 }
 
 class _AppLocalizationsDelegate

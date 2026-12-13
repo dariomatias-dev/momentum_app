@@ -991,5 +991,9 @@
   "taskDuePattern": "EEE, MMM d",
   "@taskDuePattern": {
     "description": "Date pattern of the intl package for the due date in the editor."
+  },
+  "commonRestored": "Restored",
+  "@commonRestored": {
+    "description": "Said after undoing a deletion."
   }
 }

@@ -723,4 +723,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get taskDuePattern => 'M月d日 EEE';
+
+  @override
+  String get commonRestored => '已恢复';
 }
