@@ -73,6 +73,10 @@ extension HabitVisuals on Habit {
 
   /// The shape of its key; the default shape for a key not known.
   MShape get shape => MShape.byName(shapeKey);
+
+  /// How far [count] is from the goal, such as "3/8 glasses".
+  String countLabel(int count) =>
+      '$count/$target${unit.isEmpty ? '' : ' $unit'}';
 }
 
 /// The icons of a tab of the home.

@@ -99,6 +99,20 @@ extension DateLabels on AppLocalizations {
     final sorted = weekdays.toList()..sort();
     return recurrenceWeekly(sorted.map(weekdayShort).join(', '));
   }
+
+  /// The days a habit is kept on.
+  String habitSchedule(Set<int> weekdays) {
+    if (weekdays.length == DateTime.daysPerWeek) return habitScheduleEveryDay;
+    const weekend = {DateTime.saturday, DateTime.sunday};
+    if (weekdays.length == weekend.length && weekdays.containsAll(weekend)) {
+      return habitScheduleWeekends;
+    }
+    if (weekdays.length == 5 && !weekdays.any(weekend.contains)) {
+      return recurrenceWeekdays;
+    }
+    final sorted = weekdays.toList()..sort();
+    return sorted.map(weekdayShort).join(' · ');
+  }
 }
 
 /// "08:30" for [minutes] after midnight.

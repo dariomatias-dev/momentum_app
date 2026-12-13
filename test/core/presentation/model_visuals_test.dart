@@ -58,4 +58,14 @@ void main() {
     expect(habit.icon, Icons.star_rounded);
     expect(habit.shape, MShape.cookie9);
   });
+
+  test(
+    'a count is shown against the goal, with its unit when there is one',
+    () {
+      final habit = _habit().copyWith(target: 8);
+
+      expect(habit.countLabel(3), '3/8');
+      expect(habit.copyWith(unit: 'glasses').countLabel(3), '3/8 glasses');
+    },
+  );
 }

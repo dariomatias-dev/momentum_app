@@ -83,6 +83,16 @@ void main() {
     expect(label(const Recurrence.monthly(15)), 'Todo dia 15');
   });
 
+  test('the days of a habit are named, or listed when they have none', () {
+    final l10n = lookupAppLocalizations(const Locale('en'));
+
+    expect(l10n.habitSchedule({1, 2, 3, 4, 5, 6, 7}), 'Every day');
+    expect(l10n.habitSchedule({1, 2, 3, 4, 5}), 'Weekdays');
+    expect(l10n.habitSchedule({7, 6}), 'Weekends');
+    expect(l10n.habitSchedule({3, 1}), 'Mon · Wed');
+    expect(l10n.habitSchedule({1, 2, 3, 4, 6}), 'Mon · Tue · Wed · Thu · Sat');
+  });
+
   for (final locale in AppLocalizations.supportedLocales) {
     testWidgets('the app loads the date words of $locale', (tester) async {
       tester.platformDispatcher.localesTestValue = [locale];
