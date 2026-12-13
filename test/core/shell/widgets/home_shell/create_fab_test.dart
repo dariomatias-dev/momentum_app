@@ -21,7 +21,9 @@ void main() {
     for (final item in ['New task', 'New habit']) {
       await tester.tap(find.byTooltip('Create'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text(item));
+      await tester.tap(
+        find.descendant(of: find.byType(FabMenu), matching: find.text(item)),
+      );
       await tester.pumpAndSettle();
     }
 

@@ -5,8 +5,15 @@ import 'package:app_ui/app_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:momentum/src/core/shell/home_shell.dart';
+import 'package:momentum/src/core/shell/home_tab_provider.dart';
+import 'package:momentum/src/core/shell/widgets/home_shell/page_placeholder.dart';
 
 import '../helpers/pump_golden.dart';
+
+final List<PagePlaceholder> _pages = [
+  for (final destination in HomeDestination.values)
+    PagePlaceholder(destination: destination),
+];
 
 void main() {
   for (final brightness in Brightness.values) {
@@ -15,7 +22,7 @@ void main() {
       addTearDown(tester.platformDispatcher.clearLocalesTestValue);
       await pumpGolden(
         tester,
-        const HomeShell(),
+        HomeShell(pages: _pages),
         theme: AppTheme.build(
           AppTheme.scheme(const Color(0xFF0B57D0), brightness),
         ),
@@ -41,7 +48,7 @@ void main() {
       addTearDown(tester.platformDispatcher.clearLocalesTestValue);
       await pumpGolden(
         tester,
-        const HomeShell(),
+        HomeShell(pages: _pages),
         theme: AppTheme.build(
           AppTheme.scheme(const Color(0xFF0B57D0), Brightness.light),
         ),

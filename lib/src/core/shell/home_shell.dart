@@ -12,6 +12,7 @@ import 'package:momentum/src/core/shell/widgets/home_shell/nav_destination.dart'
 import 'package:momentum/src/core/shell/widgets/home_shell/page_placeholder.dart';
 import 'package:momentum/src/core/shell/widgets/home_shell/rail_create_button.dart';
 import 'package:momentum/src/core/shell/widgets/home_shell/sheet_warm_up.dart';
+import 'package:momentum/src/features/today/presentation/screens/today_screen.dart';
 
 /// The home: one page per [HomeDestination], swiped between. A page is kept
 /// once built, so coming back to it costs nothing and keeps its scroll.
@@ -22,7 +23,7 @@ class HomeShell extends ConsumerStatefulWidget {
   /// The home with [pages], one for each destination.
   const new({
     super.key,
-    this.pages = _placeholders,
+    this.pages,
     this.sheets = const [],
     this.onNewTask = _nothing,
     this.onNewHabit = _nothing,
@@ -39,15 +40,8 @@ class HomeShell extends ConsumerStatefulWidget {
 
   static void _nothing() {}
 
-  /// The pages, in the order of the destinations.
-  final List<Widget> pages;
-
-  static const _placeholders = <Widget>[
-    PagePlaceholder(destination: HomeDestination.today),
-    PagePlaceholder(destination: HomeDestination.tasks),
-    PagePlaceholder(destination: HomeDestination.habits),
-    PagePlaceholder(destination: HomeDestination.stats),
-  ];
+  /// The pages, in the order of the destinations. The app's own when null.
+  final List<Widget>? pages;
 
   @override
   ConsumerState<HomeShell> createState() => _HomeShellState();
@@ -62,6 +56,15 @@ class _HomeShellState extends ConsumerState<HomeShell> {
   static const _endOfList = 8.0;
 
   bool _fabShown = true;
+  // Kept, so rebuilding the shell doesn't rebuild the pages.
+  late final List<Widget> _screens =
+      widget.pages ??
+      [
+        TodayScreen(onNewTask: widget.onNewTask, onNewHabit: widget.onNewHabit),
+        const PagePlaceholder(destination: HomeDestination.tasks),
+        const PagePlaceholder(destination: HomeDestination.habits),
+        const PagePlaceholder(destination: HomeDestination.stats),
+      ];
   late int _index = ref.read(homeTabProvider).index;
   late final _pages = PageController(initialPage: _index);
   late final _position = ValueNotifier<double>(_index.toDouble());
@@ -157,7 +160,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
             PageKeepAlive(
               child: ReadableWidth(
                 maxWidth: _maxWidth(destination),
-                child: widget.pages[destination.index],
+                child: _screens[destination.index],
               ),
             ),
         ],

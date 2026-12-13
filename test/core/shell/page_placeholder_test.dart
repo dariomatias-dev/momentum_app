@@ -29,8 +29,8 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    const names = ['Momentum', 'Tarefas', 'Hábitos', 'Estatísticas'];
-    for (final destination in HomeDestination.values) {
+    const names = ['', 'Tarefas', 'Hábitos', 'Estatísticas'];
+    for (final destination in HomeDestination.values.skip(1)) {
       container.read(homeTabProvider.notifier).select(destination);
       await tester.pumpAndSettle();
 

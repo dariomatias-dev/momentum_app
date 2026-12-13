@@ -14,16 +14,8 @@ class PagePlaceholder extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final isDay = destination == HomeDestination.today;
-
     return CustomScrollView(
-      slivers: [
-        PageAppBar(
-          title: isDay ? l10n.appTitle : destination.label(l10n),
-          subtitle: isDay ? l10n.shellTagline : null,
-        ),
-      ],
+      slivers: [PageAppBar(title: destination.label(context.l10n))],
     );
   }
 }
