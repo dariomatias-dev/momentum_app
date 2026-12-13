@@ -1,5 +1,6 @@
 import 'package:app_ui/app_ui.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:momentum/src/core/shell/home_tab_provider.dart';
 import 'package:momentum/src/features/habits/domain/entities/habit.dart';
 import 'package:momentum/src/features/tasks/domain/entities/priority.dart';
 import 'package:momentum/src/features/tasks/domain/entities/task_category.dart';
@@ -72,4 +73,23 @@ extension HabitVisuals on Habit {
 
   /// The shape of its key; the default shape for a key not known.
   MShape get shape => MShape.byName(shapeKey);
+}
+
+/// The icons of a tab of the home.
+extension HomeDestinationVisuals on HomeDestination {
+  /// Its icon while another tab is shown.
+  IconData get icon => switch (this) {
+    HomeDestination.today => Icons.wb_sunny_outlined,
+    HomeDestination.tasks => Icons.check_circle_outline_rounded,
+    HomeDestination.habits => Icons.spa_outlined,
+    HomeDestination.stats => Icons.insights_outlined,
+  };
+
+  /// Its icon while the tab is shown.
+  IconData get selectedIcon => switch (this) {
+    HomeDestination.today => Icons.wb_sunny_rounded,
+    HomeDestination.tasks => Icons.check_circle_rounded,
+    HomeDestination.habits => Icons.spa_rounded,
+    HomeDestination.stats => Icons.insights_rounded,
+  };
 }

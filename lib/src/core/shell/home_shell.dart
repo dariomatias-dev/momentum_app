@@ -1,7 +1,12 @@
 import 'package:app_ui/app_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:momentum/src/core/presentation/enum_labels.dart';
+import 'package:momentum/src/core/presentation/l10n_extensions.dart';
+import 'package:momentum/src/core/presentation/model_visuals.dart';
 import 'package:momentum/src/core/shell/home_tab_provider.dart';
+import 'package:momentum/src/core/shell/widgets/home_shell/app_navigation_bar.dart';
+import 'package:momentum/src/core/shell/widgets/home_shell/nav_destination.dart';
 import 'package:momentum/src/core/shell/widgets/home_shell/page_placeholder.dart';
 
 /// The home: one page per [HomeDestination], swiped between. A page is kept
@@ -27,12 +32,25 @@ class HomeShell extends ConsumerStatefulWidget {
 class _HomeShellState extends ConsumerState<HomeShell> {
   late int _index = ref.read(homeTabProvider).index;
   late final _pages = PageController(initialPage: _index);
+  late final _position = ValueNotifier<double>(_index.toDouble());
+
+  @override
+  void initState() {
+    super.initState();
+    _pages.addListener(_followPages);
+  }
 
   @override
   void dispose() {
     _pages.dispose();
+    _position.dispose();
     super.dispose();
   }
+
+  void _followPages() => _position.value = _pages.page ?? _position.value;
+
+  void _select(int index) =>
+      ref.read(homeTabProvider.notifier).select(HomeDestination.values[index]);
 
   void _onPageChanged(int index) {
     if (index == _index) return;
@@ -67,6 +85,22 @@ class _HomeShellState extends ConsumerState<HomeShell> {
     ref.listen(homeTabProvider, (_, next) => _show(next.index));
 
     return Scaffold(
+      // Only the bar follows the selection, so the pages aren't rebuilt.
+      bottomNavigationBar: Consumer(
+        builder: (context, ref, _) => AppNavigationBar(
+          destinations: [
+            for (final destination in HomeDestination.values)
+              NavDestination(
+                label: destination.label(context.l10n),
+                icon: destination.icon,
+                selectedIcon: destination.selectedIcon,
+              ),
+          ],
+          position: _position,
+          selectedIndex: ref.watch(homeTabProvider).index,
+          onSelected: _select,
+        ),
+      ),
       body: PageView(
         controller: _pages,
         onPageChanged: _onPageChanged,
