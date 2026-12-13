@@ -450,5 +450,21 @@
         "type": "int"
       }
     }
+  },
+  "styleFidelityDescription": "True to the chosen color",
+  "@styleFidelityDescription": {
+    "description": "What the faithful palette style does."
+  },
+  "styleTonalDescription": "Soft, balanced tones",
+  "@styleTonalDescription": {
+    "description": "What the tonal palette style does."
+  },
+  "styleVibrantDescription": "More saturated colors",
+  "@styleVibrantDescription": {
+    "description": "What the vibrant palette style does."
+  },
+  "styleExpressiveDescription": "A bolder mix of hues",
+  "@styleExpressiveDescription": {
+    "description": "What the expressive palette style does."
   }
 }

@@ -1,0 +1,61 @@
+import 'package:app_ui/app_ui.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:momentum/src/core/presentation/model_visuals.dart';
+import 'package:momentum/src/features/habits/domain/entities/habit.dart';
+import 'package:momentum/src/features/tasks/domain/entities/priority.dart';
+import 'package:momentum/src/features/tasks/domain/entities/task_category.dart';
+
+Habit _habit({String icon = 'water', String shape = 'gem'}) => Habit(
+  id: 'h',
+  name: 'x',
+  iconKey: icon,
+  shapeKey: shape,
+  createdAt: DateTime(2026),
+);
+
+void main() {
+  test('each priority has its own shape and color', () {
+    final scheme = ColorScheme.fromSeed(seedColor: Colors.blue);
+
+    expect(Priority.values.map((priority) => priority.shape), [
+      MShape.circle,
+      MShape.softSquare,
+      MShape.cookie4,
+      MShape.burst,
+    ]);
+    expect(Priority.values.map((priority) => priority.color(scheme)), [
+      scheme.outline,
+      scheme.secondary,
+      scheme.tertiary,
+      scheme.error,
+    ]);
+  });
+
+  test('each category has its own icon', () {
+    final icons = TaskCategory.values.map((category) => category.icon);
+
+    expect(icons.toSet(), hasLength(TaskCategory.values.length));
+  });
+
+  test('each of the 24 icon keys has its own icon', () {
+    expect(habitIcons, hasLength(24));
+    expect(habitIcons.values.toSet(), hasLength(24));
+    for (final MapEntry(:key, :value) in habitIcons.entries) {
+      expect(_habit(icon: key).icon, value);
+    }
+  });
+
+  test('every shape key gives its shape', () {
+    for (final shape in MShape.values) {
+      expect(_habit(shape: shape.name).shape, shape);
+    }
+  });
+
+  test('unknown keys fall back to the defaults', () {
+    final habit = _habit(icon: '?', shape: '?');
+
+    expect(habit.icon, Icons.star_rounded);
+    expect(habit.shape, MShape.cookie9);
+  });
+}

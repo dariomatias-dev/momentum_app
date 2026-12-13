@@ -342,4 +342,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String recurrenceMonthly(int day) {
     return '每月$day日';
   }
+
+  @override
+  String get styleFidelityDescription => '忠于所选颜色';
+
+  @override
+  String get styleTonalDescription => '柔和均衡的色调';
+
+  @override
+  String get styleVibrantDescription => '更饱和的颜色';
+
+  @override
+  String get styleExpressiveDescription => '多色相混合，更大胆';
 }

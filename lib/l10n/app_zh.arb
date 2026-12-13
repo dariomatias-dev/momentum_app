@@ -106,5 +106,9 @@
   "recurrenceDaily": "每天",
   "recurrenceWeekdays": "工作日",
   "recurrenceWeekly": "每{days}",
-  "recurrenceMonthly": "每月{day}日"
+  "recurrenceMonthly": "每月{day}日",
+  "styleFidelityDescription": "忠于所选颜色",
+  "styleTonalDescription": "柔和均衡的色调",
+  "styleVibrantDescription": "更饱和的颜色",
+  "styleExpressiveDescription": "多色相混合，更大胆"
 }

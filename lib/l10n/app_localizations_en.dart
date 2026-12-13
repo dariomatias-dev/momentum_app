@@ -344,4 +344,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String recurrenceMonthly(int day) {
     return 'Monthly on day $day';
   }
+
+  @override
+  String get styleFidelityDescription => 'True to the chosen color';
+
+  @override
+  String get styleTonalDescription => 'Soft, balanced tones';
+
+  @override
+  String get styleVibrantDescription => 'More saturated colors';
+
+  @override
+  String get styleExpressiveDescription => 'A bolder mix of hues';
 }

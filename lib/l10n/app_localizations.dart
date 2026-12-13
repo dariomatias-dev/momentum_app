@@ -743,6 +743,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Monthly on day {day}'**
   String recurrenceMonthly(int day);
+
+  /// What the faithful palette style does.
+  ///
+  /// In en, this message translates to:
+  /// **'True to the chosen color'**
+  String get styleFidelityDescription;
+
+  /// What the tonal palette style does.
+  ///
+  /// In en, this message translates to:
+  /// **'Soft, balanced tones'**
+  String get styleTonalDescription;
+
+  /// What the vibrant palette style does.
+  ///
+  /// In en, this message translates to:
+  /// **'More saturated colors'**
+  String get styleVibrantDescription;
+
+  /// What the expressive palette style does.
+  ///
+  /// In en, this message translates to:
+  /// **'A bolder mix of hues'**
+  String get styleExpressiveDescription;
 }
 
 class _AppLocalizationsDelegate

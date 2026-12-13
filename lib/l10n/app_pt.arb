@@ -106,5 +106,9 @@
   "recurrenceDaily": "Todo dia",
   "recurrenceWeekdays": "Dias úteis",
   "recurrenceWeekly": "Toda {days}",
-  "recurrenceMonthly": "Todo dia {day}"
+  "recurrenceMonthly": "Todo dia {day}",
+  "styleFidelityDescription": "Fiel à cor escolhida",
+  "styleTonalDescription": "Tons suaves e equilibrados",
+  "styleVibrantDescription": "Cores mais saturadas",
+  "styleExpressiveDescription": "Mistura de matizes, mais ousada"
 }
