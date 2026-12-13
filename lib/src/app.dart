@@ -2,6 +2,7 @@ import 'package:app_ui/app_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:momentum/l10n/app_localizations.dart';
+import 'package:momentum/src/core/navigation/app_router.dart';
 import 'package:momentum/src/core/presentation/l10n_extensions.dart';
 import 'package:momentum/src/core/presentation/theme_visuals.dart';
 import 'package:momentum/src/core/services/system_colors/system_colors_providers.dart';
@@ -29,10 +30,10 @@ class MomentumApp extends ConsumerWidget {
           : AppTheme.scheme(accent, brightness),
     );
 
-    return MaterialApp(
+    return MaterialApp.router(
+      routerConfig: ref.watch(appRouterProvider),
       onGenerateTitle: (context) => context.l10n.appTitle,
       scaffoldMessengerKey: AppToast.messengerKey,
-      navigatorKey: AppToast.navigatorKey,
       // The generated list carries the delegates of the Material library of
       // the SDK, which don't translate the widgets of material_ui.
       localizationsDelegates: const [
@@ -57,7 +58,6 @@ class MomentumApp extends ConsumerWidget {
           ),
         ),
       ),
-      home: const Scaffold(),
     );
   }
 }

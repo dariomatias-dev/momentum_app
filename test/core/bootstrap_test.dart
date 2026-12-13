@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:momentum/src/core/app_data.dart';
 import 'package:momentum/src/core/bootstrap.dart';
 import 'package:momentum/src/core/services/system_colors/system_colors_providers.dart';
 import 'package:momentum/src/core/storage/storage_providers.dart';

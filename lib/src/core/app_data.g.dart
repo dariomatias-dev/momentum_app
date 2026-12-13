@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'bootstrap.dart';
+part of 'app_data.dart';
 
 // **************************************************************************
 // RiverpodGenerator

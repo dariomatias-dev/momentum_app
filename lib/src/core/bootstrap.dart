@@ -2,23 +2,13 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:momentum/src/app.dart';
+import 'package:momentum/src/core/app_data.dart';
 import 'package:momentum/src/core/errors/app_failure_screen.dart';
 import 'package:momentum/src/core/errors/error_reporter.dart';
 import 'package:momentum/src/core/services/system_colors/system_colors_providers.dart';
-import 'package:momentum/src/features/habits/presentation/view_models/habits_view_model.dart';
 import 'package:momentum/src/features/settings/presentation/view_models/settings_view_model.dart';
-import 'package:momentum/src/features/tasks/presentation/view_models/tasks_view_model.dart';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
-
-part 'bootstrap.g.dart';
-
-/// Completes when the tasks and habits have been read.
-@Riverpod(keepAlive: true)
-Future<void> appData(Ref ref) => Future.wait([
-  ref.read(tasksViewModelProvider.notifier).load(),
-  ref.read(habitsViewModelProvider.notifier).load(),
-]);
 
 /// Prepares what the app needs before its first frame.
 ///

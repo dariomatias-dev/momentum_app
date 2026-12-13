@@ -1,0 +1,76 @@
+import 'package:app_ui/app_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:momentum/src/core/app_data.dart';
+import 'package:momentum/src/features/habits/presentation/view_models/habits_view_model.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+part 'app_router.g.dart';
+
+/// The router of the app. Unknown addresses go home.
+@Riverpod(keepAlive: true)
+GoRouter appRouter(Ref ref) {
+  final router = GoRouter(
+    // Toasts and dialogs without a context of their own use it.
+    navigatorKey: AppToast.navigatorKey,
+    routes: $appRoutes,
+    onException: (_, _, router) => router.go(const HomeRoute().location),
+  );
+  ref.onDispose(router.dispose);
+  return router;
+}
+
+/// The four tabs of the app.
+@TypedGoRoute<HomeRoute>(path: '/')
+class HomeRoute extends GoRouteData with $HomeRoute {
+  /// The home.
+  const new();
+
+  /// Identifies the screen.
+  static const ValueKey<String> screenKey = ValueKey('home');
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const Scaffold(key: screenKey);
+}
+
+/// The settings.
+@TypedGoRoute<SettingsRoute>(path: '/settings')
+class SettingsRoute extends GoRouteData with $SettingsRoute {
+  /// The settings.
+  const new();
+
+  /// Identifies the screen.
+  static const ValueKey<String> screenKey = ValueKey('settings');
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const Scaffold(key: screenKey);
+}
+
+/// One habit in detail.
+@TypedGoRoute<HabitDetailRoute>(path: '/habits/:id')
+class HabitDetailRoute extends GoRouteData with $HabitDetailRoute {
+  /// The habit with [id].
+  const new({required this.id});
+
+  /// The habit shown.
+  final String id;
+
+  /// Identifies the screen.
+  static const ValueKey<String> screenKey = ValueKey('habit');
+
+  // A link may arrive before the habits have been read.
+  @override
+  Future<String?> redirect(BuildContext context, GoRouterState state) async {
+    final container = ProviderScope.containerOf(context, listen: false);
+    await container.read(appDataProvider.future);
+    final habit = container.read(habitsViewModelProvider.notifier).byId(id);
+    return habit == null ? const HomeRoute().location : null;
+  }
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const Scaffold(key: screenKey);
+}
