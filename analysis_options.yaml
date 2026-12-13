@@ -5,6 +5,8 @@ analyzer:
     - build/**
     - "**/*.g.dart"
     - "**/*.freezed.dart"
+    # Written by drift_dev from drift_schemas/.
+    - test/core/database/generated/**
     - lib/l10n/app_localizations*.dart
     - android/**
     - ios/**
