@@ -6,8 +6,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:momentum/src/core/shell/home_shell.dart';
 import 'package:momentum/src/core/shell/home_tab_provider.dart';
-import 'package:momentum/src/core/shell/widgets/home_shell/page_placeholder.dart';
 
+import '../helpers/page_placeholder.dart';
 import '../helpers/pump_golden.dart';
 
 final List<PagePlaceholder> _pages = [

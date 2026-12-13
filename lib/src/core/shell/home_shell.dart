@@ -12,12 +12,12 @@ import 'package:momentum/src/core/shell/home_tab_provider.dart';
 import 'package:momentum/src/core/shell/widgets/home_shell/app_navigation_bar.dart';
 import 'package:momentum/src/core/shell/widgets/home_shell/create_fab.dart';
 import 'package:momentum/src/core/shell/widgets/home_shell/nav_destination.dart';
-import 'package:momentum/src/core/shell/widgets/home_shell/page_placeholder.dart';
 import 'package:momentum/src/core/shell/widgets/home_shell/rail_create_button.dart';
 import 'package:momentum/src/core/shell/widgets/home_shell/sheet_warm_up.dart';
 import 'package:momentum/src/features/habits/presentation/screens/habits_screen.dart';
 import 'package:momentum/src/features/habits/presentation/widgets/habit_editor/habit_editor_sheet.dart';
 import 'package:momentum/src/features/habits/presentation/widgets/habit_pebble.dart';
+import 'package:momentum/src/features/stats/presentation/screens/stats_screen.dart';
 import 'package:momentum/src/features/tasks/presentation/screens/tasks_screen.dart';
 import 'package:momentum/src/features/tasks/presentation/widgets/task_editor/task_editor_sheet.dart';
 import 'package:momentum/src/features/today/presentation/screens/today_screen.dart';
@@ -80,7 +80,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
         ),
         TasksScreen(onNewTask: _newTask),
         HabitsScreen(onNewHabit: _newHabit, onOpenHabit: _openHabit),
-        const PagePlaceholder(destination: HomeDestination.stats),
+        StatsScreen(onOpenHabit: _openHabit),
       ];
   late int _index = ref.read(homeTabProvider).index;
   late final _pages = PageController(initialPage: _index);

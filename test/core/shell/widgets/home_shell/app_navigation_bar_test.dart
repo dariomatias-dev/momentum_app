@@ -4,8 +4,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:momentum/src/core/shell/home_shell.dart';
 import 'package:momentum/src/core/shell/home_tab_provider.dart';
 import 'package:momentum/src/core/shell/widgets/home_shell/app_navigation_bar.dart';
-import 'package:momentum/src/core/shell/widgets/home_shell/page_placeholder.dart';
 
+import '../../../../helpers/page_placeholder.dart';
 import '../../../../helpers/pump_app.dart';
 
 void main() {
