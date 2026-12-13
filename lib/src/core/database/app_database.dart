@@ -1,4 +1,6 @@
 import 'package:drift/drift.dart';
+import 'package:momentum/src/core/database/daos/habit_dao.dart';
+import 'package:momentum/src/core/database/daos/task_dao.dart';
 import 'package:momentum/src/core/database/tables/habit_completions_table.dart';
 import 'package:momentum/src/core/database/tables/habit_progress_table.dart';
 import 'package:momentum/src/core/database/tables/habit_skips_table.dart';
@@ -23,6 +25,7 @@ const appDatabaseFileName = 'momentum.sqlite';
     HabitProgressTable,
     HabitSkipsTable,
   ],
+  daos: [TaskDao, HabitDao],
 )
 class AppDatabase extends _$AppDatabase {
   /// Opens the database over [executor].

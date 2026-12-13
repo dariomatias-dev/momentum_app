@@ -2661,6 +2661,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $HabitSkipsTableTable habitSkipsTable = $HabitSkipsTableTable(
     this,
   );
+  late final TaskDao taskDao = TaskDao(this as AppDatabase);
+  late final HabitDao habitDao = HabitDao(this as AppDatabase);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
