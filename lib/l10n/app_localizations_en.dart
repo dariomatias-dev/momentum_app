@@ -366,4 +366,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get commonRetry => 'Try again';
+
+  @override
+  String get shellTagline => 'Tasks, habits and rhythm';
+
+  @override
+  String get commonClose => 'Close';
+
+  @override
+  String get commonCloseMenu => 'Close menu';
 }

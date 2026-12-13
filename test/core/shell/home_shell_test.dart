@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:momentum/l10n/app_localizations.dart';
 import 'package:momentum/src/core/shell/home_shell.dart';
 import 'package:momentum/src/core/shell/home_tab_provider.dart';
+import 'package:momentum/src/core/shell/widgets/home_shell/create_fab.dart';
 
 import '../../helpers/pump_app.dart';
 
@@ -126,5 +127,37 @@ void main() {
           .maxWidth,
       AppBreakpoints.readable,
     );
+  });
+
+  bool fabShown(WidgetTester tester) =>
+      tester.widget<CreateFab>(find.byType(CreateFab)).visible;
+
+  testWidgets('the create button hides over a list being read', (tester) async {
+    await pumpApp(
+      tester,
+      HomeShell(
+        pages: [
+          for (final _ in HomeDestination.values)
+            ListView(children: const [SizedBox(height: 3000)]),
+        ],
+      ),
+    );
+
+    await tester.drag(find.byType(ListView), const Offset(0, -300));
+    await tester.pumpAndSettle();
+    expect(fabShown(tester), isFalse);
+
+    await tester.drag(find.byType(ListView), const Offset(0, 100));
+    await tester.pumpAndSettle();
+    expect(fabShown(tester), isTrue);
+  });
+
+  testWidgets('there is no create button on the statistics', (tester) async {
+    await pump(tester);
+    expect(fabShown(tester), isTrue);
+
+    await select(tester, HomeDestination.stats);
+
+    expect(fabShown(tester), isFalse);
   });
 }

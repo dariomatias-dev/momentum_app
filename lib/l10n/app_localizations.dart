@@ -785,6 +785,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try again'**
   String get commonRetry;
+
+  /// Line under the app name on the day page.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks, habits and rhythm'**
+  String get shellTagline;
+
+  /// Tooltip of a button that closes.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get commonClose;
+
+  /// Read out for the button that closes a menu.
+  ///
+  /// In en, this message translates to:
+  /// **'Close menu'**
+  String get commonCloseMenu;
 }
 
 class _AppLocalizationsDelegate

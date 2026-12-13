@@ -363,4 +363,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get commonRetry => '重试';
+
+  @override
+  String get shellTagline => '任务、习惯与节奏';
+
+  @override
+  String get commonClose => '关闭';
+
+  @override
+  String get commonCloseMenu => '关闭菜单';
 }

@@ -113,5 +113,8 @@
   "styleExpressiveDescription": "Mistura de matizes, mais ousada",
   "errorStartupTitle": "Algo deu errado",
   "errorStartupMessage": "Não foi possível abrir o Momentum. Seus dados continuam no aparelho.",
-  "commonRetry": "Tentar de novo"
+  "commonRetry": "Tentar de novo",
+  "shellTagline": "Tarefas, hábitos e ritmo",
+  "commonClose": "Fechar",
+  "commonCloseMenu": "Fechar menu"
 }

@@ -478,5 +478,17 @@
   "commonRetry": "Try again",
   "@commonRetry": {
     "description": "Button that tries again."
+  },
+  "shellTagline": "Tasks, habits and rhythm",
+  "@shellTagline": {
+    "description": "Line under the app name on the day page."
+  },
+  "commonClose": "Close",
+  "@commonClose": {
+    "description": "Tooltip of a button that closes."
+  },
+  "commonCloseMenu": "Close menu",
+  "@commonCloseMenu": {
+    "description": "Read out for the button that closes a menu."
   }
 }

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:momentum/src/core/app_data.dart';
+import 'package:momentum/src/core/presentation/l10n_extensions.dart';
 import 'package:momentum/src/core/shell/home_shell.dart';
 import 'package:momentum/src/features/habits/presentation/view_models/habits_view_model.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -42,8 +43,10 @@ class SettingsRoute extends GoRouteData with $SettingsRoute {
   static const ValueKey<String> screenKey = ValueKey('settings');
 
   @override
-  Widget build(BuildContext context, GoRouterState state) =>
-      const Scaffold(key: screenKey);
+  Widget build(BuildContext context, GoRouterState state) => Scaffold(
+    key: screenKey,
+    appBar: AppBar(title: Text(context.l10n.shellSettings)),
+  );
 }
 
 /// One habit in detail.

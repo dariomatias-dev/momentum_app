@@ -2,6 +2,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:momentum/l10n/app_localizations.dart';
+
+import 'parity_comparator.dart';
 
 /// The phone surface goldens render on unless a test asks for another.
 const goldenPhoneSize = Size(390, 844);
@@ -17,6 +20,15 @@ Future<void> pumpGolden(
   Size surfaceSize = goldenPhoneSize,
   List<Override> overrides = const [],
 }) async {
+  final current = goldenFileComparator;
+  if (current is LocalFileComparator && current is! ParityComparator) {
+    // Tolerates the few anti-aliased pixels that differ between machines.
+    goldenFileComparator = ParityComparator(
+      current.basedir.resolve('golden_test.dart'),
+    );
+    addTearDown(() => goldenFileComparator = current);
+  }
+
   tester.view.physicalSize = surfaceSize;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.resetPhysicalSize);
@@ -28,6 +40,11 @@ Future<void> pumpGolden(
       child: MaterialApp(
         theme: theme,
         debugShowCheckedModeBanner: false,
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          ...GlobalMaterialLocalizations.delegates,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
         home: screen,
       ),
     ),

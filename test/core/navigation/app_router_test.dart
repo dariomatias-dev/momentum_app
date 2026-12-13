@@ -93,4 +93,13 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(HabitDetailRoute.screenKey), findsOneWidget);
   });
+
+  testWidgets('the header button opens the settings', (tester) async {
+    await pump(tester);
+
+    await tester.tap(find.byIcon(Icons.tune_rounded));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(SettingsRoute.screenKey), findsOneWidget);
+  });
 }

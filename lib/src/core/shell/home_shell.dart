@@ -1,4 +1,5 @@
 import 'package:app_ui/app_ui.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:momentum/src/core/presentation/enum_labels.dart';
@@ -6,14 +7,33 @@ import 'package:momentum/src/core/presentation/l10n_extensions.dart';
 import 'package:momentum/src/core/presentation/model_visuals.dart';
 import 'package:momentum/src/core/shell/home_tab_provider.dart';
 import 'package:momentum/src/core/shell/widgets/home_shell/app_navigation_bar.dart';
+import 'package:momentum/src/core/shell/widgets/home_shell/create_fab.dart';
 import 'package:momentum/src/core/shell/widgets/home_shell/nav_destination.dart';
 import 'package:momentum/src/core/shell/widgets/home_shell/page_placeholder.dart';
+import 'package:momentum/src/core/shell/widgets/home_shell/sheet_warm_up.dart';
 
 /// The home: one page per [HomeDestination], swiped between. A page is kept
 /// once built, so coming back to it costs nothing and keeps its scroll.
 class HomeShell extends ConsumerStatefulWidget {
   /// The home with [pages], one for each destination.
-  const new({super.key, this.pages = _placeholders});
+  const new({
+    super.key,
+    this.pages = _placeholders,
+    this.sheets = const [],
+    this.onNewTask = _nothing,
+    this.onNewHabit = _nothing,
+  });
+
+  /// What to build ahead, so it opens smoothly later.
+  final List<Widget> sheets;
+
+  /// Starts a new task.
+  final VoidCallback onNewTask;
+
+  /// Starts a new habit.
+  final VoidCallback onNewHabit;
+
+  static void _nothing() {}
 
   /// The pages, in the order of the destinations.
   final List<Widget> pages;
@@ -30,6 +50,10 @@ class HomeShell extends ConsumerStatefulWidget {
 }
 
 class _HomeShellState extends ConsumerState<HomeShell> {
+  // Distance from the end of a list at which the button comes back.
+  static const _endOfList = 8.0;
+
+  bool _fabShown = true;
   late int _index = ref.read(homeTabProvider).index;
   late final _pages = PageController(initialPage: _index);
   late final _position = ValueNotifier<double>(_index.toDouble());
@@ -54,10 +78,30 @@ class _HomeShellState extends ConsumerState<HomeShell> {
 
   void _onPageChanged(int index) {
     if (index == _index) return;
-    _index = index;
+    setState(() {
+      _index = index;
+      _fabShown = true;
+    });
     context.haptic(HapticKind.selection);
     FocusManager.instance.primaryFocus?.unfocus();
     ref.read(homeTabProvider.notifier).select(HomeDestination.values[index]);
+  }
+
+  // The create button gets out of the way of a list being read and comes back
+  // on scrolling up or at its end.
+  bool _onScroll(ScrollNotification notification) {
+    if (notification.metrics.axis != Axis.vertical) return false;
+    var shown = _fabShown;
+    if (notification is UserScrollNotification) {
+      shown = switch (notification.direction) {
+        ScrollDirection.reverse => false,
+        ScrollDirection.forward => true,
+        ScrollDirection.idle => shown,
+      };
+    }
+    if (notification.metrics.extentAfter < _endOfList) shown = true;
+    if (shown != _fabShown) setState(() => _fabShown = shown);
+    return false;
   }
 
   // Sliding across several pages would build each one on the way.
@@ -84,7 +128,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
   Widget build(BuildContext context) {
     ref.listen(homeTabProvider, (_, next) => _show(next.index));
 
-    return Scaffold(
+    final scaffold = Scaffold(
       // Only the bar follows the selection, so the pages aren't rebuilt.
       bottomNavigationBar: Consumer(
         builder: (context, ref, _) => AppNavigationBar(
@@ -101,19 +145,35 @@ class _HomeShellState extends ConsumerState<HomeShell> {
           onSelected: _select,
         ),
       ),
-      body: PageView(
-        controller: _pages,
-        onPageChanged: _onPageChanged,
-        children: [
-          for (final destination in HomeDestination.values)
-            PageKeepAlive(
-              child: ReadableWidth(
-                maxWidth: _maxWidth(destination),
-                child: widget.pages[destination.index],
+      body: NotificationListener<ScrollNotification>(
+        onNotification: _onScroll,
+        child: PageView(
+          controller: _pages,
+          onPageChanged: _onPageChanged,
+          children: [
+            for (final destination in HomeDestination.values)
+              PageKeepAlive(
+                child: ReadableWidth(
+                  maxWidth: _maxWidth(destination),
+                  child: widget.pages[destination.index],
+                ),
               ),
-            ),
-        ],
+          ],
+        ),
       ),
+    );
+
+    return Stack(
+      children: [
+        SheetWarmUp(sheets: widget.sheets),
+        scaffold,
+        CreateFab(
+          // There is nothing to create from the statistics.
+          visible: _fabShown && _index != HomeDestination.stats.index,
+          onNewTask: widget.onNewTask,
+          onNewHabit: widget.onNewHabit,
+        ),
+      ],
     );
   }
 }
