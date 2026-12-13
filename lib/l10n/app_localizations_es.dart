@@ -775,4 +775,360 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get weekdayLetterSunday => 'D';
+
+  @override
+  String get habitFilterAll => 'Todos';
+
+  @override
+  String get habitFilterToday => 'Hoy';
+
+  @override
+  String get habitFilterPending => 'Pendientes';
+
+  @override
+  String get habitFilterDone => 'Hechos hoy';
+
+  @override
+  String get habitScheduleEveryDay => 'Todos los días';
+
+  @override
+  String get habitScheduleWeekends => 'Fines de semana';
+
+  @override
+  String habitNotScheduledToday(String schedule) {
+    return 'No programado hoy · $schedule';
+  }
+
+  @override
+  String habitDayOffToday(String schedule) {
+    return 'Descanso hoy · $schedule';
+  }
+
+  @override
+  String habitTodayCount(String progress) {
+    return 'Hoy: $progress';
+  }
+
+  @override
+  String habitUncheckToday(String name) {
+    return 'Desmarcar $name hoy';
+  }
+
+  @override
+  String habitCheckToday(String name) {
+    return 'Marcar $name como hecho hoy';
+  }
+
+  @override
+  String habitStreakSemantics(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Racha de $count días',
+      one: 'Racha de $count día',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String habitProgressToast(String name, String progress) {
+    return '$name · $progress';
+  }
+
+  @override
+  String habitStreakToast(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$name · $count días seguidos',
+      one: '$name · $count día seguido',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String habitDoneToast(String name) {
+    return '$name completado hoy';
+  }
+
+  @override
+  String get habitDayOffMarked => 'Descanso marcado. La racha continúa.';
+
+  @override
+  String get habitDayOffRemoved => 'Descanso quitado';
+
+  @override
+  String get habitUndoStep => 'Deshacer un paso';
+
+  @override
+  String get habitRemoveDayOff => 'Quitar descanso';
+
+  @override
+  String get habitDayOff => 'Descansar hoy';
+
+  @override
+  String get habitDayOffHint => 'No cuenta y no rompe la racha';
+
+  @override
+  String get habitViewDetails => 'Ver detalles';
+
+  @override
+  String get habitStateDayOff => 'descanso hoy';
+
+  @override
+  String get habitStateDone => 'completado hoy';
+
+  @override
+  String get habitStatePending => 'pendiente hoy';
+
+  @override
+  String habitCounterSemantics(String name, String state) {
+    return '$name, $state. Toca para sumar, mantén pulsado para más opciones.';
+  }
+
+  @override
+  String habitToggleSemantics(String name, String state) {
+    return '$name, $state. Toca para alternar, mantén pulsado para más opciones.';
+  }
+
+  @override
+  String get habitEmptyTitle => 'Pequeños pasos, cada día';
+
+  @override
+  String get habitEmptyMessage =>
+      'Los hábitos crean impulso. Empieza con algo sencillo.';
+
+  @override
+  String get habitCreate => 'Crear hábito';
+
+  @override
+  String get habitSearchHint => 'Buscar hábitos';
+
+  @override
+  String habitResults(int count) {
+    return 'Resultados · $count';
+  }
+
+  @override
+  String get habitListTitle => 'Tus hábitos';
+
+  @override
+  String get habitReorderTooltip => 'Reordenar hábitos';
+
+  @override
+  String get habitNoResultsTitle => 'No hay hábitos aquí';
+
+  @override
+  String get habitNoResultsMessage => 'Prueba otra búsqueda u otro filtro.';
+
+  @override
+  String get habitOrderTitle => 'Orden de los hábitos';
+
+  @override
+  String get habitSummaryShowPending => 'Mostrar hábitos pendientes';
+
+  @override
+  String habitSummaryOfToday(int count) {
+    return '/ $count hoy';
+  }
+
+  @override
+  String habitBestActiveStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mejor racha activa: $count días',
+      one: 'Mejor racha activa: $count día',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String habitDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count días',
+      one: '$count día',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get habitSummaryProgress => 'Hábitos completados hoy';
+
+  @override
+  String get habitDeleteTitle => '¿Eliminar hábito?';
+
+  @override
+  String habitDeleteMessage(String name) {
+    return '“$name” sale de tu lista. Aún puedes deshacerlo justo después.';
+  }
+
+  @override
+  String habitDeleteDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count días registrados',
+      one: '$count día registrado',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String habitDeleteStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Racha actual de $count días',
+      one: 'Racha actual de $count día',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get habitDeleteReminder => 'Recordatorio desactivado';
+
+  @override
+  String habitDeleted(String name) {
+    return 'Hábito “$name” eliminado';
+  }
+
+  @override
+  String habitDayChecked(String day) {
+    return '$day marcado como hecho';
+  }
+
+  @override
+  String habitDayUnchecked(String day) {
+    return '$day desmarcado';
+  }
+
+  @override
+  String get habitEditTooltip => 'Editar hábito';
+
+  @override
+  String get habitDelete => 'Eliminar hábito';
+
+  @override
+  String get habitHistoryTitle => 'Historial';
+
+  @override
+  String get habitWeekdayTitle => 'Por día de la semana (8 semanas)';
+
+  @override
+  String habitStreakLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'días\nseguidos',
+      one: 'día\nseguido',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get habitRestartToday => 'Reiniciar hoy';
+
+  @override
+  String get habitUndoToday => 'Deshacer hoy';
+
+  @override
+  String habitAddStep(String progress) {
+    return 'Sumar · $progress';
+  }
+
+  @override
+  String get habitMarkToday => 'Marcar hoy';
+
+  @override
+  String get habitOneLess => 'Uno menos';
+
+  @override
+  String get habitRecordDays => 'Récord de días';
+
+  @override
+  String get habitRate30Days => 'Tasa en 30 días';
+
+  @override
+  String get habitHistoryHint =>
+      'Toca un día para corregir el historial. Mantén pulsado para marcar descanso.';
+
+  @override
+  String get habitWeekdayChart => 'Cumplimientos por día de la semana';
+
+  @override
+  String get habitSaved => 'Hábito actualizado';
+
+  @override
+  String habitCreated(String name) {
+    return 'Hábito “$name” creado';
+  }
+
+  @override
+  String get habitNameHint => 'Nombre del hábito';
+
+  @override
+  String get habitIconTitle => 'Icono';
+
+  @override
+  String get habitColorTitle => 'Color';
+
+  @override
+  String habitColorOption(int number) {
+    return 'Color $number';
+  }
+
+  @override
+  String get habitShapeTitle => 'Forma';
+
+  @override
+  String habitShapeOption(int number) {
+    return 'Forma $number';
+  }
+
+  @override
+  String get habitFrequencyTitle => 'Frecuencia';
+
+  @override
+  String get habitFrequencyEmpty => 'Elige al menos un día.';
+
+  @override
+  String get habitTargetTitle => 'Meta diaria';
+
+  @override
+  String get habitTargetDecrease => 'Bajar la meta';
+
+  @override
+  String get habitTargetIncrease => 'Subir la meta';
+
+  @override
+  String habitTargetTimes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count veces',
+      one: 'Una vez',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get habitUnitHint => 'Unidad (vasos, páginas...)';
+
+  @override
+  String get habitReminderTitle => 'Recordatorio';
+
+  @override
+  String get habitReminderTime => 'Hora del recordatorio';
+
+  @override
+  String get habitReminderDays => 'En los días marcados';
+
+  @override
+  String get habitReminderNone => 'Sin recordatorio';
+
+  @override
+  String get habitReminderClear => 'Quitar recordatorio';
 }

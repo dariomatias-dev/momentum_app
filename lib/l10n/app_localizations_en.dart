@@ -772,4 +772,360 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get weekdayLetterSunday => 'S';
+
+  @override
+  String get habitFilterAll => 'All';
+
+  @override
+  String get habitFilterToday => 'Today';
+
+  @override
+  String get habitFilterPending => 'Pending';
+
+  @override
+  String get habitFilterDone => 'Done today';
+
+  @override
+  String get habitScheduleEveryDay => 'Every day';
+
+  @override
+  String get habitScheduleWeekends => 'Weekends';
+
+  @override
+  String habitNotScheduledToday(String schedule) {
+    return 'Not scheduled today · $schedule';
+  }
+
+  @override
+  String habitDayOffToday(String schedule) {
+    return 'Day off today · $schedule';
+  }
+
+  @override
+  String habitTodayCount(String progress) {
+    return 'Today: $progress';
+  }
+
+  @override
+  String habitUncheckToday(String name) {
+    return 'Uncheck $name today';
+  }
+
+  @override
+  String habitCheckToday(String name) {
+    return 'Mark $name as done today';
+  }
+
+  @override
+  String habitStreakSemantics(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count-day streak',
+      one: '$count-day streak',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String habitProgressToast(String name, String progress) {
+    return '$name · $progress';
+  }
+
+  @override
+  String habitStreakToast(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$name · $count days in a row',
+      one: '$name · $count day in a row',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String habitDoneToast(String name) {
+    return '$name done for today';
+  }
+
+  @override
+  String get habitDayOffMarked => 'Day off marked. The streak goes on.';
+
+  @override
+  String get habitDayOffRemoved => 'Day off removed';
+
+  @override
+  String get habitUndoStep => 'Undo one step';
+
+  @override
+  String get habitRemoveDayOff => 'Remove day off';
+
+  @override
+  String get habitDayOff => 'Day off today';
+
+  @override
+  String get habitDayOffHint => 'Does not count and keeps the streak';
+
+  @override
+  String get habitViewDetails => 'View details';
+
+  @override
+  String get habitStateDayOff => 'day off today';
+
+  @override
+  String get habitStateDone => 'done today';
+
+  @override
+  String get habitStatePending => 'pending today';
+
+  @override
+  String habitCounterSemantics(String name, String state) {
+    return '$name, $state. Tap to add, hold for more options.';
+  }
+
+  @override
+  String habitToggleSemantics(String name, String state) {
+    return '$name, $state. Tap to toggle, hold for more options.';
+  }
+
+  @override
+  String get habitEmptyTitle => 'Small steps, every day';
+
+  @override
+  String get habitEmptyMessage =>
+      'Habits build momentum. Start with something simple.';
+
+  @override
+  String get habitCreate => 'Create habit';
+
+  @override
+  String get habitSearchHint => 'Search habits';
+
+  @override
+  String habitResults(int count) {
+    return 'Results · $count';
+  }
+
+  @override
+  String get habitListTitle => 'Your habits';
+
+  @override
+  String get habitReorderTooltip => 'Reorder habits';
+
+  @override
+  String get habitNoResultsTitle => 'No habits here';
+
+  @override
+  String get habitNoResultsMessage => 'Try another search or filter.';
+
+  @override
+  String get habitOrderTitle => 'Order of the habits';
+
+  @override
+  String get habitSummaryShowPending => 'Show pending habits';
+
+  @override
+  String habitSummaryOfToday(int count) {
+    return '/ $count today';
+  }
+
+  @override
+  String habitBestActiveStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Best active streak: $count days',
+      one: 'Best active streak: $count day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String habitDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '$count day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get habitSummaryProgress => 'Habits done today';
+
+  @override
+  String get habitDeleteTitle => 'Delete habit?';
+
+  @override
+  String habitDeleteMessage(String name) {
+    return '“$name” leaves your list. You can still undo right after.';
+  }
+
+  @override
+  String habitDeleteDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days logged',
+      one: '$count day logged',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String habitDeleteStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Current streak of $count days',
+      one: 'Current streak of $count day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get habitDeleteReminder => 'Reminder turned off';
+
+  @override
+  String habitDeleted(String name) {
+    return 'Habit “$name” deleted';
+  }
+
+  @override
+  String habitDayChecked(String day) {
+    return '$day marked as done';
+  }
+
+  @override
+  String habitDayUnchecked(String day) {
+    return '$day unchecked';
+  }
+
+  @override
+  String get habitEditTooltip => 'Edit habit';
+
+  @override
+  String get habitDelete => 'Delete habit';
+
+  @override
+  String get habitHistoryTitle => 'History';
+
+  @override
+  String get habitWeekdayTitle => 'By weekday (8 weeks)';
+
+  @override
+  String habitStreakLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'days in\na row',
+      one: 'day in\na row',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get habitRestartToday => 'Start over today';
+
+  @override
+  String get habitUndoToday => 'Undo today';
+
+  @override
+  String habitAddStep(String progress) {
+    return 'Add · $progress';
+  }
+
+  @override
+  String get habitMarkToday => 'Mark today';
+
+  @override
+  String get habitOneLess => 'One less';
+
+  @override
+  String get habitRecordDays => 'Record in days';
+
+  @override
+  String get habitRate30Days => '30-day rate';
+
+  @override
+  String get habitHistoryHint =>
+      'Tap a day to fix the history. Hold it to mark a day off.';
+
+  @override
+  String get habitWeekdayChart => 'Completions by weekday';
+
+  @override
+  String get habitSaved => 'Habit updated';
+
+  @override
+  String habitCreated(String name) {
+    return 'Habit “$name” created';
+  }
+
+  @override
+  String get habitNameHint => 'Habit name';
+
+  @override
+  String get habitIconTitle => 'Icon';
+
+  @override
+  String get habitColorTitle => 'Color';
+
+  @override
+  String habitColorOption(int number) {
+    return 'Color $number';
+  }
+
+  @override
+  String get habitShapeTitle => 'Shape';
+
+  @override
+  String habitShapeOption(int number) {
+    return 'Shape $number';
+  }
+
+  @override
+  String get habitFrequencyTitle => 'Frequency';
+
+  @override
+  String get habitFrequencyEmpty => 'Choose at least one day.';
+
+  @override
+  String get habitTargetTitle => 'Daily goal';
+
+  @override
+  String get habitTargetDecrease => 'Lower the goal';
+
+  @override
+  String get habitTargetIncrease => 'Raise the goal';
+
+  @override
+  String habitTargetTimes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count times',
+      one: 'Once',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get habitUnitHint => 'Unit (glasses, pages...)';
+
+  @override
+  String get habitReminderTitle => 'Reminder';
+
+  @override
+  String get habitReminderTime => 'Reminder time';
+
+  @override
+  String get habitReminderDays => 'On the chosen days';
+
+  @override
+  String get habitReminderNone => 'No reminder';
+
+  @override
+  String get habitReminderClear => 'Remove reminder';
 }

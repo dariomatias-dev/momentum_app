@@ -762,4 +762,316 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get weekdayLetterSunday => '日';
+
+  @override
+  String get habitFilterAll => '全部';
+
+  @override
+  String get habitFilterToday => '今天';
+
+  @override
+  String get habitFilterPending => '待完成';
+
+  @override
+  String get habitFilterDone => '今日已完成';
+
+  @override
+  String get habitScheduleEveryDay => '每天';
+
+  @override
+  String get habitScheduleWeekends => '周末';
+
+  @override
+  String habitNotScheduledToday(String schedule) {
+    return '今天无安排 · $schedule';
+  }
+
+  @override
+  String habitDayOffToday(String schedule) {
+    return '今天休息 · $schedule';
+  }
+
+  @override
+  String habitTodayCount(String progress) {
+    return '今天：$progress';
+  }
+
+  @override
+  String habitUncheckToday(String name) {
+    return '取消今天的“$name”';
+  }
+
+  @override
+  String habitCheckToday(String name) {
+    return '将“$name”标记为今天已完成';
+  }
+
+  @override
+  String habitStreakSemantics(int count) {
+    return '连续 $count 天';
+  }
+
+  @override
+  String habitProgressToast(String name, String progress) {
+    return '$name · $progress';
+  }
+
+  @override
+  String habitStreakToast(String name, int count) {
+    return '$name · 连续 $count 天';
+  }
+
+  @override
+  String habitDoneToast(String name) {
+    return '“$name”今天已完成';
+  }
+
+  @override
+  String get habitDayOffMarked => '已标记休息，连续记录保持不变。';
+
+  @override
+  String get habitDayOffRemoved => '已取消休息';
+
+  @override
+  String get habitUndoStep => '撤销一步';
+
+  @override
+  String get habitRemoveDayOff => '取消休息';
+
+  @override
+  String get habitDayOff => '今天休息';
+
+  @override
+  String get habitDayOffHint => '不计入，也不中断连续记录';
+
+  @override
+  String get habitViewDetails => '查看详情';
+
+  @override
+  String get habitStateDayOff => '今天休息';
+
+  @override
+  String get habitStateDone => '今天已完成';
+
+  @override
+  String get habitStatePending => '今天待完成';
+
+  @override
+  String habitCounterSemantics(String name, String state) {
+    return '$name，$state。点按增加，长按查看更多选项。';
+  }
+
+  @override
+  String habitToggleSemantics(String name, String state) {
+    return '$name，$state。点按切换，长按查看更多选项。';
+  }
+
+  @override
+  String get habitEmptyTitle => '每天一小步';
+
+  @override
+  String get habitEmptyMessage => '习惯积蓄动力，从简单的开始。';
+
+  @override
+  String get habitCreate => '创建习惯';
+
+  @override
+  String get habitSearchHint => '搜索习惯';
+
+  @override
+  String habitResults(int count) {
+    return '结果 · $count';
+  }
+
+  @override
+  String get habitListTitle => '你的习惯';
+
+  @override
+  String get habitReorderTooltip => '调整习惯顺序';
+
+  @override
+  String get habitNoResultsTitle => '这里没有习惯';
+
+  @override
+  String get habitNoResultsMessage => '试试其他搜索或筛选条件。';
+
+  @override
+  String get habitOrderTitle => '习惯顺序';
+
+  @override
+  String get habitSummaryShowPending => '显示待完成的习惯';
+
+  @override
+  String habitSummaryOfToday(int count) {
+    return '/ 今天 $count 个';
+  }
+
+  @override
+  String habitBestActiveStreak(int count) {
+    return '当前最长连续：$count 天';
+  }
+
+  @override
+  String habitDays(int count) {
+    return '$count 天';
+  }
+
+  @override
+  String get habitSummaryProgress => '今天已完成的习惯';
+
+  @override
+  String get habitDeleteTitle => '删除习惯？';
+
+  @override
+  String habitDeleteMessage(String name) {
+    return '“$name”将从列表中移除。删除后仍可立即撤销。';
+  }
+
+  @override
+  String habitDeleteDays(int count) {
+    return '已记录 $count 天';
+  }
+
+  @override
+  String habitDeleteStreak(int count) {
+    return '当前连续 $count 天';
+  }
+
+  @override
+  String get habitDeleteReminder => '提醒将关闭';
+
+  @override
+  String habitDeleted(String name) {
+    return '已删除习惯“$name”';
+  }
+
+  @override
+  String habitDayChecked(String day) {
+    return '$day已标记为完成';
+  }
+
+  @override
+  String habitDayUnchecked(String day) {
+    return '已取消$day的标记';
+  }
+
+  @override
+  String get habitEditTooltip => '编辑习惯';
+
+  @override
+  String get habitDelete => '删除习惯';
+
+  @override
+  String get habitHistoryTitle => '历史记录';
+
+  @override
+  String get habitWeekdayTitle => '按星期（8 周）';
+
+  @override
+  String habitStreakLabel(int count) {
+    return '天\n连续';
+  }
+
+  @override
+  String get habitRestartToday => '今天重新开始';
+
+  @override
+  String get habitUndoToday => '撤销今天';
+
+  @override
+  String habitAddStep(String progress) {
+    return '增加 · $progress';
+  }
+
+  @override
+  String get habitMarkToday => '标记今天';
+
+  @override
+  String get habitOneLess => '减一';
+
+  @override
+  String get habitRecordDays => '最长天数';
+
+  @override
+  String get habitRate30Days => '30 天完成率';
+
+  @override
+  String get habitHistoryHint => '点按日期修正记录，长按标记休息。';
+
+  @override
+  String get habitWeekdayChart => '按星期统计的完成次数';
+
+  @override
+  String get habitSaved => '习惯已更新';
+
+  @override
+  String habitCreated(String name) {
+    return '已创建习惯“$name”';
+  }
+
+  @override
+  String get habitNameHint => '习惯名称';
+
+  @override
+  String get habitIconTitle => '图标';
+
+  @override
+  String get habitColorTitle => '颜色';
+
+  @override
+  String habitColorOption(int number) {
+    return '颜色 $number';
+  }
+
+  @override
+  String get habitShapeTitle => '形状';
+
+  @override
+  String habitShapeOption(int number) {
+    return '形状 $number';
+  }
+
+  @override
+  String get habitFrequencyTitle => '频率';
+
+  @override
+  String get habitFrequencyEmpty => '请至少选择一天。';
+
+  @override
+  String get habitTargetTitle => '每日目标';
+
+  @override
+  String get habitTargetDecrease => '降低目标';
+
+  @override
+  String get habitTargetIncrease => '提高目标';
+
+  @override
+  String habitTargetTimes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 次',
+      one: '一次',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get habitUnitHint => '单位（杯、页…）';
+
+  @override
+  String get habitReminderTitle => '提醒';
+
+  @override
+  String get habitReminderTime => '提醒时间';
+
+  @override
+  String get habitReminderDays => '在所选日期';
+
+  @override
+  String get habitReminderNone => '无提醒';
+
+  @override
+  String get habitReminderClear => '移除提醒';
 }

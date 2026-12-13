@@ -1043,5 +1043,488 @@
   "weekdayLetterSunday": "S",
   "@weekdayLetterSunday": {
     "description": "Sunday as a single letter."
+  },
+  "habitFilterAll": "All",
+  "@habitFilterAll": {
+    "description": "Filter of every habit."
+  },
+  "habitFilterToday": "Today",
+  "@habitFilterToday": {
+    "description": "Filter of the habits of today."
+  },
+  "habitFilterPending": "Pending",
+  "@habitFilterPending": {
+    "description": "Filter of the habits still to do today."
+  },
+  "habitFilterDone": "Done today",
+  "@habitFilterDone": {
+    "description": "Filter of the habits done today."
+  },
+  "habitScheduleEveryDay": "Every day",
+  "@habitScheduleEveryDay": {
+    "description": "Schedule of a habit kept all week."
+  },
+  "habitScheduleWeekends": "Weekends",
+  "@habitScheduleWeekends": {
+    "description": "Schedule of a habit kept on Saturday and Sunday."
+  },
+  "habitNotScheduledToday": "Not scheduled today · {schedule}",
+  "@habitNotScheduledToday": {
+    "description": "Card line of a habit not due today.",
+    "placeholders": {
+      "schedule": {
+        "type": "String"
+      }
+    }
+  },
+  "habitDayOffToday": "Day off today · {schedule}",
+  "@habitDayOffToday": {
+    "description": "Card line of a habit skipped today.",
+    "placeholders": {
+      "schedule": {
+        "type": "String"
+      }
+    }
+  },
+  "habitTodayCount": "Today: {progress}",
+  "@habitTodayCount": {
+    "description": "How far a counted habit is today.",
+    "placeholders": {
+      "progress": {
+        "type": "String"
+      }
+    }
+  },
+  "habitUncheckToday": "Uncheck {name} today",
+  "@habitUncheckToday": {
+    "description": "Action that takes back the check of today.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "habitCheckToday": "Mark {name} as done today",
+  "@habitCheckToday": {
+    "description": "Action that checks a habit today.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "habitStreakSemantics": "{count, plural, one{{count}-day streak} other{{count}-day streak}}",
+  "@habitStreakSemantics": {
+    "description": "Streak of a habit, for screen readers.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "habitProgressToast": "{name} · {progress}",
+  "@habitProgressToast": {
+    "description": "Said after adding a step to a counted habit.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "progress": {
+        "type": "String"
+      }
+    }
+  },
+  "habitStreakToast": "{count, plural, one{{name} · {count} day in a row} other{{name} · {count} days in a row}}",
+  "@habitStreakToast": {
+    "description": "Said when a check keeps a streak going.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "habitDoneToast": "{name} done for today",
+  "@habitDoneToast": {
+    "description": "Said when a habit is done for today.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "habitDayOffMarked": "Day off marked. The streak goes on.",
+  "@habitDayOffMarked": {
+    "description": "Said after marking a day off."
+  },
+  "habitDayOffRemoved": "Day off removed",
+  "@habitDayOffRemoved": {
+    "description": "Said after removing a day off."
+  },
+  "habitUndoStep": "Undo one step",
+  "@habitUndoStep": {
+    "description": "Menu item that takes one step back."
+  },
+  "habitRemoveDayOff": "Remove day off",
+  "@habitRemoveDayOff": {
+    "description": "Action that removes the day off."
+  },
+  "habitDayOff": "Day off today",
+  "@habitDayOff": {
+    "description": "Action that takes today off."
+  },
+  "habitDayOffHint": "Does not count and keeps the streak",
+  "@habitDayOffHint": {
+    "description": "Explains what a day off does."
+  },
+  "habitViewDetails": "View details",
+  "@habitViewDetails": {
+    "description": "Menu item that opens a habit."
+  },
+  "habitStateDayOff": "day off today",
+  "@habitStateDayOff": {
+    "description": "State of a habit, for screen readers."
+  },
+  "habitStateDone": "done today",
+  "@habitStateDone": {
+    "description": "State of a habit, for screen readers."
+  },
+  "habitStatePending": "pending today",
+  "@habitStatePending": {
+    "description": "State of a habit, for screen readers."
+  },
+  "habitCounterSemantics": "{name}, {state}. Tap to add, hold for more options.",
+  "@habitCounterSemantics": {
+    "description": "Counted habit, for screen readers.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "habitToggleSemantics": "{name}, {state}. Tap to toggle, hold for more options.",
+  "@habitToggleSemantics": {
+    "description": "Habit done once a day, for screen readers.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "habitEmptyTitle": "Small steps, every day",
+  "@habitEmptyTitle": {
+    "description": "Title of the habits page with no habit."
+  },
+  "habitEmptyMessage": "Habits build momentum. Start with something simple.",
+  "@habitEmptyMessage": {
+    "description": "Text of the habits page with no habit."
+  },
+  "habitCreate": "Create habit",
+  "@habitCreate": {
+    "description": "Button that creates a habit."
+  },
+  "habitSearchHint": "Search habits",
+  "@habitSearchHint": {
+    "description": "Hint of the habit search."
+  },
+  "habitResults": "Results · {count}",
+  "@habitResults": {
+    "description": "Title over the habits a search found.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "habitListTitle": "Your habits",
+  "@habitListTitle": {
+    "description": "Title over the habits."
+  },
+  "habitReorderTooltip": "Reorder habits",
+  "@habitReorderTooltip": {
+    "description": "Button that reorders habits."
+  },
+  "habitNoResultsTitle": "No habits here",
+  "@habitNoResultsTitle": {
+    "description": "No habit matches."
+  },
+  "habitNoResultsMessage": "Try another search or filter.",
+  "@habitNoResultsMessage": {
+    "description": "What to try when no habit matches."
+  },
+  "habitOrderTitle": "Order of the habits",
+  "@habitOrderTitle": {
+    "description": "Title of the sheet that reorders habits."
+  },
+  "habitSummaryShowPending": "Show pending habits",
+  "@habitSummaryShowPending": {
+    "description": "What tapping the summary does."
+  },
+  "habitSummaryOfToday": "/ {count} today",
+  "@habitSummaryOfToday": {
+    "description": "Habits due today, after the number done.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "habitBestActiveStreak": "{count, plural, one{Best active streak: {count} day} other{Best active streak: {count} days}}",
+  "@habitBestActiveStreak": {
+    "description": "Longest running streak, for screen readers.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "habitDays": "{count, plural, one{{count} day} other{{count} days}}",
+  "@habitDays": {
+    "description": "A number of days.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "habitSummaryProgress": "Habits done today",
+  "@habitSummaryProgress": {
+    "description": "Progress bar of the habits done today."
+  },
+  "habitDeleteTitle": "Delete habit?",
+  "@habitDeleteTitle": {
+    "description": "Title of the dialog that deletes a habit."
+  },
+  "habitDeleteMessage": "“{name}” leaves your list. You can still undo right after.",
+  "@habitDeleteMessage": {
+    "description": "Text of the dialog that deletes a habit.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "habitDeleteDays": "{count, plural, one{{count} day logged} other{{count} days logged}}",
+  "@habitDeleteDays": {
+    "description": "What is lost: the days logged.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "habitDeleteStreak": "{count, plural, one{Current streak of {count} day} other{Current streak of {count} days}}",
+  "@habitDeleteStreak": {
+    "description": "What is lost: the running streak.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "habitDeleteReminder": "Reminder turned off",
+  "@habitDeleteReminder": {
+    "description": "What is lost: the reminder."
+  },
+  "habitDeleted": "Habit “{name}” deleted",
+  "@habitDeleted": {
+    "description": "Said after deleting a habit.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "habitDayChecked": "{day} marked as done",
+  "@habitDayChecked": {
+    "description": "Said after checking a day in the history.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "habitDayUnchecked": "{day} unchecked",
+  "@habitDayUnchecked": {
+    "description": "Said after unchecking a day in the history.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "habitEditTooltip": "Edit habit",
+  "@habitEditTooltip": {
+    "description": "Button that edits a habit."
+  },
+  "habitDelete": "Delete habit",
+  "@habitDelete": {
+    "description": "Button that deletes a habit."
+  },
+  "habitHistoryTitle": "History",
+  "@habitHistoryTitle": {
+    "description": "Title of the history of a habit."
+  },
+  "habitWeekdayTitle": "By weekday (8 weeks)",
+  "@habitWeekdayTitle": {
+    "description": "Title of the chart by weekday."
+  },
+  "habitStreakLabel": "{count, plural, one{day in\na row} other{days in\na row}}",
+  "@habitStreakLabel": {
+    "description": "Words beside the number of the current streak.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "habitRestartToday": "Start over today",
+  "@habitRestartToday": {
+    "description": "Button that restarts the count of today."
+  },
+  "habitUndoToday": "Undo today",
+  "@habitUndoToday": {
+    "description": "Button that takes back the check of today."
+  },
+  "habitAddStep": "Add · {progress}",
+  "@habitAddStep": {
+    "description": "Button that adds a step to a counted habit.",
+    "placeholders": {
+      "progress": {
+        "type": "String"
+      }
+    }
+  },
+  "habitMarkToday": "Mark today",
+  "@habitMarkToday": {
+    "description": "Button that checks today."
+  },
+  "habitOneLess": "One less",
+  "@habitOneLess": {
+    "description": "Button that takes a step back."
+  },
+  "habitRecordDays": "Record in days",
+  "@habitRecordDays": {
+    "description": "Label of the longest streak."
+  },
+  "habitRate30Days": "30-day rate",
+  "@habitRate30Days": {
+    "description": "Label of the rate of the last 30 days."
+  },
+  "habitHistoryHint": "Tap a day to fix the history. Hold it to mark a day off.",
+  "@habitHistoryHint": {
+    "description": "How to edit the history."
+  },
+  "habitWeekdayChart": "Completions by weekday",
+  "@habitWeekdayChart": {
+    "description": "Chart of completions by weekday, for screen readers."
+  },
+  "habitSaved": "Habit updated",
+  "@habitSaved": {
+    "description": "Said after editing a habit."
+  },
+  "habitCreated": "Habit “{name}” created",
+  "@habitCreated": {
+    "description": "Said after creating a habit.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "habitNameHint": "Habit name",
+  "@habitNameHint": {
+    "description": "Hint of the habit name."
+  },
+  "habitIconTitle": "Icon",
+  "@habitIconTitle": {
+    "description": "Title of the icon picker."
+  },
+  "habitColorTitle": "Color",
+  "@habitColorTitle": {
+    "description": "Title of the color picker."
+  },
+  "habitColorOption": "Color {number}",
+  "@habitColorOption": {
+    "description": "One color, for screen readers.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "habitShapeTitle": "Shape",
+  "@habitShapeTitle": {
+    "description": "Title of the shape picker."
+  },
+  "habitShapeOption": "Shape {number}",
+  "@habitShapeOption": {
+    "description": "One shape, for screen readers.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "habitFrequencyTitle": "Frequency",
+  "@habitFrequencyTitle": {
+    "description": "Title of the days of a habit."
+  },
+  "habitFrequencyEmpty": "Choose at least one day.",
+  "@habitFrequencyEmpty": {
+    "description": "Error when no day is chosen."
+  },
+  "habitTargetTitle": "Daily goal",
+  "@habitTargetTitle": {
+    "description": "Title of the daily goal."
+  },
+  "habitTargetDecrease": "Lower the goal",
+  "@habitTargetDecrease": {
+    "description": "Button that lowers the goal."
+  },
+  "habitTargetIncrease": "Raise the goal",
+  "@habitTargetIncrease": {
+    "description": "Button that raises the goal."
+  },
+  "habitTargetTimes": "{count, plural, one{Once} other{{count} times}}",
+  "@habitTargetTimes": {
+    "description": "Times a day.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "habitUnitHint": "Unit (glasses, pages...)",
+  "@habitUnitHint": {
+    "description": "Hint of the unit of the goal."
+  },
+  "habitReminderTitle": "Reminder",
+  "@habitReminderTitle": {
+    "description": "Title of the reminder of a habit."
+  },
+  "habitReminderTime": "Reminder time",
+  "@habitReminderTime": {
+    "description": "Row that picks the reminder time."
+  },
+  "habitReminderDays": "On the chosen days",
+  "@habitReminderDays": {
+    "description": "When the reminder rings."
+  },
+  "habitReminderNone": "No reminder",
+  "@habitReminderNone": {
+    "description": "No reminder chosen."
+  },
+  "habitReminderClear": "Remove reminder",
+  "@habitReminderClear": {
+    "description": "Button that removes the reminder."
   }
 }

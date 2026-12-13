@@ -1457,6 +1457,510 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'S'**
   String get weekdayLetterSunday;
+
+  /// Filter of every habit.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get habitFilterAll;
+
+  /// Filter of the habits of today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get habitFilterToday;
+
+  /// Filter of the habits still to do today.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get habitFilterPending;
+
+  /// Filter of the habits done today.
+  ///
+  /// In en, this message translates to:
+  /// **'Done today'**
+  String get habitFilterDone;
+
+  /// Schedule of a habit kept all week.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day'**
+  String get habitScheduleEveryDay;
+
+  /// Schedule of a habit kept on Saturday and Sunday.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekends'**
+  String get habitScheduleWeekends;
+
+  /// Card line of a habit not due today.
+  ///
+  /// In en, this message translates to:
+  /// **'Not scheduled today · {schedule}'**
+  String habitNotScheduledToday(String schedule);
+
+  /// Card line of a habit skipped today.
+  ///
+  /// In en, this message translates to:
+  /// **'Day off today · {schedule}'**
+  String habitDayOffToday(String schedule);
+
+  /// How far a counted habit is today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today: {progress}'**
+  String habitTodayCount(String progress);
+
+  /// Action that takes back the check of today.
+  ///
+  /// In en, this message translates to:
+  /// **'Uncheck {name} today'**
+  String habitUncheckToday(String name);
+
+  /// Action that checks a habit today.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark {name} as done today'**
+  String habitCheckToday(String name);
+
+  /// Streak of a habit, for screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count}-day streak} other{{count}-day streak}}'**
+  String habitStreakSemantics(int count);
+
+  /// Said after adding a step to a counted habit.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · {progress}'**
+  String habitProgressToast(String name, String progress);
+
+  /// Said when a check keeps a streak going.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{name} · {count} day in a row} other{{name} · {count} days in a row}}'**
+  String habitStreakToast(String name, int count);
+
+  /// Said when a habit is done for today.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} done for today'**
+  String habitDoneToast(String name);
+
+  /// Said after marking a day off.
+  ///
+  /// In en, this message translates to:
+  /// **'Day off marked. The streak goes on.'**
+  String get habitDayOffMarked;
+
+  /// Said after removing a day off.
+  ///
+  /// In en, this message translates to:
+  /// **'Day off removed'**
+  String get habitDayOffRemoved;
+
+  /// Menu item that takes one step back.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo one step'**
+  String get habitUndoStep;
+
+  /// Action that removes the day off.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove day off'**
+  String get habitRemoveDayOff;
+
+  /// Action that takes today off.
+  ///
+  /// In en, this message translates to:
+  /// **'Day off today'**
+  String get habitDayOff;
+
+  /// Explains what a day off does.
+  ///
+  /// In en, this message translates to:
+  /// **'Does not count and keeps the streak'**
+  String get habitDayOffHint;
+
+  /// Menu item that opens a habit.
+  ///
+  /// In en, this message translates to:
+  /// **'View details'**
+  String get habitViewDetails;
+
+  /// State of a habit, for screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'day off today'**
+  String get habitStateDayOff;
+
+  /// State of a habit, for screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'done today'**
+  String get habitStateDone;
+
+  /// State of a habit, for screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'pending today'**
+  String get habitStatePending;
+
+  /// Counted habit, for screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {state}. Tap to add, hold for more options.'**
+  String habitCounterSemantics(String name, String state);
+
+  /// Habit done once a day, for screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {state}. Tap to toggle, hold for more options.'**
+  String habitToggleSemantics(String name, String state);
+
+  /// Title of the habits page with no habit.
+  ///
+  /// In en, this message translates to:
+  /// **'Small steps, every day'**
+  String get habitEmptyTitle;
+
+  /// Text of the habits page with no habit.
+  ///
+  /// In en, this message translates to:
+  /// **'Habits build momentum. Start with something simple.'**
+  String get habitEmptyMessage;
+
+  /// Button that creates a habit.
+  ///
+  /// In en, this message translates to:
+  /// **'Create habit'**
+  String get habitCreate;
+
+  /// Hint of the habit search.
+  ///
+  /// In en, this message translates to:
+  /// **'Search habits'**
+  String get habitSearchHint;
+
+  /// Title over the habits a search found.
+  ///
+  /// In en, this message translates to:
+  /// **'Results · {count}'**
+  String habitResults(int count);
+
+  /// Title over the habits.
+  ///
+  /// In en, this message translates to:
+  /// **'Your habits'**
+  String get habitListTitle;
+
+  /// Button that reorders habits.
+  ///
+  /// In en, this message translates to:
+  /// **'Reorder habits'**
+  String get habitReorderTooltip;
+
+  /// No habit matches.
+  ///
+  /// In en, this message translates to:
+  /// **'No habits here'**
+  String get habitNoResultsTitle;
+
+  /// What to try when no habit matches.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another search or filter.'**
+  String get habitNoResultsMessage;
+
+  /// Title of the sheet that reorders habits.
+  ///
+  /// In en, this message translates to:
+  /// **'Order of the habits'**
+  String get habitOrderTitle;
+
+  /// What tapping the summary does.
+  ///
+  /// In en, this message translates to:
+  /// **'Show pending habits'**
+  String get habitSummaryShowPending;
+
+  /// Habits due today, after the number done.
+  ///
+  /// In en, this message translates to:
+  /// **'/ {count} today'**
+  String habitSummaryOfToday(int count);
+
+  /// Longest running streak, for screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Best active streak: {count} day} other{Best active streak: {count} days}}'**
+  String habitBestActiveStreak(int count);
+
+  /// A number of days.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} day} other{{count} days}}'**
+  String habitDays(int count);
+
+  /// Progress bar of the habits done today.
+  ///
+  /// In en, this message translates to:
+  /// **'Habits done today'**
+  String get habitSummaryProgress;
+
+  /// Title of the dialog that deletes a habit.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete habit?'**
+  String get habitDeleteTitle;
+
+  /// Text of the dialog that deletes a habit.
+  ///
+  /// In en, this message translates to:
+  /// **'“{name}” leaves your list. You can still undo right after.'**
+  String habitDeleteMessage(String name);
+
+  /// What is lost: the days logged.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} day logged} other{{count} days logged}}'**
+  String habitDeleteDays(int count);
+
+  /// What is lost: the running streak.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Current streak of {count} day} other{Current streak of {count} days}}'**
+  String habitDeleteStreak(int count);
+
+  /// What is lost: the reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder turned off'**
+  String get habitDeleteReminder;
+
+  /// Said after deleting a habit.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit “{name}” deleted'**
+  String habitDeleted(String name);
+
+  /// Said after checking a day in the history.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} marked as done'**
+  String habitDayChecked(String day);
+
+  /// Said after unchecking a day in the history.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} unchecked'**
+  String habitDayUnchecked(String day);
+
+  /// Button that edits a habit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit habit'**
+  String get habitEditTooltip;
+
+  /// Button that deletes a habit.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete habit'**
+  String get habitDelete;
+
+  /// Title of the history of a habit.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get habitHistoryTitle;
+
+  /// Title of the chart by weekday.
+  ///
+  /// In en, this message translates to:
+  /// **'By weekday (8 weeks)'**
+  String get habitWeekdayTitle;
+
+  /// Words beside the number of the current streak.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{day in\na row} other{days in\na row}}'**
+  String habitStreakLabel(int count);
+
+  /// Button that restarts the count of today.
+  ///
+  /// In en, this message translates to:
+  /// **'Start over today'**
+  String get habitRestartToday;
+
+  /// Button that takes back the check of today.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo today'**
+  String get habitUndoToday;
+
+  /// Button that adds a step to a counted habit.
+  ///
+  /// In en, this message translates to:
+  /// **'Add · {progress}'**
+  String habitAddStep(String progress);
+
+  /// Button that checks today.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark today'**
+  String get habitMarkToday;
+
+  /// Button that takes a step back.
+  ///
+  /// In en, this message translates to:
+  /// **'One less'**
+  String get habitOneLess;
+
+  /// Label of the longest streak.
+  ///
+  /// In en, this message translates to:
+  /// **'Record in days'**
+  String get habitRecordDays;
+
+  /// Label of the rate of the last 30 days.
+  ///
+  /// In en, this message translates to:
+  /// **'30-day rate'**
+  String get habitRate30Days;
+
+  /// How to edit the history.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a day to fix the history. Hold it to mark a day off.'**
+  String get habitHistoryHint;
+
+  /// Chart of completions by weekday, for screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'Completions by weekday'**
+  String get habitWeekdayChart;
+
+  /// Said after editing a habit.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit updated'**
+  String get habitSaved;
+
+  /// Said after creating a habit.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit “{name}” created'**
+  String habitCreated(String name);
+
+  /// Hint of the habit name.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit name'**
+  String get habitNameHint;
+
+  /// Title of the icon picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon'**
+  String get habitIconTitle;
+
+  /// Title of the color picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Color'**
+  String get habitColorTitle;
+
+  /// One color, for screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'Color {number}'**
+  String habitColorOption(int number);
+
+  /// Title of the shape picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Shape'**
+  String get habitShapeTitle;
+
+  /// One shape, for screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'Shape {number}'**
+  String habitShapeOption(int number);
+
+  /// Title of the days of a habit.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequency'**
+  String get habitFrequencyTitle;
+
+  /// Error when no day is chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one day.'**
+  String get habitFrequencyEmpty;
+
+  /// Title of the daily goal.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily goal'**
+  String get habitTargetTitle;
+
+  /// Button that lowers the goal.
+  ///
+  /// In en, this message translates to:
+  /// **'Lower the goal'**
+  String get habitTargetDecrease;
+
+  /// Button that raises the goal.
+  ///
+  /// In en, this message translates to:
+  /// **'Raise the goal'**
+  String get habitTargetIncrease;
+
+  /// Times a day.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Once} other{{count} times}}'**
+  String habitTargetTimes(int count);
+
+  /// Hint of the unit of the goal.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit (glasses, pages...)'**
+  String get habitUnitHint;
+
+  /// Title of the reminder of a habit.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder'**
+  String get habitReminderTitle;
+
+  /// Row that picks the reminder time.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder time'**
+  String get habitReminderTime;
+
+  /// When the reminder rings.
+  ///
+  /// In en, this message translates to:
+  /// **'On the chosen days'**
+  String get habitReminderDays;
+
+  /// No reminder chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'No reminder'**
+  String get habitReminderNone;
+
+  /// Button that removes the reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove reminder'**
+  String get habitReminderClear;
 }
 
 class _AppLocalizationsDelegate

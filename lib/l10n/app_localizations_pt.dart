@@ -773,4 +773,360 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get weekdayLetterSunday => 'D';
+
+  @override
+  String get habitFilterAll => 'Todos';
+
+  @override
+  String get habitFilterToday => 'Hoje';
+
+  @override
+  String get habitFilterPending => 'Pendentes';
+
+  @override
+  String get habitFilterDone => 'Feitos hoje';
+
+  @override
+  String get habitScheduleEveryDay => 'Todos os dias';
+
+  @override
+  String get habitScheduleWeekends => 'Fins de semana';
+
+  @override
+  String habitNotScheduledToday(String schedule) {
+    return 'Não agendado hoje · $schedule';
+  }
+
+  @override
+  String habitDayOffToday(String schedule) {
+    return 'Folga hoje · $schedule';
+  }
+
+  @override
+  String habitTodayCount(String progress) {
+    return 'Hoje: $progress';
+  }
+
+  @override
+  String habitUncheckToday(String name) {
+    return 'Desmarcar $name hoje';
+  }
+
+  @override
+  String habitCheckToday(String name) {
+    return 'Marcar $name como feito hoje';
+  }
+
+  @override
+  String habitStreakSemantics(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sequência de $count dias',
+      one: 'Sequência de $count dia',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String habitProgressToast(String name, String progress) {
+    return '$name · $progress';
+  }
+
+  @override
+  String habitStreakToast(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$name · $count dias seguidos',
+      one: '$name · $count dia seguido',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String habitDoneToast(String name) {
+    return '$name concluído hoje';
+  }
+
+  @override
+  String get habitDayOffMarked => 'Folga marcada. A sequência continua.';
+
+  @override
+  String get habitDayOffRemoved => 'Folga removida';
+
+  @override
+  String get habitUndoStep => 'Desfazer um passo';
+
+  @override
+  String get habitRemoveDayOff => 'Remover folga';
+
+  @override
+  String get habitDayOff => 'Folga hoje';
+
+  @override
+  String get habitDayOffHint => 'Não conta e não quebra a sequência';
+
+  @override
+  String get habitViewDetails => 'Ver detalhes';
+
+  @override
+  String get habitStateDayOff => 'folga hoje';
+
+  @override
+  String get habitStateDone => 'concluído hoje';
+
+  @override
+  String get habitStatePending => 'pendente hoje';
+
+  @override
+  String habitCounterSemantics(String name, String state) {
+    return '$name, $state. Toque para somar, segure para mais opções.';
+  }
+
+  @override
+  String habitToggleSemantics(String name, String state) {
+    return '$name, $state. Toque para alternar, segure para mais opções.';
+  }
+
+  @override
+  String get habitEmptyTitle => 'Pequenos passos, todo dia';
+
+  @override
+  String get habitEmptyMessage =>
+      'Hábitos constroem momentum. Comece com algo simples.';
+
+  @override
+  String get habitCreate => 'Criar hábito';
+
+  @override
+  String get habitSearchHint => 'Buscar hábitos';
+
+  @override
+  String habitResults(int count) {
+    return 'Resultados · $count';
+  }
+
+  @override
+  String get habitListTitle => 'Seus hábitos';
+
+  @override
+  String get habitReorderTooltip => 'Reordenar hábitos';
+
+  @override
+  String get habitNoResultsTitle => 'Nenhum hábito aqui';
+
+  @override
+  String get habitNoResultsMessage => 'Tente outra busca ou outro filtro.';
+
+  @override
+  String get habitOrderTitle => 'Ordem dos hábitos';
+
+  @override
+  String get habitSummaryShowPending => 'Mostrar hábitos pendentes';
+
+  @override
+  String habitSummaryOfToday(int count) {
+    return '/ $count hoje';
+  }
+
+  @override
+  String habitBestActiveStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Maior sequência ativa: $count dias',
+      one: 'Maior sequência ativa: $count dia',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String habitDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dias',
+      one: '$count dia',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get habitSummaryProgress => 'Hábitos concluídos hoje';
+
+  @override
+  String get habitDeleteTitle => 'Excluir hábito?';
+
+  @override
+  String habitDeleteMessage(String name) {
+    return '“$name” sai da sua lista. Você ainda pode desfazer logo depois.';
+  }
+
+  @override
+  String habitDeleteDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dias registrados',
+      one: '$count dia registrado',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String habitDeleteStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sequência atual de $count dias',
+      one: 'Sequência atual de $count dia',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get habitDeleteReminder => 'Lembrete desativado';
+
+  @override
+  String habitDeleted(String name) {
+    return 'Hábito “$name” excluído';
+  }
+
+  @override
+  String habitDayChecked(String day) {
+    return '$day marcado como feito';
+  }
+
+  @override
+  String habitDayUnchecked(String day) {
+    return '$day desmarcado';
+  }
+
+  @override
+  String get habitEditTooltip => 'Editar hábito';
+
+  @override
+  String get habitDelete => 'Excluir hábito';
+
+  @override
+  String get habitHistoryTitle => 'Histórico';
+
+  @override
+  String get habitWeekdayTitle => 'Por dia da semana (8 semanas)';
+
+  @override
+  String habitStreakLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'dias\nseguidos',
+      one: 'dia\nseguido',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get habitRestartToday => 'Recomeçar hoje';
+
+  @override
+  String get habitUndoToday => 'Desfazer hoje';
+
+  @override
+  String habitAddStep(String progress) {
+    return 'Somar · $progress';
+  }
+
+  @override
+  String get habitMarkToday => 'Marcar hoje';
+
+  @override
+  String get habitOneLess => 'Um a menos';
+
+  @override
+  String get habitRecordDays => 'Recorde de dias';
+
+  @override
+  String get habitRate30Days => 'Taxa em 30 dias';
+
+  @override
+  String get habitHistoryHint =>
+      'Toque em um dia para corrigir o histórico. Segure para marcar folga.';
+
+  @override
+  String get habitWeekdayChart => 'Conclusões por dia da semana';
+
+  @override
+  String get habitSaved => 'Hábito atualizado';
+
+  @override
+  String habitCreated(String name) {
+    return 'Hábito “$name” criado';
+  }
+
+  @override
+  String get habitNameHint => 'Nome do hábito';
+
+  @override
+  String get habitIconTitle => 'Ícone';
+
+  @override
+  String get habitColorTitle => 'Cor';
+
+  @override
+  String habitColorOption(int number) {
+    return 'Cor $number';
+  }
+
+  @override
+  String get habitShapeTitle => 'Forma';
+
+  @override
+  String habitShapeOption(int number) {
+    return 'Forma $number';
+  }
+
+  @override
+  String get habitFrequencyTitle => 'Frequência';
+
+  @override
+  String get habitFrequencyEmpty => 'Escolha ao menos um dia.';
+
+  @override
+  String get habitTargetTitle => 'Meta diária';
+
+  @override
+  String get habitTargetDecrease => 'Diminuir meta';
+
+  @override
+  String get habitTargetIncrease => 'Aumentar meta';
+
+  @override
+  String habitTargetTimes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count vezes',
+      one: 'Uma vez',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get habitUnitHint => 'Unidade (copos, páginas...)';
+
+  @override
+  String get habitReminderTitle => 'Lembrete';
+
+  @override
+  String get habitReminderTime => 'Horário do lembrete';
+
+  @override
+  String get habitReminderDays => 'Nos dias marcados';
+
+  @override
+  String get habitReminderNone => 'Sem lembrete';
+
+  @override
+  String get habitReminderClear => 'Remover lembrete';
 }
