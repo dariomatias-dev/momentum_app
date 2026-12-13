@@ -38,6 +38,11 @@ AppSettings currentSettings(Ref ref) => ref.watch(settingsViewModelProvider);
 TasksViewModel taskActions(Ref ref) =>
     ref.watch(tasksViewModelProvider.notifier);
 
+/// The intents on habits, for any feature.
+@riverpod
+HabitsViewModel habitActions(Ref ref) =>
+    ref.watch(habitsViewModelProvider.notifier);
+
 /// The intents on the settings, for any feature.
 @riverpod
 SettingsViewModel settingsActions(Ref ref) =>

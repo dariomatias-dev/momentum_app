@@ -230,6 +230,53 @@ final class TaskActionsProvider
 
 String _$taskActionsHash() => r'729bb62ea16c65b5eb29fb591d6381184d92a35b';
 
+/// The intents on habits, for any feature.
+
+@ProviderFor(habitActions)
+final habitActionsProvider = HabitActionsProvider._();
+
+/// The intents on habits, for any feature.
+
+final class HabitActionsProvider
+    extends
+        $FunctionalProvider<HabitsViewModel, HabitsViewModel, HabitsViewModel>
+    with $Provider<HabitsViewModel> {
+  /// The intents on habits, for any feature.
+  HabitActionsProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'habitActionsProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$habitActionsHash();
+
+  @$internal
+  @override
+  $ProviderElement<HabitsViewModel> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  HabitsViewModel create(Ref ref) {
+    return habitActions(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(HabitsViewModel value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<HabitsViewModel>(value),
+    );
+  }
+}
+
+String _$habitActionsHash() => r'b4d33454aa4130f8cd56c4b99f177af4b2ad0aff';
+
 /// The intents on the settings, for any feature.
 
 @ProviderFor(settingsActions)
