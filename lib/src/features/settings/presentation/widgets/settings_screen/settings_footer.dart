@@ -29,6 +29,7 @@ class SettingsFooter extends ConsumerWidget {
           ),
           Text(
             l10n.settingsDataLocal,
+            textAlign: TextAlign.center,
             style: text.bodySmall!.copyWith(color: scheme.onSurfaceVariant),
           ),
         ],
