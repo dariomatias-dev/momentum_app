@@ -8,6 +8,7 @@ import 'package:momentum/src/core/app_data.dart';
 import 'package:momentum/src/core/errors/app_failure_screen.dart';
 import 'package:momentum/src/core/errors/error_reporter.dart';
 import 'package:momentum/src/core/services/system_colors/system_colors_providers.dart';
+import 'package:momentum/src/features/reminders/presentation/view_models/reminder_sync.dart';
 import 'package:momentum/src/features/settings/presentation/view_models/settings_view_model.dart';
 
 /// Prepares what the app needs before its first frame.
@@ -24,7 +25,10 @@ Future<ProviderContainer> bootstrap({
     container.read(systemAccentProvider.notifier).load(),
   ]);
   // Listening starts the load and keeps a failure in the provider.
-  container.listen(appDataProvider, (_, _) {});
+  container
+    ..listen(appDataProvider, (_, _) {})
+    // Schedules the reminders once that is in, and after every change.
+    ..listen(reminderSyncProvider, (_, _) {});
   return container;
 }
 
