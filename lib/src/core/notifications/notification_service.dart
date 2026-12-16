@@ -41,6 +41,10 @@ sealed class NotificationRequest with _$NotificationRequest {
 abstract interface class NotificationService {
   /// Replaces every pending notification with [requests].
   Future<void> replaceAll(List<NotificationRequest> requests);
+
+  /// Tells [onOpen] what each tapped notification is about, starting with the
+  /// one that opened the app, when one did.
+  Future<void> listen(void Function(NotificationPayload payload) onOpen);
 }
 
 /// For platforms without notifications.
@@ -50,4 +54,9 @@ class NoopNotificationService implements NotificationService {
 
   @override
   Future<void> replaceAll(List<NotificationRequest> requests) async {}
+
+  @override
+  Future<void> listen(
+    void Function(NotificationPayload payload) onOpen,
+  ) async {}
 }

@@ -36,6 +36,7 @@ const _weekly = NotificationRequest.weekly(
 void main() {
   late _Plugin plugin;
   late List<Invocation> scheduled;
+  DidReceiveNotificationResponseCallback? onTap;
 
   setUpAll(() {
     registerFallbackValue(const InitializationSettings());
@@ -47,8 +48,19 @@ void main() {
   setUp(() {
     plugin = _Plugin();
     scheduled = [];
-    when(() => plugin.initialize(settings: any(named: 'settings')))
-        .thenAnswer((_) async => true);
+    when(
+      () => plugin.initialize(
+        settings: any(named: 'settings'),
+        onDidReceiveNotificationResponse: any(
+          named: 'onDidReceiveNotificationResponse',
+        ),
+      ),
+    ).thenAnswer((invocation) async {
+      onTap =
+          invocation.namedArguments[#onDidReceiveNotificationResponse]
+              as DidReceiveNotificationResponseCallback?;
+      return true;
+    });
     when(plugin.cancelAllPendingNotifications).thenAnswer((_) async {});
     when(
       () => plugin.zonedSchedule(
@@ -121,10 +133,66 @@ void main() {
 
     final date = argument(scheduled.first, 'scheduledDate')! as tz.TZDateTime;
     expect(date.location.name, endsWith('UTC'));
-    verify(() => plugin.initialize(settings: any(named: 'settings'))).called(1);
+    verify(
+      () => plugin.initialize(
+        settings: any(named: 'settings'),
+        onDidReceiveNotificationResponse: any(
+          named: 'onDidReceiveNotificationResponse',
+        ),
+      ),
+    ).called(1);
+  });
+
+  NotificationResponse response(String payload) => NotificationResponse(
+    notificationResponseType: NotificationResponseType.selectedNotification,
+    payload: payload,
+  );
+
+  test('tells what the launching and the tapped ones are about', () async {
+    when(plugin.getNotificationAppLaunchDetails).thenAnswer(
+      (_) async => NotificationAppLaunchDetails(
+        true,
+        notificationResponse: response('habit:h'),
+      ),
+    );
+    final opened = <NotificationPayload>[];
+    final notifications = service();
+
+    await notifications.listen(opened.add);
+    onTap!(response('summary'));
+    onTap!(response('unknown'));
+    await notifications.listen(opened.add);
+
+    expect(opened, const [
+      NotificationPayload.habit('h'),
+      NotificationPayload.summary(),
+    ]);
+  });
+
+  test('a failed start is tried again', () async {
+    var fail = true;
+    when(
+      () => plugin.initialize(
+        settings: any(named: 'settings'),
+        onDidReceiveNotificationResponse: any(
+          named: 'onDidReceiveNotificationResponse',
+        ),
+      ),
+    ).thenAnswer((_) async {
+      if (fail) throw Exception('no plugin');
+      return true;
+    });
+    final notifications = service();
+
+    await expectLater(notifications.replaceAll([]), throwsException);
+    fail = false;
+    await notifications.replaceAll([]);
+
+    verify(plugin.cancelAllPendingNotifications).called(1);
   });
 
   test('a platform without notifications ignores them', () async {
     await const NoopNotificationService().replaceAll([_weekly]);
+    await const NoopNotificationService().listen((_) {});
   });
 }
