@@ -1519,4 +1519,65 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsDataLocal => 'Data saved only on this device';
+
+  @override
+  String get reminderPromptTitle => 'Get reminders?';
+
+  @override
+  String get reminderPromptMessage =>
+      'Momentum lets you know at the time of your habits, on the due date of your tasks and with the summary of the week. Nothing leaves your device.';
+
+  @override
+  String get reminderDeniedToast =>
+      'Without permission, reminders will not show';
+
+  @override
+  String get reminderBlockedTitle => 'Notifications are blocked';
+
+  @override
+  String get reminderBlockedMessage =>
+      'To get reminders, allow notifications in the app settings. They are turned on when you come back.';
+
+  @override
+  String get reminderOpenSettings => 'Open settings';
+
+  @override
+  String get reminderEnabled => 'Notifications turned on';
+
+  @override
+  String get reminderStillBlocked => 'Notifications are still blocked';
+
+  @override
+  String get notificationChannelName => 'Reminders';
+
+  @override
+  String get notificationChannelDescription => 'Reminders of habits and tasks';
+
+  @override
+  String get notificationSummaryChannelName => 'Weekly summary';
+
+  @override
+  String get notificationSummaryChannelDescription =>
+      'The summary of your week';
+
+  @override
+  String notificationHabitGoal(String goal) {
+    return 'Today\'s goal: $goal';
+  }
+
+  @override
+  String get notificationHabitBody => 'Time to look after this habit';
+
+  @override
+  String get notificationTaskToday => 'Task for today';
+
+  @override
+  String get notificationTaskNow => 'Task due now';
+
+  @override
+  String get notificationSummaryTitle => 'Your week on Momentum';
+
+  @override
+  String get notificationSummaryBody =>
+      'See your score, your best day and your strongest habit.';
 }

@@ -2066,5 +2066,82 @@
   "settingsDataLocal": "Data saved only on this device",
   "@settingsDataLocal": {
     "description": "Where the data is kept."
+  },
+  "reminderPromptTitle": "Get reminders?",
+  "@reminderPromptTitle": {
+    "description": "Title of the sheet that asks to send reminders."
+  },
+  "reminderPromptMessage": "Momentum lets you know at the time of your habits, on the due date of your tasks and with the summary of the week. Nothing leaves your device.",
+  "@reminderPromptMessage": {
+    "description": "Why the notification permission is asked."
+  },
+  "reminderDeniedToast": "Without permission, reminders will not show",
+  "@reminderDeniedToast": {
+    "description": "Said when the permission is refused."
+  },
+  "reminderBlockedTitle": "Notifications are blocked",
+  "@reminderBlockedTitle": {
+    "description": "Title of the dialog about blocked notifications."
+  },
+  "reminderBlockedMessage": "To get reminders, allow notifications in the app settings. They are turned on when you come back.",
+  "@reminderBlockedMessage": {
+    "description": "How to allow blocked notifications."
+  },
+  "reminderOpenSettings": "Open settings",
+  "@reminderOpenSettings": {
+    "description": "Button that opens the system settings."
+  },
+  "reminderEnabled": "Notifications turned on",
+  "@reminderEnabled": {
+    "description": "Said when reminders are turned on."
+  },
+  "reminderStillBlocked": "Notifications are still blocked",
+  "@reminderStillBlocked": {
+    "description": "Said when the user comes back without allowing."
+  },
+  "notificationChannelName": "Reminders",
+  "@notificationChannelName": {
+    "description": "Name of the notification channel of reminders."
+  },
+  "notificationChannelDescription": "Reminders of habits and tasks",
+  "@notificationChannelDescription": {
+    "description": "What the reminders channel sends."
+  },
+  "notificationSummaryChannelName": "Weekly summary",
+  "@notificationSummaryChannelName": {
+    "description": "Name of the notification channel of the weekly summary."
+  },
+  "notificationSummaryChannelDescription": "The summary of your week",
+  "@notificationSummaryChannelDescription": {
+    "description": "What the summary channel sends."
+  },
+  "notificationHabitGoal": "Today's goal: {goal}",
+  "@notificationHabitGoal": {
+    "description": "Body of the reminder of a counted habit.",
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationHabitBody": "Time to look after this habit",
+  "@notificationHabitBody": {
+    "description": "Body of the reminder of a habit."
+  },
+  "notificationTaskToday": "Task for today",
+  "@notificationTaskToday": {
+    "description": "Body of the reminder of a task without a time."
+  },
+  "notificationTaskNow": "Task due now",
+  "@notificationTaskNow": {
+    "description": "Body of the reminder of a task at its time."
+  },
+  "notificationSummaryTitle": "Your week on Momentum",
+  "@notificationSummaryTitle": {
+    "description": "Title of the weekly summary notification."
+  },
+  "notificationSummaryBody": "See your score, your best day and your strongest habit.",
+  "@notificationSummaryBody": {
+    "description": "Body of the weekly summary notification."
   }
 }

@@ -1525,4 +1525,64 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get settingsDataLocal => 'Dados salvos apenas neste dispositivo';
+
+  @override
+  String get reminderPromptTitle => 'Receber lembretes?';
+
+  @override
+  String get reminderPromptMessage =>
+      'O Momentum avisa no horário dos seus hábitos, no prazo das tarefas e com o resumo da semana. Nada é enviado para fora do aparelho.';
+
+  @override
+  String get reminderDeniedToast =>
+      'Sem permissão, os lembretes não serão exibidos';
+
+  @override
+  String get reminderBlockedTitle => 'Notificações bloqueadas';
+
+  @override
+  String get reminderBlockedMessage =>
+      'Para receber lembretes, permita as notificações nas configurações do app. Ao voltar, os lembretes são ativados.';
+
+  @override
+  String get reminderOpenSettings => 'Abrir configurações';
+
+  @override
+  String get reminderEnabled => 'Notificações ativadas';
+
+  @override
+  String get reminderStillBlocked => 'Notificações continuam bloqueadas';
+
+  @override
+  String get notificationChannelName => 'Lembretes';
+
+  @override
+  String get notificationChannelDescription => 'Lembretes de hábitos e tarefas';
+
+  @override
+  String get notificationSummaryChannelName => 'Resumo semanal';
+
+  @override
+  String get notificationSummaryChannelDescription => 'O resumo da sua semana';
+
+  @override
+  String notificationHabitGoal(String goal) {
+    return 'Meta de hoje: $goal';
+  }
+
+  @override
+  String get notificationHabitBody => 'Hora de cuidar deste hábito';
+
+  @override
+  String get notificationTaskToday => 'Tarefa para hoje';
+
+  @override
+  String get notificationTaskNow => 'Tarefa agora';
+
+  @override
+  String get notificationSummaryTitle => 'Sua semana no Momentum';
+
+  @override
+  String get notificationSummaryBody =>
+      'Veja seu score, o melhor dia e o hábito mais forte.';
 }

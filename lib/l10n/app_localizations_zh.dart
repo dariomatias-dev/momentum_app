@@ -1431,4 +1431,61 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsDataLocal => '数据仅保存在此设备上';
+
+  @override
+  String get reminderPromptTitle => '接收提醒？';
+
+  @override
+  String get reminderPromptMessage =>
+      'Momentum 会在习惯时间、任务到期日和每周总结时提醒你。任何数据都不会离开设备。';
+
+  @override
+  String get reminderDeniedToast => '没有权限，提醒不会显示';
+
+  @override
+  String get reminderBlockedTitle => '通知已被阻止';
+
+  @override
+  String get reminderBlockedMessage => '要接收提醒，请在应用设置中允许通知。返回后提醒会自动开启。';
+
+  @override
+  String get reminderOpenSettings => '打开设置';
+
+  @override
+  String get reminderEnabled => '通知已开启';
+
+  @override
+  String get reminderStillBlocked => '通知仍被阻止';
+
+  @override
+  String get notificationChannelName => '提醒';
+
+  @override
+  String get notificationChannelDescription => '习惯和任务提醒';
+
+  @override
+  String get notificationSummaryChannelName => '每周总结';
+
+  @override
+  String get notificationSummaryChannelDescription => '你的一周总结';
+
+  @override
+  String notificationHabitGoal(String goal) {
+    return '今日目标：$goal';
+  }
+
+  @override
+  String get notificationHabitBody => '该照顾这个习惯了';
+
+  @override
+  String get notificationTaskToday => '今天的任务';
+
+  @override
+  String get notificationTaskNow => '任务时间到了';
+
+  @override
+  String get notificationSummaryTitle => '你在 Momentum 的一周';
+
+  @override
+  String get notificationSummaryBody => '查看你的得分、最佳日和最稳定的习惯。';
 }

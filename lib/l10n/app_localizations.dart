@@ -2555,6 +2555,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Data saved only on this device'**
   String get settingsDataLocal;
+
+  /// Title of the sheet that asks to send reminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Get reminders?'**
+  String get reminderPromptTitle;
+
+  /// Why the notification permission is asked.
+  ///
+  /// In en, this message translates to:
+  /// **'Momentum lets you know at the time of your habits, on the due date of your tasks and with the summary of the week. Nothing leaves your device.'**
+  String get reminderPromptMessage;
+
+  /// Said when the permission is refused.
+  ///
+  /// In en, this message translates to:
+  /// **'Without permission, reminders will not show'**
+  String get reminderDeniedToast;
+
+  /// Title of the dialog about blocked notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are blocked'**
+  String get reminderBlockedTitle;
+
+  /// How to allow blocked notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'To get reminders, allow notifications in the app settings. They are turned on when you come back.'**
+  String get reminderBlockedMessage;
+
+  /// Button that opens the system settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get reminderOpenSettings;
+
+  /// Said when reminders are turned on.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications turned on'**
+  String get reminderEnabled;
+
+  /// Said when the user comes back without allowing.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are still blocked'**
+  String get reminderStillBlocked;
+
+  /// Name of the notification channel of reminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get notificationChannelName;
+
+  /// What the reminders channel sends.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders of habits and tasks'**
+  String get notificationChannelDescription;
+
+  /// Name of the notification channel of the weekly summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly summary'**
+  String get notificationSummaryChannelName;
+
+  /// What the summary channel sends.
+  ///
+  /// In en, this message translates to:
+  /// **'The summary of your week'**
+  String get notificationSummaryChannelDescription;
+
+  /// Body of the reminder of a counted habit.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s goal: {goal}'**
+  String notificationHabitGoal(String goal);
+
+  /// Body of the reminder of a habit.
+  ///
+  /// In en, this message translates to:
+  /// **'Time to look after this habit'**
+  String get notificationHabitBody;
+
+  /// Body of the reminder of a task without a time.
+  ///
+  /// In en, this message translates to:
+  /// **'Task for today'**
+  String get notificationTaskToday;
+
+  /// Body of the reminder of a task at its time.
+  ///
+  /// In en, this message translates to:
+  /// **'Task due now'**
+  String get notificationTaskNow;
+
+  /// Title of the weekly summary notification.
+  ///
+  /// In en, this message translates to:
+  /// **'Your week on Momentum'**
+  String get notificationSummaryTitle;
+
+  /// Body of the weekly summary notification.
+  ///
+  /// In en, this message translates to:
+  /// **'See your score, your best day and your strongest habit.'**
+  String get notificationSummaryBody;
 }
 
 class _AppLocalizationsDelegate
