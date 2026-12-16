@@ -13,6 +13,9 @@ class FakeNotificationPermissionService
   /// What the user answers when prompted.
   NotificationPermissionStatus answer = NotificationPermissionStatus.granted;
 
+  /// Thrown by the next read, as a platform failure would be.
+  Exception? failure;
+
   /// Times the user was prompted.
   int prompts = 0;
 
@@ -20,7 +23,10 @@ class FakeNotificationPermissionService
   int settingsOpened = 0;
 
   @override
-  Future<NotificationPermissionStatus> check() async => status;
+  Future<NotificationPermissionStatus> check() async {
+    if (failure case final error?) throw error;
+    return status;
+  }
 
   @override
   Future<NotificationPermissionStatus> request() async {

@@ -114,4 +114,15 @@ void main() {
 
     expect(await ensure(permission), NotificationSetup.alreadyOn);
   });
+
+  test('a permission that cannot be read keeps the last one', () async {
+    final permission = open(NotificationPermissionStatus.permanentlyDenied);
+    await permission.refresh();
+    service.failure = Exception('no plugin');
+
+    expect(
+      await permission.refresh(),
+      NotificationPermissionStatus.permanentlyDenied,
+    );
+  });
 }

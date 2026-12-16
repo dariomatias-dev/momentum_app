@@ -1,3 +1,4 @@
+import 'package:momentum/src/core/errors/error_providers.dart';
 import 'package:momentum/src/core/permissions/notification_permission_status.dart';
 import 'package:momentum/src/core/permissions/permission_providers.dart';
 import 'package:momentum/src/features/settings/presentation/view_models/settings_view_model.dart';
@@ -33,9 +34,17 @@ class NotificationPermissionViewModel
   NotificationPermissionStatus build() =>
       NotificationPermissionStatus.notApplicable;
 
-  /// Reads the permission again.
-  Future<NotificationPermissionStatus> refresh() async =>
+  /// Reads the permission again; the last known one stays when that fails.
+  Future<NotificationPermissionStatus> refresh() async {
+    try {
       state = await ref.read(notificationPermissionServiceProvider).check();
+    } on Object catch (error, stackTrace) {
+      ref
+          .read(errorReporterProvider)
+          .report(error, stackTrace, context: 'Reading the permission');
+    }
+    return state;
+  }
 
   /// Makes sure reminders can be delivered and turns them on. [explain] says
   /// why before the system prompts, and returns whether to go ahead.

@@ -50,7 +50,7 @@ final class NotificationPermissionViewModelProvider
 }
 
 String _$notificationPermissionViewModelHash() =>
-    r'd6fcec89e9a76af0dcd44b4a5eeeca526aa98bda';
+    r'ea2dd3657ff3f749703293b6d53fcd402758f9da';
 
 /// The last known notification permission, read again when it matters.
 
