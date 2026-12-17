@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:momentum/src/core/app_data.dart';
+import 'package:momentum/src/core/permissions/notification_permission_status.dart';
+import 'package:momentum/src/core/permissions/permission_providers.dart';
 import 'package:momentum/src/core/utils/dates.dart';
 import 'package:momentum/src/features/tasks/domain/entities/priority.dart';
 import 'package:momentum/src/features/tasks/domain/entities/task.dart';
@@ -10,6 +12,7 @@ import 'package:momentum/src/features/tasks/domain/entities/task_category.dart';
 import 'package:momentum/src/features/tasks/presentation/widgets/task_editor/task_editor_sheet.dart';
 
 import '../../../../../helpers/app_data_overrides.dart';
+import '../../../../../helpers/fake_notification_permission_service.dart';
 import '../../../../../helpers/fixed_clock.dart';
 import '../../../../../helpers/pump_with_data.dart';
 import '../../../../../helpers/settle_toast.dart';
@@ -37,7 +40,14 @@ void main() {
           ),
         ),
       ),
-      overrides: appDataOverrides(tasks: [?task]),
+      overrides: [
+        ...appDataOverrides(tasks: [?task]),
+        notificationPermissionServiceProvider.overrideWithValue(
+          FakeNotificationPermissionService(
+            NotificationPermissionStatus.granted,
+          ),
+        ),
+      ],
     );
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
@@ -156,6 +166,18 @@ void main() {
 
     expect(find.byType(TaskEditorSheet), findsNothing);
     expect(titles(container), isEmpty);
+  });
+
+  testWidgets('saves the reminder turned on', (tester) async {
+    final container = await open(tester, task: _task);
+
+    await tapAction(tester, 'Reminder');
+    await tester.pumpAndSettle();
+    await tapAction(tester, 'Save');
+    await tester.pumpAndSettle();
+
+    expect(container.read(allTasksProvider).single.remind, isTrue);
+    await settleToast(tester);
   });
 
   testWidgets('closes at once without changes', (tester) async {

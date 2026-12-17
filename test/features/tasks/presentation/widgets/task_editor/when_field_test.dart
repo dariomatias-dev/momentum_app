@@ -29,6 +29,8 @@ void main() {
             onTimeChanged: (minutes) => setState(() => time = minutes),
             recurrence: null,
             onRecurrenceChanged: (_) {},
+            remind: false,
+            onRemindChanged: (_) {},
           ),
         ),
       ),
@@ -59,7 +61,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(due, isNull);
     expect(value(tester, 'Date'), 'No date');
-    expect(find.text('Set a date first'), findsOneWidget);
+    // The time and the reminder both wait for a day.
+    expect(find.text('Set a date first'), findsNWidgets(2));
     expect(tester.widget<PickerTile>(row('Time')).onTap, isNull);
   });
 
