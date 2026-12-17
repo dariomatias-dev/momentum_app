@@ -62,7 +62,7 @@ final class HabitEditorViewModelProvider
 }
 
 String _$habitEditorViewModelHash() =>
-    r'4fee9d48f8ee5c5e110fc7efe79aa5b12d005ca5';
+    r'783689dcac5282ded02fcb0b9dff5e55d15ebd65';
 
 /// The draft behind the habit editor: of [original], or of a new habit.
 

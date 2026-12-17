@@ -35,6 +35,9 @@ class HabitEditorViewModel extends _$HabitEditorViewModel {
   /// Changes what is counted.
   void setUnit(String unit) => state = state.copyWith(unit: unit);
 
+  /// Changes when it reminds, or removes the reminder with null.
+  void setReminder(int? minutes) => state = state.copyWith(reminder: minutes);
+
   /// Stores the draft. Returns false, storing nothing, when it can't be saved.
   bool save() {
     final draft = state;

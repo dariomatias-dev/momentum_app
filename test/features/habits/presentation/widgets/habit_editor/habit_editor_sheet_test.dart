@@ -57,6 +57,9 @@ void main() {
     expect(tester.widget<FilledButton>(create).onPressed, isNull);
     await tester.enterText(find.byType(TextField), 'Read');
     await frames(tester);
+    // The sheet is taller than the window.
+    await tester.ensureVisible(create);
+    await frames(tester);
     await tester.tap(create);
     await frames(tester);
 
@@ -158,6 +161,23 @@ void main() {
 
     final saved = container.read(habitsViewModelProvider).single;
     expect((saved.target, saved.unit), (2, 'cups'));
+    await settleToast(tester);
+  });
+
+  testWidgets('a removed reminder is saved', (tester) async {
+    final container = await open(tester, stored.copyWith(reminder: 480));
+
+    Future<void> pick(Finder finder) async {
+      await tester.ensureVisible(finder);
+      await frames(tester);
+      await tester.tap(finder);
+      await frames(tester);
+    }
+
+    await pick(find.byTooltip('Remove reminder'));
+    await pick(find.text('Save'));
+
+    expect(container.read(habitsViewModelProvider).single.reminder, isNull);
     await settleToast(tester);
   });
 

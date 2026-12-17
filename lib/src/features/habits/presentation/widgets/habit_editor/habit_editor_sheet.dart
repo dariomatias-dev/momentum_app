@@ -12,6 +12,7 @@ import 'package:momentum/src/features/habits/presentation/widgets/habit_editor/f
 import 'package:momentum/src/features/habits/presentation/widgets/habit_editor/hue_picker.dart';
 import 'package:momentum/src/features/habits/presentation/widgets/habit_editor/icon_picker.dart';
 import 'package:momentum/src/features/habits/presentation/widgets/habit_editor/name_field.dart';
+import 'package:momentum/src/features/habits/presentation/widgets/habit_editor/reminder_field.dart';
 import 'package:momentum/src/features/habits/presentation/widgets/habit_editor/shape_picker.dart';
 import 'package:momentum/src/features/habits/presentation/widgets/habit_editor/target_field.dart';
 
@@ -142,6 +143,10 @@ class HabitEditorSheet extends ConsumerWidget {
                     unit: draft.unit,
                     onTargetChanged: editor.setTarget,
                     onUnitChanged: editor.setUnit,
+                  ),
+                  ReminderField(
+                    time: draft.reminder,
+                    onChanged: editor.setReminder,
                   ),
                   const SizedBox(height: AppSpacing.xl),
                   EditorActions(
