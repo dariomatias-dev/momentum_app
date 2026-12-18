@@ -141,7 +141,7 @@ class HeroSurface extends StatelessWidget {
               Positioned.fill(
                 child: Semantics(
                   button: true,
-                  hint: tapHint,
+                  label: tapHint,
                   child: Material(
                     type: MaterialType.transparency,
                     child: InkWell(

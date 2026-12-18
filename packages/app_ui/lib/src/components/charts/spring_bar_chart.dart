@@ -174,7 +174,9 @@ class _ChartBar extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final room = constraints.maxHeight - _textHeight;
+          final room =
+              constraints.maxHeight -
+              MediaQuery.textScalerOf(context).scale(_textHeight);
           // At least a circle, so a zero value stays visible.
           final height = math.max(
             constraints.maxWidth.clamp(0, SpringBarChart.maxBarWidth),

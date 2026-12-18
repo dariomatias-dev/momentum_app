@@ -41,7 +41,7 @@ class IconLabel extends StatelessWidget {
         children: [
           Icon(icon, size: AppSizes.iconXs, color: color ?? style?.color),
           const SizedBox(width: AppSpacing.xs),
-          Text(text, style: style),
+          Flexible(child: Text(text, style: style)),
         ],
       );
     }

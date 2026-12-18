@@ -52,30 +52,36 @@ class StreakSection extends StatelessWidget {
                     style: text.labelLarge!.copyWith(color: scheme.onSurface),
                   ),
                   const SizedBox(height: AppSpacing.xs),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      AnimatedNumber(
-                        value: current,
-                        style: text.displayMedium!.emphasized.copyWith(
-                          color: scheme.onSurface,
-                          height: 1,
-                        ),
-                      ),
-                      const SizedBox(width: AppSpacing.xsPlus),
-                      Padding(
-                        padding: const EdgeInsets.only(
-                          bottom: AppSpacing.xsPlus,
-                        ),
-                        child: Text(
-                          l10n.habitStreakLabel(current),
-                          style: text.labelLarge!.copyWith(
+                  // Large text shrinks the streak rather than cutting it off.
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        AnimatedNumber(
+                          value: current,
+                          style: text.displayMedium!.emphasized.copyWith(
                             color: scheme.onSurface,
-                            height: _lineHeight,
+                            height: 1,
                           ),
                         ),
-                      ),
-                    ],
+                        const SizedBox(width: AppSpacing.xsPlus),
+                        Padding(
+                          padding: const EdgeInsets.only(
+                            bottom: AppSpacing.xsPlus,
+                          ),
+                          child: Text(
+                            l10n.habitStreakLabel(current),
+                            style: text.labelLarge!.copyWith(
+                              color: scheme.onSurface,
+                              height: _lineHeight,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),

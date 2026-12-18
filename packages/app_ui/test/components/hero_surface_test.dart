@@ -65,7 +65,9 @@ void main() {
     expect(HeroSurface.foreground(dark), dark.onPrimaryContainer);
   });
 
-  testWidgets('a tappable hero is a button with a hint', (tester) async {
+  testWidgets('a tappable hero is a button named after what it does', (
+    tester,
+  ) async {
     var taps = 0;
     await tester.pumpWidget(
       _app(
@@ -86,7 +88,7 @@ void main() {
         isFocusable: true,
         hasTapAction: true,
         hasFocusAction: true,
-        hint: 'Show pending',
+        label: 'Show pending',
       ),
     );
   });

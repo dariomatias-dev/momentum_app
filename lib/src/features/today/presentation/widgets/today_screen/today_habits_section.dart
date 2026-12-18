@@ -17,6 +17,9 @@ class TodayHabitsSection extends ConsumerWidget {
   /// Height of the strip.
   static const stripHeight = 132.0;
 
+  // The two lines of a name, which grow with the text size.
+  static const _nameHeight = 40.0;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final habits = ref.watch(todayStateProvider.select((day) => day.habits));
@@ -50,7 +53,10 @@ class TodayHabitsSection extends ConsumerWidget {
           )
         else
           SizedBox(
-            height: stripHeight,
+            height:
+                stripHeight +
+                MediaQuery.textScalerOf(context).scale(_nameHeight) -
+                _nameHeight,
             child: ListView.separated(
               padding: sides,
               scrollDirection: Axis.horizontal,

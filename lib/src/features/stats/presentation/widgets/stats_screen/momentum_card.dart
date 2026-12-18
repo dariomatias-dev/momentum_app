@@ -44,26 +44,32 @@ class MomentumCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AppSpacing.lg),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.baseline,
-            textBaseline: TextBaseline.alphabetic,
-            spacing: AppSpacing.xsPlus,
-            children: [
-              AnimatedNumber(
-                value: score.score,
-                style: text.displayLarge!.emphasized.copyWith(
-                  color: ink,
-                  fontSize: _scoreSize,
-                  height: 1,
+          // Large text shrinks the score rather than cutting it off.
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: AlignmentDirectional.centerStart,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.baseline,
+              textBaseline: TextBaseline.alphabetic,
+              spacing: AppSpacing.xsPlus,
+              children: [
+                AnimatedNumber(
+                  value: score.score,
+                  style: text.displayLarge!.emphasized.copyWith(
+                    color: ink,
+                    fontSize: _scoreSize,
+                    height: 1,
+                  ),
                 ),
-              ),
-              Text(
-                '/100',
-                style: text.titleLarge!.copyWith(
-                  color: ink.withValues(alpha: _outOfOpacity),
+                Text(
+                  '/100',
+                  style: text.titleLarge!.copyWith(
+                    color: ink.withValues(alpha: _outOfOpacity),
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
           const SizedBox(height: AppSpacing.md),
           // A still bar: the score at a glance, with nothing idling.
