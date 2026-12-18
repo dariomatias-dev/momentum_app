@@ -53,7 +53,6 @@ class _TargetFieldState extends State<TargetField> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final target = widget.target;
-    final spec = Motion.spatial(context);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -85,10 +84,7 @@ class _TargetFieldState extends State<TargetField> {
             ),
           ],
         ),
-        AnimatedSize(
-          duration: spec.duration,
-          curve: spec.curve,
-          alignment: Alignment.topCenter,
+        AnimatedResize(
           child: target > 1
               ? Padding(
                   padding: const EdgeInsets.only(top: AppSpacing.smMd),

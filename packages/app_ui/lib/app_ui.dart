@@ -50,6 +50,7 @@ export 'src/feedback/confirm_dialog.dart';
 export 'src/feedback/haptics.dart';
 export 'src/feedback/toast.dart';
 export 'src/motion/animated_number.dart';
+export 'src/motion/animated_resize.dart';
 export 'src/motion/app_springs.dart';
 export 'src/motion/entrance.dart';
 export 'src/motion/fade_through_switcher.dart';

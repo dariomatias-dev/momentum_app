@@ -103,10 +103,7 @@ class _TodayTasksSectionState extends ConsumerState<TodayTasksSection> {
                 label: Text(l10n.todayDoneTitle(done.length)),
               ),
             ),
-            AnimatedSize(
-              duration: spec.duration,
-              curve: spec.curve,
-              alignment: Alignment.topCenter,
+            AnimatedResize(
               child: _showDone
                   ? SegmentedGroup(
                       children: [for (final task in done) _row(task)],
