@@ -119,7 +119,8 @@ class StatsScreen extends ConsumerWidget {
               SliverCrossAxisExpanded(
                 flex: 1,
                 sliver: column(
-                  breakdown,
+                  // Lines the first title up with the card beside it.
+                  [const SizedBox(height: AppSpacing.xs), ...breakdown],
                   const EdgeInsets.fromLTRB(AppSpacing.sm, 0, AppSpacing.md, 0),
                 ),
               ),

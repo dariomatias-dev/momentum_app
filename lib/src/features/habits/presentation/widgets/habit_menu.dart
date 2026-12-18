@@ -41,7 +41,7 @@ class HabitMenu extends ConsumerWidget {
     void close() => Navigator.pop(context);
 
     return Padding(
-      padding: EdgeInsets.only(bottom: sheetBottomGap(context)),
+      padding: EdgeInsets.only(bottom: sheetBottomGap(context, AppSpacing.md)),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [

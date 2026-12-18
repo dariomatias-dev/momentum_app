@@ -68,7 +68,6 @@ void main() {
     tester.view.physicalSize = size * 2;
     tester.view.devicePixelRatio = 2;
     tester.view.padding = const FakeViewPadding(top: 48, bottom: 32);
-    tester.view.viewPadding = const FakeViewPadding(top: 48, bottom: 32);
     addTearDown(tester.view.reset);
     // Real shadows instead of the outlines tests draw by default.
     debugDisableShadows = false;
@@ -90,7 +89,10 @@ void main() {
           ),
         ),
         appVersionProvider.overrideWith((ref) async => '1.0'),
-        systemColorsProvider.overrideWithValue(FakeSystemColors()),
+        // A device that has an accent, so the setting for it shows.
+        systemColorsProvider.overrideWithValue(
+          FakeSystemColors(() async => const Color(0xFF00897B)),
+        ),
       ],
     );
     addTearDown(container.dispose);
