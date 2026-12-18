@@ -43,7 +43,12 @@ void main() {
     addTearDown(tester.platformDispatcher.clearLocalesTestValue);
     await pumpGolden(
       tester,
-      Scaffold(body: StatsScreen(onOpenHabit: (_) {})),
+      Scaffold(
+        body: StatsScreen(
+          onOpenHabit: (_) {},
+          achievementsBuilder: (items) => AchievementsGrid(achievements: items),
+        ),
+      ),
       theme: AppTheme.build(
         AppTheme.scheme(const Color(0xFF0B57D0), brightness),
       ),

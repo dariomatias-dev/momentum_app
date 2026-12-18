@@ -329,6 +329,58 @@ final class SettingsActionsProvider
 
 String _$settingsActionsHash() => r'2fd67c90a4f298849a346b2de484487d49cf782c';
 
+/// The intents on the whole of the data, for any feature.
+
+@ProviderFor(backupActions)
+final backupActionsProvider = BackupActionsProvider._();
+
+/// The intents on the whole of the data, for any feature.
+
+final class BackupActionsProvider
+    extends
+        $FunctionalProvider<
+          DataMaintenanceViewModel,
+          DataMaintenanceViewModel,
+          DataMaintenanceViewModel
+        >
+    with $Provider<DataMaintenanceViewModel> {
+  /// The intents on the whole of the data, for any feature.
+  BackupActionsProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'backupActionsProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$backupActionsHash();
+
+  @$internal
+  @override
+  $ProviderElement<DataMaintenanceViewModel> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  DataMaintenanceViewModel create(Ref ref) {
+    return backupActions(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(DataMaintenanceViewModel value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<DataMaintenanceViewModel>(value),
+    );
+  }
+}
+
+String _$backupActionsHash() => r'591f30a4e330eda0be8e57abc2478b48e9f80582';
+
 /// Adds the example data to what is there: the new tasks first, the new
 /// habits last.
 

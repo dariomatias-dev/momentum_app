@@ -14,6 +14,7 @@ import 'package:momentum/src/core/shell/widgets/home_shell/create_fab.dart';
 import 'package:momentum/src/core/shell/widgets/home_shell/nav_destination.dart';
 import 'package:momentum/src/core/shell/widgets/home_shell/rail_create_button.dart';
 import 'package:momentum/src/core/shell/widgets/home_shell/sheet_warm_up.dart';
+import 'package:momentum/src/features/achievements/presentation/widgets/achievements_grid.dart';
 import 'package:momentum/src/features/habits/presentation/screens/habits_screen.dart';
 import 'package:momentum/src/features/habits/presentation/widgets/habit_editor/habit_editor_sheet.dart';
 import 'package:momentum/src/features/habits/presentation/widgets/habit_pebble.dart';
@@ -80,7 +81,11 @@ class _HomeShellState extends ConsumerState<HomeShell> {
         ),
         TasksScreen(onNewTask: _newTask),
         HabitsScreen(onNewHabit: _newHabit, onOpenHabit: _openHabit),
-        StatsScreen(onOpenHabit: _openHabit),
+        StatsScreen(
+          onOpenHabit: _openHabit,
+          achievementsBuilder: (achievements) =>
+              AchievementsGrid(achievements: achievements),
+        ),
       ];
   late int _index = ref.read(homeTabProvider).index;
   late final _pages = PageController(initialPage: _index);

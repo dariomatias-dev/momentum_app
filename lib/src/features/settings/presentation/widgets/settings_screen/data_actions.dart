@@ -8,14 +8,13 @@ import 'package:momentum/src/core/presentation/sample_texts.dart';
 import 'package:momentum/src/core/services/device_file/device_file_service.dart';
 import 'package:momentum/src/features/backup/domain/backup_data.dart';
 import 'package:momentum/src/features/backup/domain/backup_format_exception.dart';
-import 'package:momentum/src/features/backup/presentation/view_models/data_maintenance_view_model.dart';
 
 /// Saves a backup and says how it went.
 Future<void> exportBackup(BuildContext context, WidgetRef ref) async {
   final l10n = context.l10n;
   try {
     final saved = await ref
-        .read(dataMaintenanceViewModelProvider.notifier)
+        .read(backupActionsProvider)
         .exportBackup(dialogTitle: l10n.backupSaveDialogTitle);
     if (!saved || !context.mounted) return;
     AppToast.show(
@@ -32,7 +31,7 @@ Future<void> exportBackup(BuildContext context, WidgetRef ref) async {
 /// Reads a backup file, confirms what it replaces and restores it.
 Future<void> importBackup(BuildContext context, WidgetRef ref) async {
   final l10n = context.l10n;
-  final maintenance = ref.read(dataMaintenanceViewModelProvider.notifier);
+  final maintenance = ref.read(backupActionsProvider);
   void fail(String message) {
     if (context.mounted) AppToast.error(context, message);
   }
@@ -87,9 +86,7 @@ Future<void> importBackup(BuildContext context, WidgetRef ref) async {
 /// Adds the example data.
 void loadSampleData(BuildContext context, WidgetRef ref) {
   final l10n = context.l10n;
-  ref
-      .read(dataMaintenanceViewModelProvider.notifier)
-      .loadSample(sampleTexts(l10n));
+  ref.read(backupActionsProvider).loadSample(sampleTexts(l10n));
   context.haptic(HapticKind.medium);
   AppToast.show(
     context,
@@ -124,7 +121,7 @@ Future<void> eraseAllData(BuildContext context, WidgetRef ref) async {
   );
   if (!confirmed || !context.mounted) return;
   context.haptic(HapticKind.heavy);
-  ref.read(dataMaintenanceViewModelProvider.notifier).eraseAll();
+  ref.read(backupActionsProvider).eraseAll();
   AppToast.show(
     context,
     l10n.settingsErased,

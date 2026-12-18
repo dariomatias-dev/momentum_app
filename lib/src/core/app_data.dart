@@ -1,6 +1,7 @@
 import 'package:momentum/src/core/database/seeds/sample_data.dart';
 import 'package:momentum/src/core/services/clock/clock_provider.dart';
 import 'package:momentum/src/core/services/id_generator/id_generator_providers.dart';
+import 'package:momentum/src/features/backup/presentation/view_models/data_maintenance_view_model.dart';
 import 'package:momentum/src/features/habits/domain/entities/habit.dart';
 import 'package:momentum/src/features/habits/presentation/view_models/habits_view_model.dart';
 import 'package:momentum/src/features/settings/domain/entities/app_settings.dart';
@@ -47,6 +48,11 @@ HabitsViewModel habitActions(Ref ref) =>
 @riverpod
 SettingsViewModel settingsActions(Ref ref) =>
     ref.watch(settingsViewModelProvider.notifier);
+
+/// The intents on the whole of the data, for any feature.
+@riverpod
+DataMaintenanceViewModel backupActions(Ref ref) =>
+    ref.watch(dataMaintenanceViewModelProvider.notifier);
 
 /// Adds the example data to what is there: the new tasks first, the new
 /// habits last.

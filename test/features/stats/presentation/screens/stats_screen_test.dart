@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:momentum/src/core/utils/dates.dart';
+import 'package:momentum/src/features/achievements/presentation/widgets/achievements_grid.dart';
 import 'package:momentum/src/features/habits/domain/entities/habit.dart';
 import 'package:momentum/src/features/stats/presentation/screens/stats_screen.dart';
 import 'package:momentum/src/features/stats/presentation/widgets/stats_screen/habit_consistency_card.dart';
@@ -41,7 +42,12 @@ void main() {
     useWindow(tester, size);
     await pumpWithData(
       tester,
-      Scaffold(body: StatsScreen(onOpenHabit: opened.add)),
+      Scaffold(
+        body: StatsScreen(
+          onOpenHabit: opened.add,
+          achievementsBuilder: (items) => AchievementsGrid(achievements: items),
+        ),
+      ),
       overrides: appDataOverrides(
         tasks: data ? [_task] : [],
         habits: data ? [_habit] : [],

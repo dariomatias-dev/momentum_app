@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:momentum/src/core/presentation/l10n_extensions.dart';
 import 'package:momentum/src/core/shell/widgets/home_shell/bottom_clearance.dart';
 import 'package:momentum/src/core/shell/widgets/home_shell/page_app_bar.dart';
-import 'package:momentum/src/features/achievements/presentation/widgets/achievements_grid.dart';
+import 'package:momentum/src/features/achievements/domain/achievement.dart';
 import 'package:momentum/src/features/stats/presentation/view_models/stats_view_model.dart';
 import 'package:momentum/src/features/stats/presentation/widgets/stats_screen/activity_heatmap_card.dart';
 import 'package:momentum/src/features/stats/presentation/widgets/stats_screen/categories_card.dart';
@@ -17,10 +17,17 @@ import 'package:momentum/src/features/stats/presentation/widgets/stats_screen/we
 /// The statistics of the tasks and habits.
 class StatsScreen extends ConsumerWidget {
   /// The Stats tab.
-  const new({required this.onOpenHabit, super.key});
+  const new({
+    required this.onOpenHabit,
+    required this.achievementsBuilder,
+    super.key,
+  });
 
   /// Shows the details of the habit with this id.
   final ValueChanged<String> onOpenHabit;
+
+  /// Builds the badges of the milestones.
+  final Widget Function(List<Achievement> achievements) achievementsBuilder;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -82,7 +89,7 @@ class StatsScreen extends ConsumerWidget {
     final reached = stats.achievements.where((item) => item.unlocked).length;
     final breakdown = <Widget>[
       SectionHeader(l10n.statsAchievements(reached, stats.achievements.length)),
-      entry(AchievementsGrid(achievements: stats.achievements)),
+      entry(achievementsBuilder(stats.achievements)),
       SectionHeader(l10n.statsCategoriesTitle),
       entry(CategoriesCard(categories: stats.categories)),
       if (stats.habitRates.isNotEmpty) ...[
