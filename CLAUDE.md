@@ -24,7 +24,8 @@ changed anything, then runs format, analyze, tests and the coverage minimums,
 scoped to the packages with pending changes. `--all` checks everything;
 `--app` and `--app-ui` check one package, as the CI jobs do.
 
-`.githooks/pre-push` runs `verify.sh --all` and `.githooks/commit-msg`
+`.githooks/pre-push` runs `verify.sh --all`, plus on macOS the comparison with
+any installed reference images (`--tags parity`), and `.githooks/commit-msg`
 enforces the commit format. Enable them once with
 `git config core.hooksPath .githooks`. Agents never run `git init`,
 `git config`, `git add` or `git commit`.
