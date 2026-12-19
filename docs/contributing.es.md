@@ -1,0 +1,66 @@
+# Contribuir
+
+<p align="center">
+<a href="contributing.md">English</a> · <strong>Español</strong> · <a href="contributing.pt-BR.md">Português (BR)</a>
+</p>
+
+## Preparación
+
+La versión de Flutter está fijada en `.fvmrc` y cada comando se ejecuta mediante FVM.
+
+```sh
+fvm install
+fvm flutter pub get
+fvm dart run build_runner build
+fvm flutter gen-l10n
+fvm flutter run
+```
+
+Los archivos generados se versionan. Ejecuta de nuevo los generadores tras cambiar una clase anotada o un archivo ARB.
+
+Quien mantiene el proyecto activa los hooks de Git una vez:
+
+```sh
+git config core.hooksPath .githooks
+```
+
+## Antes de abrir un pull request
+
+```sh
+./scripts/verify.sh        # what changed
+./scripts/verify.sh --all  # everything
+```
+
+La puerta falla si la regeneración cambia un archivo, y luego revisa formato, análisis, pruebas y cobertura. `./scripts/verify.sh --app` y `--app-ui` revisan un solo paquete.
+
+Las pruebas de capturas llevan la etiqueta `golden`. Actualiza una con `fvm flutter test <file> --update-goldens` y revisa la imagen antes de versionarla. Los flujos en un dispositivo no forman parte de la puerta:
+
+```sh
+fvm flutter test integration_test -d <device>
+```
+
+## Cambios
+
+- Escribe la prueba en la carpeta de `test/` que refleja el archivo y luego el código.
+- El texto visible va en los cuatro archivos ARB de `lib/l10n/`.
+- La documentación va en inglés, español y portugués, con las mismas secciones.
+- Los commits siguen Conventional Commits: un tipo, un alcance opcional, un asunto en minúsculas e imperativo de hasta 72 caracteres y líneas de cuerpo de hasta 80.
+
+## Qué revisa la CI
+
+El flujo se ejecuta en pull requests y en pushes a `main`.
+
+| Trabajo | Qué hace |
+| --- | --- |
+| Vulnerabilities | revisa ambos lockfiles contra la base OSV |
+| momentum | la puerta de la app, con cobertura a Codecov |
+| packages/app_ui | la puerta del sistema de diseño |
+| Integration | los flujos de dispositivo en un emulador Android |
+| Performance | tiempos de fotograma, solo a mano |
+| Build APK | compila y conserva un APK de release |
+
+El hook `pre-push` ejecuta la puerta completa. En macOS, donde hay imágenes de referencia instaladas, también compara las pantallas con ellas.
+
+## Trabajar con un agente de IA
+
+`CLAUDE.md` contiene las reglas que un agente sigue aquí. Los agentes no ejecutan comandos de Git que escriben; los commits son de quien mantiene el proyecto.

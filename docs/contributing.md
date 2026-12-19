@@ -1,0 +1,66 @@
+# Contributing
+
+<p align="center">
+<strong>English</strong> · <a href="contributing.es.md">Español</a> · <a href="contributing.pt-BR.md">Português (BR)</a>
+</p>
+
+## Setup
+
+The Flutter version is pinned in `.fvmrc` and every command runs through FVM.
+
+```sh
+fvm install
+fvm flutter pub get
+fvm dart run build_runner build
+fvm flutter gen-l10n
+fvm flutter run
+```
+
+Generated files are committed. Run the generators again after changing an annotated class or an ARB file.
+
+The maintainer enables the Git hooks once:
+
+```sh
+git config core.hooksPath .githooks
+```
+
+## Before opening a pull request
+
+```sh
+./scripts/verify.sh        # what changed
+./scripts/verify.sh --all  # everything
+```
+
+The gate fails when regeneration changes a file, then checks format, analysis, tests and coverage. `./scripts/verify.sh --app` and `--app-ui` check one package.
+
+Screenshot tests carry the `golden` tag. Update one with `fvm flutter test <file> --update-goldens` and review the image before committing it. The flows on a device are not part of the gate:
+
+```sh
+fvm flutter test integration_test -d <device>
+```
+
+## Changes
+
+- Write the test in the folder of `test/` that mirrors the file, then the code.
+- User facing text goes in the four ARB files of `lib/l10n/`.
+- Documentation comes in English, Spanish and Portuguese, with the same sections.
+- Commits follow Conventional Commits: a type, an optional scope, a lowercase imperative subject of at most 72 characters and body lines of at most 80.
+
+## What CI checks
+
+The workflow runs on pull requests and on pushes to `main`.
+
+| Job | What it does |
+| --- | --- |
+| Vulnerabilities | scans both lockfiles against the OSV database |
+| momentum | the gate for the app, with coverage to Codecov |
+| packages/app_ui | the gate for the design system |
+| Integration | the device flows on an Android emulator |
+| Performance | frame timings, only when run by hand |
+| Build APK | builds and keeps a release APK |
+
+The `pre-push` hook runs the whole gate. On macOS, where reference images are installed, it also compares the screens with them.
+
+## Working with an AI agent
+
+`CLAUDE.md` holds the rules an agent follows here. Agents don't run Git commands that write; the commits are the maintainer's.
