@@ -39,6 +39,10 @@ Screenshot tests carry the `golden` tag. Update one with `fvm flutter test <file
 fvm flutter test integration_test -d <device>
 ```
 
+## Screenshots and videos
+
+`./scripts/media/devices.sh` creates and boots the Android and iOS targets of the media, and `./scripts/media/devices.sh down` shuts them off. It needs the Android command line tools and Xcode.
+
 ## Changes
 
 - Write the test in the folder of `test/` that mirrors the file, then the code.

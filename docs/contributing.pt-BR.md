@@ -39,6 +39,10 @@ Os testes de captura têm a tag `golden`. Atualize um com `fvm flutter test <fil
 fvm flutter test integration_test -d <device>
 ```
 
+## Capturas e vídeos
+
+`./scripts/media/devices.sh` cria e inicia os aparelhos Android e iOS da mídia, e `./scripts/media/devices.sh down` os desliga. Precisa das ferramentas de linha de comando do Android e do Xcode.
+
 ## Mudanças
 
 - Escreva o teste na pasta de `test/` que espelha o arquivo, depois o código.
