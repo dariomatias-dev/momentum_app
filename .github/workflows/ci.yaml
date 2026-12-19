@@ -133,6 +133,50 @@ jobs:
           disable-animations: true
           script: flutter test integration_test -d emulator-5554
 
+  # Asked for by hand: a shared runner is too noisy to block a change on.
+  perf:
+    name: Performance
+    if: github.event_name == 'workflow_dispatch'
+    needs: app
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: kuhnroyal/flutter-fvm-config-action/setup@v3.3
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Generate code
+        run: dart run build_runner build
+
+      - name: Generate localizations
+        run: flutter gen-l10n
+
+      # Without it the emulator has no hardware acceleration and times out.
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Time the frames on an emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          script: flutter drive --profile --no-dds --driver test_driver/perf_driver.dart --target integration_test/perf_test.dart -d emulator-5554
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: perf-report
+          path: build/perf_report.json
+          retention-days: 14
+
   build_apk:
     name: Build APK
     needs: app
