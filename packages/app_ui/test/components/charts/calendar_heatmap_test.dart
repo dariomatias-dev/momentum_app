@@ -65,6 +65,16 @@ CustomPainter _painter(WidgetTester tester) => tester
     .painter!;
 
 void main() {
+  testWidgets('every frame of the entrance can be painted', (tester) async {
+    await tester.pumpWidget(_app(_heatmap(onTap: (_) {})));
+
+    // Short steps: today's ring is inset while its cell is still tiny.
+    for (var frame = 0; frame < 600; frame++) {
+      await tester.pump(const Duration(milliseconds: 2));
+      expect(tester.takeException(), isNull, reason: 'frame $frame');
+    }
+  });
+
   testWidgets('labels alternate weekdays and spaced months', (tester) async {
     await tester.pumpWidget(_app(_heatmap()));
     await tester.pumpAndSettle();

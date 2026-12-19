@@ -107,6 +107,11 @@ class HeatmapPainter extends CustomPainter {
     }
   }
 
+  // A cell still growing into place is smaller than its insets, and an
+  // inverted rectangle can't be drawn.
+  static Rect _inset(Rect rect, double by) =>
+      rect.deflate(math.min(by, rect.shortestSide / 2));
+
   void _paintDay(Canvas canvas, DateTime day, Offset center, double progress) {
     final isToday = Calendar.sameDay(day, end);
     final pulsing = pulse != null && Calendar.sameDay(day, pulseDay!);
@@ -132,7 +137,7 @@ class HeatmapPainter extends CustomPainter {
 
     // Today: an accent ring with the cell inset inside it, so it reads as
     // "you are here" without a heavy outline.
-    final body = isToday ? outer.deflate(cell * 0.2) : outer;
+    final body = isToday ? _inset(outer, cell * 0.2) : outer;
     RRect shape(Rect rect) => RRect.fromRectAndRadius(
       rect,
       Radius.circular(marked ? rect.width / 2 : rect.width * 0.3),
@@ -143,7 +148,7 @@ class HeatmapPainter extends CustomPainter {
       ..color = color.withValues(alpha: opacity);
 
     if (isOutlined?.call(day) ?? false) {
-      canvas.drawRRect(shape(body.deflate(1.5)), stroke(2, 0.6 * progress));
+      canvas.drawRRect(shape(_inset(body, 1.5)), stroke(2, 0.6 * progress));
     } else {
       canvas.drawRRect(
         shape(body),
@@ -151,7 +156,7 @@ class HeatmapPainter extends CustomPainter {
       );
     }
     if (isToday) {
-      canvas.drawRRect(shape(outer.deflate(1)), stroke(2, progress));
+      canvas.drawRRect(shape(_inset(outer, 1)), stroke(2, progress));
     }
     if (pulsing) {
       final t = pulse!;
