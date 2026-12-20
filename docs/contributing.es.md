@@ -69,6 +69,8 @@ El flujo se ejecuta en pull requests y en pushes a `main`.
 
 El hook `pre-push` ejecuta la puerta completa. En macOS, donde hay imágenes de referencia instaladas, también compara las pantallas con ellas.
 
+Cuando la CI pasa en `main`, `pages.yaml` publica la versión web en GitHub Pages. El repositorio debe tener Pages configurado para desplegar desde GitHub Actions.
+
 ## Trabajar con un agente de IA
 
 `CLAUDE.md` contiene las reglas que un agente sigue aquí. Los agentes no ejecutan comandos de Git que escriben; los commits son de quien mantiene el proyecto.

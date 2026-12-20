@@ -69,6 +69,8 @@ O fluxo roda em pull requests e em pushes para `main`.
 
 O hook `pre-push` roda o portão inteiro. No macOS, onde há imagens de referência instaladas, ele também compara as telas com elas.
 
+Quando a CI passa na `main`, o `pages.yaml` publica a versão web no GitHub Pages. O repositório precisa ter o Pages configurado para publicar pelo GitHub Actions.
+
 ## Trabalhando com um agente de IA
 
 `CLAUDE.md` guarda as regras que um agente segue aqui. Agentes não rodam comandos do Git que escrevem; os commits são de quem mantém.

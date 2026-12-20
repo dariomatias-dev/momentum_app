@@ -69,6 +69,8 @@ The workflow runs on pull requests and on pushes to `main`.
 
 The `pre-push` hook runs the whole gate. On macOS, where reference images are installed, it also compares the screens with them.
 
+Once CI passes on `main`, `pages.yaml` publishes the web build to GitHub Pages. The repository must have Pages set to deploy from GitHub Actions.
+
 ## Working with an AI agent
 
 `CLAUDE.md` holds the rules an agent follows here. Agents don't run Git commands that write; the commits are the maintainer's.
