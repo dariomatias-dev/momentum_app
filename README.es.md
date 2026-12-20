@@ -131,7 +131,7 @@ fvm flutter run -d macos      # macOS
 
 ## Pruebas
 
-847 pruebas unitarias, de widgets y golden: 573 en la app y 274 en el sistema de diseño, además de los flujos en un dispositivo. La verificación de calidad falla por debajo de estos mínimos de cobertura:
+848 pruebas unitarias, de widgets y golden: 574 en la app y 274 en el sistema de diseño, además de los flujos en un dispositivo. La verificación de calidad falla por debajo de estos mínimos de cobertura:
 
 | Alcance | Mínimo |
 | --- | --- |

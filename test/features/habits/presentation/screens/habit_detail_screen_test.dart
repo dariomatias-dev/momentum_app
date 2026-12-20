@@ -1,4 +1,5 @@
 import 'package:app_ui/app_ui.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -215,5 +216,22 @@ void main() {
       greaterThan(tester.getTopRight(find.text('Record in days')).dx),
     );
     expect(calendar.bottom, lessThan(800));
+  });
+
+  testWidgets('an open foldable shows the labels of the numbers whole', (
+    tester,
+  ) async {
+    await pump(tester, _habit());
+    tester.view.physicalSize = const Size(852, 883);
+    await frames(tester);
+
+    for (final label in ['Record in days', '30-day rate']) {
+      expect(
+        tester
+            .renderObject<RenderParagraph>(find.text(label))
+            .didExceedMaxLines,
+        isFalse,
+      );
+    }
   });
 }

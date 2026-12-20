@@ -131,7 +131,7 @@ fvm flutter run -d macos      # macOS
 
 ## Tests
 
-847 unit, widget and golden tests: 573 in the app and 274 in the design system, besides the flows on a device. The quality gate fails below these coverage minimums:
+848 unit, widget and golden tests: 574 in the app and 274 in the design system, besides the flows on a device. The quality gate fails below these coverage minimums:
 
 | Scope | Minimum |
 | --- | --- |

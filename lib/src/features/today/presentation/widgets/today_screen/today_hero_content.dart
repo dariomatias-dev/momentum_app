@@ -115,22 +115,20 @@ class TodayHeroContent extends ConsumerWidget {
           ],
         ),
         const SizedBox(height: AppSpacing.lg),
-        Row(
+        // On two lines rather than cut short, when the card is narrow.
+        Wrap(
+          spacing: AppSpacing.sm,
+          runSpacing: AppSpacing.sm,
           children: [
-            Flexible(
-              child: StatusPill(
-                icon: Icons.task_alt_rounded,
-                label: l10n.todayHeroItems(done, total),
-                foreground: color,
-              ),
+            StatusPill(
+              icon: Icons.task_alt_rounded,
+              label: l10n.todayHeroItems(done, total),
+              foreground: color,
             ),
-            const SizedBox(width: AppSpacing.sm),
-            Flexible(
-              child: StatusPill(
-                icon: Icons.bolt_rounded,
-                label: l10n.todayHeroMomentum(momentum),
-                foreground: color,
-              ),
+            StatusPill(
+              icon: Icons.bolt_rounded,
+              label: l10n.todayHeroMomentum(momentum),
+              foreground: color,
             ),
           ],
         ),

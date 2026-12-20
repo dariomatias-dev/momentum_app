@@ -15,26 +15,30 @@ class StatsRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
 
-    return Row(
-      spacing: AppSpacing.smMd,
-      children: [
-        Expanded(
-          child: _Tile(
-            label: l10n.habitRecordDays,
-            value: '${stats.bestStreak}',
-            shape: MShape.sunny,
-            icon: Icons.emoji_events_rounded,
+    // Equal heights, as a label may take a second line in a narrow pane.
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: AppSpacing.smMd,
+        children: [
+          Expanded(
+            child: _Tile(
+              label: l10n.habitRecordDays,
+              value: '${stats.bestStreak}',
+              shape: MShape.sunny,
+              icon: Icons.emoji_events_rounded,
+            ),
           ),
-        ),
-        Expanded(
-          child: _Tile(
-            label: l10n.habitRate30Days,
-            value: '${(stats.rate30 * 100).round()}%',
-            shape: MShape.clover4,
-            icon: Icons.percent_rounded,
+          Expanded(
+            child: _Tile(
+              label: l10n.habitRate30Days,
+              value: '${(stats.rate30 * 100).round()}%',
+              shape: MShape.clover4,
+              icon: Icons.percent_rounded,
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
@@ -90,7 +94,7 @@ class _Tile extends StatelessWidget {
                   ),
                   Text(
                     label,
-                    maxLines: 1,
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: text.labelMedium!.copyWith(
                       color: scheme.onSurfaceVariant,
