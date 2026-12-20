@@ -1,15 +1,17 @@
-import 'dart:typed_data';
-
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart';
 import 'package:momentum/src/core/services/device_file/device_file_service.dart';
 
 /// [DeviceFileService] over the dialogs of the system.
 class FilePickerDeviceFileService implements DeviceFileService {
   /// A service that reads files of up to [maxBytes].
-  const new({this.maxBytes = 10 * 1024 * 1024});
+  const new({this.maxBytes = 10 * 1024 * 1024, this.web = kIsWeb});
 
   /// The biggest file read.
   final int maxBytes;
+
+  /// Whether this is a browser, which downloads without asking where.
+  final bool web;
 
   @override
   Future<bool> saveFile({
@@ -24,7 +26,8 @@ class FilePickerDeviceFileService implements DeviceFileService {
       mimeType: mimeType,
       dialogTitle: dialogTitle,
     );
-    return saved != null;
+    // A browser gives no path for what it downloaded.
+    return web || saved != null;
   }
 
   @override

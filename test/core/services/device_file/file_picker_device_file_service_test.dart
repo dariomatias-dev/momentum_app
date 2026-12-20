@@ -126,6 +126,19 @@ void main() {
     expect(await pick(), isNull);
   });
 
+  test('a browser downloads without giving a path', () async {
+    const browser = FilePickerDeviceFileService(web: true);
+    expect(
+      await browser.saveFile(
+        fileName: 'backup.json',
+        bytes: Uint8List.fromList([1]),
+        mimeType: 'application/json',
+        dialogTitle: 'Save',
+      ),
+      isTrue,
+    );
+  });
+
   test('reads the picked file', () async {
     picker.picked = _File(bytes);
 
