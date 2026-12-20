@@ -65,6 +65,7 @@ The workflow runs on pull requests and on pushes to `main`.
 | Job | What it does |
 | --- | --- |
 | Vulnerabilities | scans both lockfiles against the OSV database |
+| Documentation | relative links, sections in the three languages, named paths and media sizes |
 | momentum | the gate for the app, with coverage to Codecov |
 | packages/app_ui | the gate for the design system |
 | Integration | the device flows on an Android emulator |

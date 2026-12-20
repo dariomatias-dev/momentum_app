@@ -65,6 +65,7 @@ El flujo se ejecuta en pull requests y en pushes a `main`.
 | Trabajo | Qué hace |
 | --- | --- |
 | Vulnerabilities | revisa ambos lockfiles contra la base OSV |
+| Documentation | enlaces relativos, secciones en los tres idiomas, rutas citadas y tamaño de los medios |
 | momentum | la puerta de la app, con cobertura a Codecov |
 | packages/app_ui | la puerta del sistema de diseño |
 | Integration | los flujos de dispositivo en un emulador Android |

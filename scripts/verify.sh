@@ -14,6 +14,8 @@
 # On success the workspace hash is recorded in .dart_tool/verify_stamp, so a
 # later check can tell whether the tree still matches a passing run.
 #
+# A change to a document or to its media also runs scripts/check_docs.sh.
+#
 # Code generation runs on every invocation, and the run fails when it changed
 # anything: CI regenerates from a clean checkout and rejects the build when
 # the result differs from what was committed.
@@ -56,7 +58,7 @@ for arg in "$@"; do
     --app-ui) only_app_ui=true ;;
     --skip-tests) skip_tests=true ;;
     -h|--help)
-      sed -n '2,27p' "$0" | sed 's/^# \{0,1\}//'
+      sed -n '2,29p' "$0" | sed 's/^# \{0,1\}//'
       exit 0
       ;;
     *)
@@ -159,6 +161,12 @@ else
       *) check_app=true ;;
     esac
   done < <(changed_paths)
+fi
+
+if "$check_all" || ! "$in_git" ||
+  [[ -n "$(git status --porcelain -- '*.md' docs)" ]]; then
+  step "documentation"
+  "$script_dir/check_docs.sh"
 fi
 
 if ! "$check_app" && ! "$check_app_ui"; then

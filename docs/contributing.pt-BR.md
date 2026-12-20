@@ -65,6 +65,7 @@ O fluxo roda em pull requests e em pushes para `main`.
 | Job | O que faz |
 | --- | --- |
 | Vulnerabilities | varre os dois lockfiles contra a base OSV |
+| Documentation | links relativos, seções nos três idiomas, caminhos citados e tamanho das mídias |
 | momentum | o portão do app, com cobertura no Codecov |
 | packages/app_ui | o portão do design system |
 | Integration | os fluxos de aparelho num emulador Android |

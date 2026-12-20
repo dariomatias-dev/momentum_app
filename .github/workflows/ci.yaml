@@ -34,6 +34,24 @@ jobs:
             --lockfile=pubspec.lock
             --lockfile=packages/app_ui/pubspec.lock
 
+  docs:
+    name: Documentation
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      # Relative links only: an outside site being down is not a broken
+      # change.
+      - name: Check links
+        uses: lycheeverse/lychee-action@v2.9.0
+        with:
+          args: --offline --no-progress './**/*.md'
+          fail: true
+
+      - name: Check the translations, paths and media
+        run: ./scripts/check_docs.sh
+
   app:
     name: momentum
     runs-on: ubuntu-latest
