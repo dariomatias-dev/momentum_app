@@ -41,7 +41,7 @@ fvm flutter test integration_test -d <device>
 
 ## Capturas y videos
 
-`./scripts/media/devices.sh` crea e inicia los dispositivos Android e iOS de los medios, y `./scripts/media/devices.sh down` los apaga. Necesita las herramientas de línea de comandos de Android y Xcode. Luego `./scripts/media/screenshots.sh` captura en ellos cada pantalla en `docs/media/`.
+`./scripts/media/devices.sh` crea e inicia los dispositivos Android e iOS de los medios, y `./scripts/media/devices.sh down` los apaga. Necesita las herramientas de línea de comandos de Android y Xcode. Luego `./scripts/media/screenshots.sh` captura en ellos cada pantalla en `docs/media/`. `./scripts/media/record.sh` graba un recorrido por la app en el teléfono y en el plegable: las vistas previas en GIF van allí y los MP4 a `build/media/`. Necesita `ffmpeg`.
 
 ## Cambios
 
