@@ -9,6 +9,7 @@
 ![Flutter 3.50.1](https://img.shields.io/badge/Flutter-3.50.1-02569B?logo=flutter)
 ![Dart 3.14](https://img.shields.io/badge/Dart-%5E3.14-0175C2?logo=dart)
 ![Material 3 Expressive](https://img.shields.io/badge/Material%203-Expressive-0B57D0)
+[![Licencia MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 Tareas, hábitos y tu ritmo semanal en una app sin conexión, hecha para mostrar lo que Material 3 Expressive puede hacer en Flutter: transformación de formas, animaciones con resortes, color dinámico y diseños que se adaptan del teléfono al escritorio.
 
@@ -24,6 +25,7 @@ Tareas, hábitos y tu ritmo semanal en una app sin conexión, hecha para mostrar
 - [Primeros pasos](#primeros-pasos)
 - [Pruebas](#pruebas)
 - [Documentación](#documentación)
+- [Licencia](#licencia)
 - [Autor](#autor)
 
 ## Vista previa
@@ -150,6 +152,10 @@ fvm flutter run -d macos      # macOS
 - [Seguridad](docs/security.es.md)
 - [Dependencias](docs/dependencies.es.md)
 - [Catálogo de componentes](packages/app_ui/README.es.md)
+
+## Licencia
+
+Distribuido bajo la **licencia MIT**. Consulta [LICENSE](LICENSE).
 
 ## Autor
 

@@ -9,6 +9,7 @@
 ![Flutter 3.50.1](https://img.shields.io/badge/Flutter-3.50.1-02569B?logo=flutter)
 ![Dart 3.14](https://img.shields.io/badge/Dart-%5E3.14-0175C2?logo=dart)
 ![Material 3 Expressive](https://img.shields.io/badge/Material%203-Expressive-0B57D0)
+[![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 Tasks, habits and your weekly rhythm in one offline app, built to show what Material 3 Expressive can do in Flutter: shape morphing, spring motion, dynamic color and layouts that adapt from a phone to a desktop.
 
@@ -24,6 +25,7 @@ Tasks, habits and your weekly rhythm in one offline app, built to show what Mate
 - [Getting started](#getting-started)
 - [Tests](#tests)
 - [Documentation](#documentation)
+- [License](#license)
 - [Author](#author)
 
 ## Preview
@@ -150,6 +152,10 @@ fvm flutter run -d macos      # macOS
 - [Security](docs/security.md)
 - [Dependencies](docs/dependencies.md)
 - [Component catalog](packages/app_ui/README.md)
+
+## License
+
+Distributed under the **MIT License**. See [LICENSE](LICENSE).
 
 ## Author
 
