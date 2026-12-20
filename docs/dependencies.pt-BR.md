@@ -22,6 +22,10 @@ A versão é ditada pelo `flutter_localizations`.
 
 A versão 3 já traz os binários nativos do SQLite, então `sqlite3_flutter_libs` não é necessário.
 
+## SQLite na web
+
+O navegador não tem SQLite nativo, por isso `web/` traz o `sqlite3.wasm`, das publicações do `sqlite3`, e o `drift_worker.js`, das do `drift`. Cada um precisa ter a mesma versão do `pubspec.lock`: troque-os ao atualizar qualquer um dos dois pacotes.
+
 ## `json_annotation`
 
 Exigido diretamente, porque o código de serialização gerado usa os tipos dele.

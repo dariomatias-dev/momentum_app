@@ -39,6 +39,10 @@ Os testes de captura têm a tag `golden`. Atualize um com `fvm flutter test <fil
 fvm flutter test integration_test -d <device>
 ```
 
+## Web
+
+`fvm flutter run -d chrome` executa o app em um navegador e `fvm flutter build web` o compila em `build/web/`. O navegador não dispara lembretes, por isso o app não os oferece ali.
+
 ## Capturas e vídeos
 
 `./scripts/media/devices.sh` cria e inicia os aparelhos Android e iOS da mídia, e `./scripts/media/devices.sh down` os desliga. Precisa das ferramentas de linha de comando do Android e do Xcode. Depois `./scripts/media/screenshots.sh` captura neles todas as telas em `docs/media/`. `./scripts/media/record.sh` grava um passeio pelo app no celular e no dobrável: as prévias em GIF vão para lá e os MP4 para `build/media/`. Precisa do `ffmpeg`.

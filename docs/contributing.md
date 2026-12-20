@@ -39,6 +39,10 @@ Screenshot tests carry the `golden` tag. Update one with `fvm flutter test <file
 fvm flutter test integration_test -d <device>
 ```
 
+## Web
+
+`fvm flutter run -d chrome` runs the app in a browser, and `fvm flutter build web` builds it into `build/web/`. The browser rings no reminder, so the app offers none there.
+
 ## Screenshots and videos
 
 `./scripts/media/devices.sh` creates and boots the Android and iOS targets of the media, and `./scripts/media/devices.sh down` shuts them off. It needs the Android command line tools and Xcode. `./scripts/media/screenshots.sh` then captures every screen on them into `docs/media/`. `./scripts/media/record.sh` records a tour of the app on the phone and the foldable: the GIF previews go there and the MP4 files to `build/media/`. It needs `ffmpeg`.
