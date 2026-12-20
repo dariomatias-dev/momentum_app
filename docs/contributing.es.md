@@ -43,6 +43,10 @@ fvm flutter test integration_test -d <device>
 
 `fvm flutter run -d chrome` ejecuta la app en un navegador y `fvm flutter build web` la compila en `build/web/`. El navegador no dispara recordatorios, así que allí la app no los ofrece.
 
+## macOS
+
+`fvm flutter run -d macos` ejecuta la app en el Mac y `fvm flutter build macos` la compila. Necesita Xcode. Como en la web, no ofrece recordatorios.
+
 ## Capturas y videos
 
 `./scripts/media/devices.sh` crea e inicia los dispositivos Android e iOS de los medios, y `./scripts/media/devices.sh down` los apaga. Necesita las herramientas de línea de comandos de Android y Xcode. Luego `./scripts/media/screenshots.sh` captura en ellos cada pantalla en `docs/media/`. `./scripts/media/record.sh` graba un recorrido por la app en el teléfono y en el plegable: las vistas previas en GIF van allí y los MP4 a `build/media/`. Necesita `ffmpeg`.
