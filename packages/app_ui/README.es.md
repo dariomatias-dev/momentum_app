@@ -40,7 +40,7 @@ Nunca escribas un literal donde exista un token.
 
 - `MotionTokens` guarda los resortes; `Motion.spatial(context)` y `Motion.effects(context)` devuelven el que se debe usar.
 - `MotionScope` reduce el movimiento cuando la preferencia de la app o la del sistema lo piden. Toda animación debe respetar `Motion.reduced(context)`.
-- Widgets: `Entrance`, `Pressable`, `AnimatedNumber`, `FadeThroughSwitcher`.
+- Widgets: `Entrance`, `Pressable`, `AnimatedNumber`, `AnimatedResize`, `FadeThroughSwitcher`.
 
 ## Formas
 
@@ -56,7 +56,7 @@ Nunca escribas un literal donde exista un token.
 | --- | --- |
 | Acciones | `ShapeButton`, `ConnectedButtonGroup`, `FabMenu`, `OverflowMenuButton`, `EditorActions` |
 | Selección y entrada | `AppSwitch`, `SwitchTile`, `ShapeCheck`, `SwatchButton`, `ChipAvatar`, `PickerTile` |
-| Diseño | `SegmentedGroup`, `SectionHeader`, `EmptyState`, `HeroSurface`, `ReorderSheet`, `sheetBottomGap` |
+| Diseño | `SegmentedGroup`, `SectionHeader`, `EmptyState`, `HeroSurface`, `ReorderSheet`, `ReadableWidth`, `sheetBottomGap` |
 | Progreso y gráficos | `WavyCircularProgress`, `WavyLinearProgress`, `SpringBarChart`, `StackedBar`, `CalendarHeatmap`, `StatusPill`, `IconLabel` |
 | Formas | `AppLogo`, `AnimatedShape`, `ShapeBlob`, `ShapeIcon`, `SpinningShape`, `MorphingLoadingIndicator` |
 | Efectos | `BurstOnActivate`, `ShapeConfetti`, `StrikeText`, `PopIn`, `RollingText` |
