@@ -234,4 +234,30 @@ void main() {
       );
     }
   });
+
+  testWidgets('the avatar flies back only while it is in sight', (
+    tester,
+  ) async {
+    await pump(tester, _habit());
+    tester.view.physicalSize = const Size(412, 700);
+    await frames(tester);
+
+    bool flies() => tester
+        .widget<HeroMode>(
+          find
+              .ancestor(of: find.byType(Hero), matching: find.byType(HeroMode))
+              .first,
+        )
+        .enabled;
+
+    expect(flies(), isTrue);
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, -200));
+    await frames(tester);
+    expect(find.byType(Hero), findsOneWidget);
+    expect(flies(), isFalse);
+
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, 400));
+    await frames(tester);
+    expect(flies(), isTrue);
+  });
 }

@@ -11,13 +11,22 @@ import 'package:momentum/src/features/habits/presentation/widgets/habit_glyph.da
 /// Avatar, schedule and the current streak, the first thing on the screen.
 class StreakSection extends ConsumerWidget {
   /// The card of [habit].
-  const new({required this.habit, required this.stats, super.key});
+  const new({
+    required this.habit,
+    required this.stats,
+    this.avatarFlies = true,
+    super.key,
+  });
 
   /// The habit.
   final Habit habit;
 
   /// Its numbers.
   final HabitDetailStats stats;
+
+  /// Whether the avatar flies back to the list on leaving, which it should
+  /// only do from where it can be seen.
+  final bool avatarFlies;
 
   static const _lineHeight = 1.1;
 
@@ -39,11 +48,14 @@ class StreakSection extends ConsumerWidget {
         padding: const EdgeInsets.all(AppSpacing.lg),
         child: Row(
           children: [
-            HabitGlyph(
-              habit: habit,
-              day: stats.today,
-              size: AppSizes.glyphXxl,
-              heroTag: 'habit-${habit.id}',
+            HeroMode(
+              enabled: avatarFlies,
+              child: HabitGlyph(
+                habit: habit,
+                day: stats.today,
+                size: AppSizes.glyphXxl,
+                heroTag: 'habit-${habit.id}',
+              ),
             ),
             const SizedBox(width: AppSpacing.lg),
             Expanded(
