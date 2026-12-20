@@ -17,6 +17,7 @@ import 'package:momentum/src/features/tasks/presentation/widgets/task_editor/tas
 
 import '../helpers/app_data_overrides.dart';
 import '../helpers/fixed_clock.dart';
+import '../helpers/golden_image.dart';
 import '../helpers/pump_golden.dart';
 import '../helpers/sequential_id_generator.dart';
 import '../helpers/use_window.dart';
@@ -57,7 +58,7 @@ void main() {
   }
 
   Future<void> matches(String name, [Type type = TasksScreen]) => expectLater(
-    find.byType(type),
+    goldenImage(find.byType(type)),
     matchesGoldenFile('goldens/tasks_$name.png'),
   );
 

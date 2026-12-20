@@ -123,18 +123,17 @@ MESSAGE
   exit 1
 fi
 
-# The golden comparator is duplicated because packages/app_ui cannot import
-# the app's tests; a copy that drifts would judge the two suites differently.
-readonly comparator=test/helpers/parity_comparator.dart
-readonly comparator_copy=packages/app_ui/test/helpers/parity_comparator.dart
-if [[ -f "$comparator" || -f "$comparator_copy" ]]; then
-  step "golden comparator copies"
-  if ! cmp -s "$comparator" "$comparator_copy"; then
-    echo "$comparator and $comparator_copy differ. Keep them identical." >&2
+# The golden helpers are duplicated because packages/app_ui cannot import the
+# app's tests; a copy that drifts would judge the two suites differently.
+step "golden helper copies"
+for helper in parity_comparator.dart golden_image.dart; do
+  if ! cmp -s "test/helpers/$helper" "packages/app_ui/test/helpers/$helper"; then
+    echo "test/helpers/$helper and packages/app_ui/test/helpers/$helper" \
+      "differ. Keep them identical." >&2
     exit 1
   fi
-  echo "Identical."
-fi
+done
+echo "Identical."
 
 changed_paths() {
   git status --porcelain -uall -- \

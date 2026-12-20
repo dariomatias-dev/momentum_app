@@ -4,6 +4,7 @@ library;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../helpers/golden_image.dart';
 import '../helpers/parity_comparator.dart';
 import 'component_gallery.dart';
 
@@ -31,7 +32,7 @@ void main() {
       await pumpGallery(tester, brightness: brightness, labels: _labels);
 
       await expectLater(
-        find.byType(MaterialApp),
+        goldenImage(find.byType(MaterialApp)),
         matchesGoldenFile('goldens/gallery_${brightness.name}.png'),
       );
     });

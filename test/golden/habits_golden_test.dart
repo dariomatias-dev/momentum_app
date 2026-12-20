@@ -15,6 +15,7 @@ import 'package:momentum/src/features/habits/presentation/widgets/habit_card.dar
 
 import '../helpers/app_data_overrides.dart';
 import '../helpers/fixed_clock.dart';
+import '../helpers/golden_image.dart';
 import '../helpers/pump_golden.dart';
 import '../helpers/sequential_id_generator.dart';
 import '../helpers/use_window.dart';
@@ -61,7 +62,7 @@ void main() {
 
   // The whole window, so that sheets and dialogs are part of it.
   Future<void> matches(String name) => expectLater(
-    find.byType(MaterialApp),
+    goldenImage(find.byType(MaterialApp)),
     matchesGoldenFile('goldens/habits_$name.png'),
   );
 

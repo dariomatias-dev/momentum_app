@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:momentum/src/core/shell/home_shell.dart';
 import 'package:momentum/src/core/shell/home_tab_provider.dart';
 
+import '../helpers/golden_image.dart';
 import '../helpers/page_placeholder.dart';
 import '../helpers/pump_golden.dart';
 
@@ -32,7 +33,7 @@ void main() {
       await tester.pumpAndSettle();
 
       await expectLater(
-        find.byType(HomeShell),
+        goldenImage(find.byType(HomeShell)),
         matchesGoldenFile('goldens/shell_create_menu_${brightness.name}.png'),
       );
     });
@@ -56,7 +57,7 @@ void main() {
       );
 
       await expectLater(
-        find.byType(HomeShell),
+        goldenImage(find.byType(HomeShell)),
         matchesGoldenFile('goldens/shell_$name.png'),
       );
     });

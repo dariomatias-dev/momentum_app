@@ -3,9 +3,11 @@ library;
 
 import 'dart:io';
 
+import 'package:app_ui/app_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../flutter_test_config.dart';
 import '../helpers/parity_comparator.dart';
 import 'component_gallery.dart';
 
@@ -26,11 +28,13 @@ const GalleryLabels _labels = (
 );
 
 void main() {
-  setUpAll(() {
+  setUpAll(() async {
     final basedir = (goldenFileComparator as LocalFileComparator).basedir;
     goldenFileComparator = ParityComparator(
       basedir.resolve('gallery_parity_test.dart'),
     );
+    // Text in its real shapes, not the blocks the other tests draw.
+    await loadFont(AppTypography.family, 'assets/fonts/RobotoFlex.ttf');
   });
 
   for (final brightness in Brightness.values) {

@@ -8,6 +8,7 @@ import 'package:momentum/src/core/services/app_info/app_info_providers.dart';
 import 'package:momentum/src/features/settings/presentation/screens/settings_screen.dart';
 
 import '../helpers/app_data_overrides.dart';
+import '../helpers/golden_image.dart';
 import '../helpers/pump_golden.dart';
 import '../helpers/use_window.dart';
 
@@ -40,7 +41,7 @@ void main() {
   }
 
   Future<void> matches(String name) => expectLater(
-    find.byType(SettingsScreen),
+    goldenImage(find.byType(SettingsScreen)),
     matchesGoldenFile('goldens/settings_$name.png'),
   );
 

@@ -14,6 +14,7 @@ import 'package:momentum/src/features/stats/presentation/screens/stats_screen.da
 
 import '../helpers/app_data_overrides.dart';
 import '../helpers/fixed_clock.dart';
+import '../helpers/golden_image.dart';
 import '../helpers/pump_golden.dart';
 import '../helpers/sequential_id_generator.dart';
 import '../helpers/use_window.dart';
@@ -61,7 +62,7 @@ void main() {
   }
 
   Future<void> matches(String name) => expectLater(
-    find.byType(StatsScreen),
+    goldenImage(find.byType(StatsScreen)),
     matchesGoldenFile('goldens/stats_$name.png'),
   );
 

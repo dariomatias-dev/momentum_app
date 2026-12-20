@@ -33,7 +33,7 @@ git config core.hooksPath .githooks
 
 La puerta falla si la regeneración cambia un archivo, y luego revisa formato, análisis, pruebas y cobertura. `./scripts/verify.sh --app` y `--app-ui` revisan un solo paquete.
 
-Las pruebas de capturas llevan la etiqueta `golden`. Actualiza una con `fvm flutter test <file> --update-goldens` y revisa la imagen antes de versionarla. Los flujos en un dispositivo no forman parte de la puerta:
+Las pruebas de capturas llevan la etiqueta `golden`. Actualiza una con `fvm flutter test <file> --update-goldens` y revisa la imagen antes de versionarla. Las capturas pintan cada texto e icono como un bloque de su color, así salen iguales en macOS y Linux; los glifos reales se verifican en la comparación con las imágenes de referencia. Los flujos en un dispositivo no forman parte de la puerta:
 
 ```sh
 fvm flutter test integration_test -d <device>

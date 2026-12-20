@@ -1,20 +1,19 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:app_ui/app_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// Loads the fonts every test renders with, so goldens show real glyphs
-/// instead of the placeholder boxes of the default test font.
+/// Loads the icon font for every test. Text keeps the default test font,
+/// whose metrics are the same on every system; the comparison with the
+/// reference images loads the real one itself.
 ///
 /// The binding is initialized first because font loading reaches it, and a
 /// file with only plain `test()` calls never initializes it otherwise.
 Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(() async {
-    await _loadFont(AppTypography.family, 'assets/fonts/RobotoFlex.ttf');
-    await _loadFont(
+    await loadFont(
       'MaterialIcons',
       '${_flutterSdkRoot().path}/bin/cache/artifacts/material_fonts/'
           'MaterialIcons-Regular.otf',
@@ -24,7 +23,7 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
 }
 
 /// Loads a font file from disk under [family].
-Future<void> _loadFont(String family, String path) async {
+Future<void> loadFont(String family, String path) async {
   final bytes = await File(path).readAsBytes();
   await (FontLoader(
     family,

@@ -12,7 +12,7 @@ Importe apenas `package:app_ui/app_ui.dart`, nunca um arquivo de `src/`.
 
 ## Galeria
 
-<img src="test/gallery/goldens/gallery_light.png" alt="Galeria de componentes" width="300"> <img src="test/gallery/goldens/gallery_dark.png" alt="Galeria de componentes" width="300">
+<img src="doc/gallery_light.png" alt="Galeria de componentes" width="300"> <img src="doc/gallery_dark.png" alt="Galeria de componentes" width="300">
 
 ## Tema
 
@@ -70,7 +70,7 @@ Rode a partir da raiz do repositório:
 ./scripts/verify.sh --app-ui
 ```
 
-Os goldens são comparados com tolerância de 0,5%. Para regravá-los depois de uma mudança visual intencional, rode dentro de `packages/app_ui`:
+Os goldens pintam textos e ícones como blocos da sua cor, assim macOS e Linux os desenham igual, e são comparados com tolerância de 0,5%. A galeria acima é uma captura com as fontes reais. Para regravá-los depois de uma mudança visual intencional, rode dentro de `packages/app_ui`:
 
 ```sh
 fvm flutter test --update-goldens --tags golden

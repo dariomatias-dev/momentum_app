@@ -18,6 +18,7 @@ import 'package:momentum/src/features/settings/presentation/screens/settings_scr
 
 import '../helpers/app_data_overrides.dart';
 import '../helpers/fixed_clock.dart';
+import '../helpers/golden_image.dart';
 import '../helpers/pump_golden.dart';
 import '../helpers/sequential_id_generator.dart';
 
@@ -73,7 +74,7 @@ void main() {
     ('phone_landscape', Size(915, 412)),
   ]) {
     Future<void> matches(String screen) => expectLater(
-      find.byType(MaterialApp),
+      goldenImage(find.byType(MaterialApp)),
       matchesGoldenFile('goldens/large_${name}_$screen.png'),
     );
 

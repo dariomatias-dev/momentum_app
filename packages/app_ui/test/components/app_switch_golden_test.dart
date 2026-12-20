@@ -5,6 +5,7 @@ import 'package:app_ui/app_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../helpers/golden_image.dart';
 import '../helpers/pump_golden.dart';
 
 void main() {
@@ -38,7 +39,7 @@ void main() {
       );
 
       await expectLater(
-        find.byType(MaterialApp),
+        goldenImage(find.byType(MaterialApp)),
         matchesGoldenFile('goldens/app_switch_${brightness.name}.png'),
       );
     });

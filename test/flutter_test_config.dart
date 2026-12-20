@@ -4,8 +4,8 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// Loads the fonts every test renders with, so goldens show real glyphs
-/// instead of the placeholder boxes of the default test font.
+/// Loads the icon font for every test, which the comparison with the
+/// reference images draws; goldens paint text and icons as blocks anyway.
 ///
 /// The binding is initialized first because font loading reaches it, and a
 /// file with only plain `test()` calls never initializes it otherwise.

@@ -5,6 +5,7 @@ import 'package:app_ui/app_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../helpers/golden_image.dart';
 import '../../helpers/pump_golden.dart';
 
 class _Showcase extends StatefulWidget {
@@ -62,7 +63,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 180));
 
       await expectLater(
-        find.byType(MaterialApp),
+        goldenImage(find.byType(MaterialApp)),
         matchesGoldenFile('goldens/effects_${brightness.name}.png'),
       );
     });
