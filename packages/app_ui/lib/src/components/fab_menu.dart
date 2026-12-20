@@ -193,7 +193,6 @@ class _FabMenuEntryState extends State<_FabMenuEntry> {
   static const _stagger = 0.12;
   static const _span = 0.55;
 
-  // Scale an entry grows from.
   static const _enterScale = 0.6;
 
   late CurvedAnimation _animation = _curve();
@@ -297,7 +296,6 @@ class _FabToggle extends StatelessWidget {
   final String closeLabel;
   final VoidCallback onPressed;
 
-  // Turns the plus into a close icon.
   static const double _iconTurn = math.pi * 3 / 4;
 
   @override

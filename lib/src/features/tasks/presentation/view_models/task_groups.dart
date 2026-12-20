@@ -52,7 +52,7 @@ class TaskSection {
 /// How many finished tasks the list reaches back to.
 const doneListLimit = 150;
 
-/// [tasks] as the page lists them under [filter] on [today].
+/// [tasks] as the screen lists them under [filter] on [today].
 List<TaskSection> groupTasks(
   List<Task> tasks,
   TasksFilter filter,
@@ -128,7 +128,7 @@ int Function(Task, Task) _orderOf(TaskDueGroup group) => switch (group) {
   TaskDueGroup.noDate => _byPriority,
 };
 
-/// The sections of the tasks page.
+/// The sections of the tasks screen.
 @riverpod
 List<TaskSection> taskSections(Ref ref) => groupTasks(
   ref.watch(tasksViewModelProvider),

@@ -62,11 +62,9 @@ class SpringSpec {
 /// Spring tokens.
 ///
 /// *Spatial* springs may overshoot (position, size, shape); *effects* springs
-/// never do (color, opacity).
+/// never do (color, opacity). Spatial damping stays close to 1 for a calm feel:
+/// a hint of overshoot instead of a visible wobble.
 abstract final class MotionTokens {
-  // Tuned for a calm, premium feel: a hint of overshoot on spatial moves
-  // (damping 0.78–0.88) instead of a visible wobble.
-
   /// Small, quick moves: presses, toggles.
   static final SpringCurve spatialFast = SpringCurve(
     stiffness: 900,

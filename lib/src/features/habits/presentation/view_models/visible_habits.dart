@@ -17,7 +17,7 @@ List<Habit> filterHabits(
     if (filter.matches(habit, day)) habit,
 ];
 
-/// The habits the page lists.
+/// The habits the screen lists.
 @riverpod
 List<Habit> visibleHabits(Ref ref) => filterHabits(
   ref.watch(habitsViewModelProvider),

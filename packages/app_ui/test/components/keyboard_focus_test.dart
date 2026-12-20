@@ -9,7 +9,7 @@ Widget _app(Widget child) => MaterialApp(
 void _keyboard(WidgetTester tester, double height) =>
     tester.view.viewInsets = FakeViewPadding(bottom: height);
 
-/// A page that asks for focus the way an editor does.
+/// A screen that asks for focus the way an editor does.
 class _Editor extends StatefulWidget {
   const new(this.node);
 

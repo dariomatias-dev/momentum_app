@@ -58,7 +58,7 @@ class _KeyboardFocusGuardState extends State<KeyboardFocusGuard>
 
 /// Focuses [node] once the enclosing route has finished its entrance.
 ///
-/// Opening the keyboard while a sheet or page is still animating in makes
+/// Opening the keyboard while a sheet or screen is still animating in makes
 /// both compete for the same frames, and the entrance gets skipped.
 ///
 /// Call it after the first frame, such as from a post-frame callback in

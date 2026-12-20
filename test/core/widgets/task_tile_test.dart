@@ -32,7 +32,7 @@ Task _task(
   createdAt: _today,
 );
 
-/// The rows of every task, as a page shows them.
+/// The rows of every task, as a screen shows them.
 final _list = Scaffold(
   body: Consumer(
     builder: (context, ref, _) => ListView(

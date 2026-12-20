@@ -8,12 +8,12 @@ part of 'task_groups.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// The sections of the tasks page.
+/// The sections of the tasks screen.
 
 @ProviderFor(taskSections)
 final taskSectionsProvider = TaskSectionsProvider._();
 
-/// The sections of the tasks page.
+/// The sections of the tasks screen.
 
 final class TaskSectionsProvider
     extends
@@ -23,7 +23,7 @@ final class TaskSectionsProvider
           List<TaskSection>
         >
     with $Provider<List<TaskSection>> {
-  /// The sections of the tasks page.
+  /// The sections of the tasks screen.
   TaskSectionsProvider._()
     : super(
         from: null,

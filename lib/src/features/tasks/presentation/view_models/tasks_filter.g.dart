@@ -8,15 +8,15 @@ part of 'tasks_filter.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// The filter chosen on the tasks page.
+/// The filter chosen on the tasks screen.
 
 @ProviderFor(TasksFiltering)
 final tasksFilteringProvider = TasksFilteringProvider._();
 
-/// The filter chosen on the tasks page.
+/// The filter chosen on the tasks screen.
 final class TasksFilteringProvider
     extends $NotifierProvider<TasksFiltering, TasksFilter> {
-  /// The filter chosen on the tasks page.
+  /// The filter chosen on the tasks screen.
   TasksFilteringProvider._()
     : super(
         from: null,
@@ -46,7 +46,7 @@ final class TasksFilteringProvider
 
 String _$tasksFilteringHash() => r'1eb2fe69034475fdc43d8b517a4b90065d156a78';
 
-/// The filter chosen on the tasks page.
+/// The filter chosen on the tasks screen.
 
 abstract class _$TasksFiltering extends $Notifier<TasksFilter> {
   TasksFilter build();

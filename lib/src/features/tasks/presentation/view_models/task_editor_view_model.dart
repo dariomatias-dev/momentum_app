@@ -16,10 +16,8 @@ part 'task_editor_view_model.g.dart';
 @riverpod
 class TaskEditorViewModel extends _$TaskEditorViewModel {
   @override
-  TaskDraft build(Task? original) => original == null
-      // A new task starts due today.
-      ? TaskDraft(due: _today)
-      : TaskDraft.of(original);
+  TaskDraft build(Task? original) =>
+      original == null ? TaskDraft(due: _today) : TaskDraft.of(original);
 
   DateTime get _today => Dates.dayOf(ref.read(clockProvider)());
 

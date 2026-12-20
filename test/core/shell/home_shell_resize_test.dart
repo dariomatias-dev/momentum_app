@@ -67,7 +67,7 @@ void main() {
   testWidgets('the rail changes tab and starts a task or a habit', (
     tester,
   ) async {
-    // The empty habits page never stops moving.
+    // The empty habits screen never stops moving.
     Future<void> frames(WidgetTester tester) async {
       await tester.pump();
       await tester.pump(const Duration(seconds: 1));

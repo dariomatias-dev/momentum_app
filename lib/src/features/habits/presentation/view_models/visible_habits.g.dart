@@ -8,17 +8,17 @@ part of 'visible_habits.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// The habits the page lists.
+/// The habits the screen lists.
 
 @ProviderFor(visibleHabits)
 final visibleHabitsProvider = VisibleHabitsProvider._();
 
-/// The habits the page lists.
+/// The habits the screen lists.
 
 final class VisibleHabitsProvider
     extends $FunctionalProvider<List<Habit>, List<Habit>, List<Habit>>
     with $Provider<List<Habit>> {
-  /// The habits the page lists.
+  /// The habits the screen lists.
   VisibleHabitsProvider._()
     : super(
         from: null,

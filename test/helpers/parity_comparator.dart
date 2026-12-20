@@ -1,4 +1,4 @@
-// This file has an identical copy in packages/app_ui/test/helpers/, since the
+// Kept identical in test/helpers/ of the app and of packages/app_ui, since the
 // package cannot import the app's tests. scripts/verify.sh fails when the two
 // drift apart.
 

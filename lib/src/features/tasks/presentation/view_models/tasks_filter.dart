@@ -50,7 +50,7 @@ abstract class TasksFilter with _$TasksFilter {
   }
 }
 
-/// The filter chosen on the tasks page.
+/// The filter chosen on the tasks screen.
 @Riverpod(keepAlive: true)
 class TasksFiltering extends _$TasksFiltering {
   @override

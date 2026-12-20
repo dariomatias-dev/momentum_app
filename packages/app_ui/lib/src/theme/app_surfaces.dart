@@ -6,7 +6,7 @@ extension AppSurfaces on ColorScheme {
   /// Whether this is a light scheme.
   bool get isLight => brightness == Brightness.light;
 
-  /// Page background.
+  /// Screen background.
   Color get canvas => isLight ? surfaceContainerLow : surface;
 
   /// Primary content containers: cards, list groups, sheets.

@@ -8,15 +8,15 @@ part of 'habits_filter.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// The filter chosen on the habits page.
+/// The filter chosen on the habits screen.
 
 @ProviderFor(HabitsFiltering)
 final habitsFilteringProvider = HabitsFilteringProvider._();
 
-/// The filter chosen on the habits page.
+/// The filter chosen on the habits screen.
 final class HabitsFilteringProvider
     extends $NotifierProvider<HabitsFiltering, HabitsFilter> {
-  /// The filter chosen on the habits page.
+  /// The filter chosen on the habits screen.
   HabitsFilteringProvider._()
     : super(
         from: null,
@@ -46,7 +46,7 @@ final class HabitsFilteringProvider
 
 String _$habitsFilteringHash() => r'2eb4557e5c539acb65da45105072e7eb6ee29adb';
 
-/// The filter chosen on the habits page.
+/// The filter chosen on the habits screen.
 
 abstract class _$HabitsFiltering extends $Notifier<HabitsFilter> {
   HabitsFilter build();

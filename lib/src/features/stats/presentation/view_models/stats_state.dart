@@ -8,7 +8,7 @@ import 'package:momentum/src/features/tasks/domain/entities/task_category.dart';
 
 part 'stats_state.freezed.dart';
 
-/// Everything the statistics page shows, derived in one pass.
+/// Everything the statistics screen shows, derived in one pass.
 @freezed
 abstract class StatsState with _$StatsState {
   /// The numbers of a day.

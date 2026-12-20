@@ -285,11 +285,11 @@ abstract final class AppTheme {
           EdgeInsets.symmetric(horizontal: AppSpacing.smMd),
         ),
       ),
-      // Opt into the 2024+ Material 3 indicator and slider visuals, with gaps
-      // and stop dots.
+      // The 2024 Material 3 visuals, with gaps and stop dots. The flag is
+      // deprecated only because it is transitional.
       // ignore: deprecated_member_use
       progressIndicatorTheme: const ProgressIndicatorThemeData(year2023: false),
-      // Same opt-in for sliders; deprecated only because it is transitional.
+      // The same opt-in, for sliders.
       // ignore: deprecated_member_use
       sliderTheme: const SliderThemeData(year2023: false),
       switchTheme: SwitchThemeData(

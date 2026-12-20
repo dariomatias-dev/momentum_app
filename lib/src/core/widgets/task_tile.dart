@@ -61,7 +61,7 @@ class _TaskTileState extends ConsumerState<TaskTile> {
 
   @override
   void dispose() {
-    // A tap is never lost. Saved after this frame: the tree is being built.
+    // A tap is never lost. Saved in a microtask: the tree is being built.
     if (_commit?.isActive ?? false) {
       _commit!.cancel();
       final (tasks, id) = (_tasks, _task.id);

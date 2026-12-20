@@ -2,7 +2,7 @@ import 'package:app_ui/src/tokens/app_breakpoints.dart';
 import 'package:app_ui/src/tokens/app_spacing.dart';
 import 'package:flutter/widgets.dart';
 
-/// Two slivers side by side that scroll as one, with the margins of a page
+/// Two slivers side by side that scroll as one, with the margins of a screen
 /// around them and a gutter between.
 class TwoPaneSliver extends StatelessWidget {
   /// Puts [start] beside [end].

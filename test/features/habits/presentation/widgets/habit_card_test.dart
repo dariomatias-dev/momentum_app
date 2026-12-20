@@ -29,7 +29,7 @@ Habit _habit({
   completions: completions,
 );
 
-// Follows the habit, as the page that lists the cards does.
+// Follows the habit, as the screen that lists the cards does.
 class _Host extends ConsumerWidget {
   const new(this.onOpen);
 

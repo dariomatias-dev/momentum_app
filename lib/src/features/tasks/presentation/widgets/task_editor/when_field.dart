@@ -55,7 +55,6 @@ class WhenField extends ConsumerWidget {
   /// Told whether to be reminded.
   final ValueChanged<bool> onRemindChanged;
 
-  // How far the calendar reaches.
   static const _daysBack = 365;
   static const int _daysAhead = 365 * 3;
 

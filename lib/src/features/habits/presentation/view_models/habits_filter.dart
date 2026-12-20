@@ -49,7 +49,7 @@ abstract class HabitsFilter with _$HabitsFilter {
   }
 }
 
-/// The filter chosen on the habits page.
+/// The filter chosen on the habits screen.
 @Riverpod(keepAlive: true)
 class HabitsFiltering extends _$HabitsFiltering {
   @override

@@ -2,7 +2,7 @@ import 'package:app_ui/app_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:momentum/src/core/presentation/l10n_extensions.dart';
 
-/// What the page says when there is no habit to list.
+/// What the screen says when there is no habit to list.
 class HabitsEmptyState extends StatelessWidget {
   /// Nothing created yet.
   const new({required VoidCallback this.onNewHabit, super.key});

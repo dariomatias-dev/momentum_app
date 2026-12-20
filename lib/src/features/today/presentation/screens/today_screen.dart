@@ -15,7 +15,7 @@ import 'package:momentum/src/features/today/presentation/widgets/today_screen/we
 import 'package:momentum/src/features/today/presentation/widgets/today_screen/welcome_card.dart';
 
 /// The day: its progress, what was planned and what the app suggests. Wide
-/// pages put the overview beside the tasks.
+/// windows put the overview beside the tasks.
 class TodayScreen extends ConsumerWidget {
   /// The Today tab.
   const new({

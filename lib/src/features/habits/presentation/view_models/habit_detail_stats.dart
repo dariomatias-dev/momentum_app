@@ -12,7 +12,7 @@ part 'habit_detail_stats.g.dart';
 
 const int _weekdayWindow = 8 * DateTime.daysPerWeek;
 
-/// What the detail page derives from one habit.
+/// What the detail screen derives from one habit.
 @freezed
 abstract class HabitDetailStats with _$HabitDetailStats {
   /// The numbers of a day.

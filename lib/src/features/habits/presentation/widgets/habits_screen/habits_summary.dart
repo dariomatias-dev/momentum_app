@@ -8,7 +8,7 @@ import 'package:momentum/src/features/habits/presentation/view_models/habits_ove
 /// How many of today's habits are done. Tapping it narrows the list to what
 /// is left, and back.
 class HabitsSummary extends ConsumerWidget {
-  /// The headline of the page.
+  /// The headline of the screen.
   const new({super.key});
 
   static const _trackOpacity = 0.2;

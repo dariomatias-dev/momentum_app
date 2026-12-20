@@ -14,7 +14,7 @@ import 'package:momentum/src/features/habits/presentation/widgets/habit_detail_s
 import 'package:momentum/src/features/habits/presentation/widgets/habit_detail_screen/weekday_section.dart';
 import 'package:momentum/src/features/habits/presentation/widgets/habit_editor/habit_editor_sheet.dart';
 
-/// One habit, the whole page in its own palette.
+/// One habit, the whole screen in its own palette.
 class HabitDetailScreen extends ConsumerWidget {
   /// The habit with [habitId].
   const new({required this.habitId, super.key});

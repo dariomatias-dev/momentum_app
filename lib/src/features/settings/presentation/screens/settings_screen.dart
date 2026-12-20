@@ -12,7 +12,7 @@ import 'package:momentum/src/features/settings/presentation/widgets/settings_scr
 
 /// The preferences and the data of the app.
 class SettingsScreen extends ConsumerWidget {
-  /// The settings page.
+  /// The settings screen.
   const new({super.key});
 
   @override

@@ -8,7 +8,7 @@ import 'package:momentum/src/features/habits/domain/entities/habit.dart';
 import 'package:momentum/src/features/habits/presentation/view_models/habit_detail_stats.dart';
 import 'package:momentum/src/features/habits/presentation/widgets/habit_glyph.dart';
 
-/// Avatar, schedule and the current streak, the first thing on the page.
+/// Avatar, schedule and the current streak, the first thing on the screen.
 class StreakSection extends ConsumerWidget {
   /// The card of [habit].
   const new({required this.habit, required this.stats, super.key});
