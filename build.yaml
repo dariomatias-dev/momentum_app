@@ -1,11 +1,6 @@
 targets:
   $default:
     builders:
-      drift_dev:
-        options:
-          # Stores dates as Unix timestamps, keeping ordering and range
-          # queries cheap.
-          store_date_time_values_as_text: false
       json_serializable:
         options:
           # Nested models serialize through their own toJson.
