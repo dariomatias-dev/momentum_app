@@ -10,6 +10,7 @@ import 'package:momentum/src/core/services/app_info/app_info_providers.dart';
 import 'package:momentum/src/core/services/device_file/device_file_providers.dart';
 import 'package:momentum/src/features/settings/presentation/screens/settings_screen.dart';
 import 'package:momentum/src/features/settings/presentation/widgets/settings_screen/notifications_section.dart';
+import 'package:momentum/src/features/settings/presentation/widgets/settings_screen/theme_section.dart';
 import 'package:momentum/src/features/tasks/domain/entities/task.dart';
 
 import '../../../../helpers/app_data_overrides.dart';
@@ -106,5 +107,25 @@ void main() {
     );
 
     expect(find.byType(NotificationsSection), findsNothing);
+  });
+
+  testWidgets('a wide window puts the data beside the appearance', (
+    tester,
+  ) async {
+    useWindow(tester, const Size(1200, 900));
+    await pumpWithData(
+      tester,
+      const SettingsScreen(),
+      overrides: [
+        ...appDataOverrides(),
+        appVersionProvider.overrideWith((ref) async => '1.0.0'),
+        remindersSupportedProvider.overrideWithValue(true),
+      ],
+    );
+
+    final theme = tester.getRect(find.byType(ThemeSection));
+    final reminders = tester.getRect(find.byType(NotificationsSection));
+    expect(reminders.left, greaterThan(theme.right));
+    expect(reminders.top, theme.top);
   });
 }

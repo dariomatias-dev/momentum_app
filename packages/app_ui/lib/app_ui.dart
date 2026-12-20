@@ -44,6 +44,7 @@ export 'src/components/sheet_spacing.dart';
 export 'src/components/status_pill.dart';
 export 'src/components/swatch_button.dart';
 export 'src/components/switch_tile.dart';
+export 'src/components/two_pane_sliver.dart';
 export 'src/components/wavy_circular_progress.dart';
 export 'src/components/wavy_linear_progress.dart';
 export 'src/feedback/confirm_dialog.dart';

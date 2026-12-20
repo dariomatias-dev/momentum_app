@@ -56,7 +56,7 @@ Nunca escreva um literal onde existe um token.
 | --- | --- |
 | Ações | `ShapeButton`, `ConnectedButtonGroup`, `FabMenu`, `OverflowMenuButton`, `EditorActions` |
 | Seleção e entrada | `AppSwitch`, `SwitchTile`, `ShapeCheck`, `SwatchButton`, `ChipAvatar`, `PickerTile` |
-| Layout | `SegmentedGroup`, `SectionHeader`, `EmptyState`, `HeroSurface`, `ReorderSheet`, `ReadableWidth`, `sheetBottomGap` |
+| Layout | `SegmentedGroup`, `SectionHeader`, `EmptyState`, `HeroSurface`, `ReorderSheet`, `ReadableWidth`, `TwoPaneSliver`, `sheetBottomGap` |
 | Progresso e gráficos | `WavyCircularProgress`, `WavyLinearProgress`, `SpringBarChart`, `StackedBar`, `CalendarHeatmap`, `StatusPill`, `IconLabel` |
 | Formas | `AppLogo`, `AnimatedShape`, `ShapeBlob`, `ShapeIcon`, `SpinningShape`, `MorphingLoadingIndicator` |
 | Efeitos | `BurstOnActivate`, `ShapeConfetti`, `StrikeText`, `PopIn`, `RollingText` |

@@ -17,6 +17,16 @@ class SectionHeader extends StatelessWidget {
     ),
   });
 
+  /// Variant for the top of a pane, with no gap above, so that it starts level
+  /// with what is beside it.
+  const new top(this.title, {super.key, this.trailing, this.color})
+    : padding = const EdgeInsets.fromLTRB(
+        AppSpacing.xs,
+        AppSpacing.xs,
+        AppSpacing.xs,
+        AppSpacing.smMd,
+      );
+
   /// Tighter variant for sections inside sheets and editors.
   const new compact(this.title, {super.key, this.trailing, this.color})
     : padding = const EdgeInsets.fromLTRB(

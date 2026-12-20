@@ -201,4 +201,19 @@ void main() {
     expect(stored(container).completions, {Dates.key(_yesterday)});
     await settleToast(tester);
   });
+
+  testWidgets('a wide window puts the history beside the summary', (
+    tester,
+  ) async {
+    await pump(tester, _habit());
+    tester.view.physicalSize = const Size(1200, 800);
+    await frames(tester);
+
+    final calendar = tester.getRect(find.byType(CalendarHeatmap));
+    expect(
+      calendar.left,
+      greaterThan(tester.getTopRight(find.text('Record in days')).dx),
+    );
+    expect(calendar.bottom, lessThan(800));
+  });
 }

@@ -153,4 +153,24 @@ void main() {
     expect(second.dy, first.dy);
     expect(second.dx, greaterThan(first.dx));
   });
+
+  testWidgets('unfolding the device keeps the search', (tester) async {
+    useWindow(tester);
+    await pump(tester, [_habit('Read'), _habit('Run')]);
+    await tester.enterText(find.byType(SearchBar), 'Rea');
+    await frames(tester);
+
+    tester.view.physicalSize = const Size(852, 883);
+    await frames(tester);
+
+    expect(
+      tester.widget<EditableText>(find.byType(EditableText)).controller.text,
+      'Rea',
+    );
+    expect(find.byType(HabitCard), findsOneWidget);
+    expect(
+      tester.getTopLeft(find.byType(SearchBar)).dx,
+      greaterThan(tester.getTopRight(find.byType(HabitsSummary)).dx),
+    );
+  });
 }

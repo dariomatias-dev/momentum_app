@@ -58,7 +58,7 @@ class TodayScreen extends ConsumerWidget {
             (day.isEmpty, day.planCandidates.isNotEmpty, day.summary != null),
       ),
     );
-    final wide = MediaQuery.sizeOf(context).width >= AppBreakpoints.twoColumns;
+    final wide = TwoPaneSliver.fits(context);
 
     Widget card(Widget child) => SliverPadding(
       padding: _cardPadding,
@@ -79,6 +79,7 @@ class TodayScreen extends ConsumerWidget {
         child: TodayTasksSection(
           taskBuilder: taskBuilder,
           onNewTask: onNewTask,
+          beside: wide,
         ),
       ),
     ];

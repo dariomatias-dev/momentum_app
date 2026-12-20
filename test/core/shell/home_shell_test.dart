@@ -112,22 +112,18 @@ void main() {
     expect(find.text('habits'), findsOneWidget);
   });
 
-  testWidgets('keeps the task list at reading width', (tester) async {
+  testWidgets('every tab is limited to the same width', (tester) async {
     await pump(tester);
-    expect(
-      tester.widget<ReadableWidth>(find.byType(ReadableWidth)).maxWidth,
-      AppBreakpoints.page,
-    );
 
-    await select(tester, HomeDestination.tasks);
-
-    expect(
-      tester
-          .widgetList<ReadableWidth>(find.byType(ReadableWidth))
-          .last
-          .maxWidth,
-      AppBreakpoints.readable,
-    );
+    for (final destination in HomeDestination.values) {
+      await select(tester, destination);
+      expect(
+        tester
+            .widgetList<ReadableWidth>(find.byType(ReadableWidth))
+            .map((limit) => limit.maxWidth),
+        everyElement(AppBreakpoints.page),
+      );
+    }
   });
 
   bool fabShown(WidgetTester tester) =>

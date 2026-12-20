@@ -72,20 +72,32 @@ class HabitsScreen extends ConsumerWidget {
             child: HabitsEmptyState(onNewHabit: onNewHabit),
           )
         else ...[
-          const SliverPadding(
-            padding: _sides,
-            sliver: SliverToBoxAdapter(child: HabitsSummary()),
-          ),
-          const SliverPadding(
-            padding: EdgeInsets.fromLTRB(
-              AppSpacing.md,
-              AppSpacing.md,
-              AppSpacing.md,
-              0,
+          if (TwoPaneSliver.fits(context))
+            const TwoPaneSliver(
+              start: SliverToBoxAdapter(child: HabitsSummary()),
+              end: SliverToBoxAdapter(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [HabitsSearchBar(), HabitsFilterBar(margin: 0)],
+                ),
+              ),
+            )
+          else ...[
+            const SliverPadding(
+              padding: _sides,
+              sliver: SliverToBoxAdapter(child: HabitsSummary()),
             ),
-            sliver: SliverToBoxAdapter(child: HabitsSearchBar()),
-          ),
-          const SliverToBoxAdapter(child: HabitsFilterBar()),
+            const SliverPadding(
+              padding: EdgeInsets.fromLTRB(
+                AppSpacing.md,
+                AppSpacing.md,
+                AppSpacing.md,
+                0,
+              ),
+              sliver: SliverToBoxAdapter(child: HabitsSearchBar()),
+            ),
+            const SliverToBoxAdapter(child: HabitsFilterBar()),
+          ],
           SliverPadding(
             padding: _sides,
             sliver: SliverToBoxAdapter(

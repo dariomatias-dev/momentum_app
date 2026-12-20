@@ -12,13 +12,21 @@ import 'package:momentum/src/features/today/presentation/widgets/today_screen/to
 /// folded away.
 class TodayTasksSection extends ConsumerStatefulWidget {
   /// Shows each task with [taskBuilder].
-  const new({required this.taskBuilder, required this.onNewTask, super.key});
+  const new({
+    required this.taskBuilder,
+    required this.onNewTask,
+    super.key,
+    this.beside = false,
+  });
 
   /// Builds the row of a task.
   final Widget Function(Task task) taskBuilder;
 
   /// Starts a new task.
   final VoidCallback onNewTask;
+
+  /// Whether it starts a pane of its own, beside the overview.
+  final bool beside;
 
   @override
   ConsumerState<TodayTasksSection> createState() => _TodayTasksSectionState();
@@ -62,13 +70,14 @@ class _TodayTasksSectionState extends ConsumerState<TodayTasksSection> {
     );
     final l10n = context.l10n;
     final spec = Motion.spatial(context);
+    final header = widget.beside ? SectionHeader.top : SectionHeader.new;
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          SectionHeader(
+          header(
             open.isEmpty
                 ? l10n.todayTasksTitle
                 : l10n.todayTasksCountTitle(open.length),

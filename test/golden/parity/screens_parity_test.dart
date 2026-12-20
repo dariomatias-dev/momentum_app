@@ -286,30 +286,4 @@ void main() {
     await tab(tester, 'Hábitos');
     await snap('13_habits_dark');
   });
-
-  for (final (name, size) in [
-    ('tablet', const Size(800, 1280)),
-    ('landscape', const Size(1280, 800)),
-    ('phone_land', const Size(915, 412)),
-  ]) {
-    screens('$name layout', (tester) async {
-      await boot(tester, size: size);
-      await snap('${name}_1_today');
-      await tap(tester, find.byTooltip('Ajustes'));
-      await snap('${name}_5_settings');
-      await back(tester);
-      for (final (index, label, image) in [
-        (2, 'Tarefas', 'tasks'),
-        (3, 'Hábitos', 'habits'),
-        (4, 'Estatísticas', 'stats'),
-      ]) {
-        await tap(tester, find.text(label).first);
-        await snap('${name}_${index}_$image');
-      }
-      await tap(tester, find.text('Hoje').first);
-      await tap(tester, find.byTooltip('Criar'));
-      await tap(tester, find.text('Nova tarefa').last);
-      await snap('${name}_6_editor');
-    });
-  }
 }

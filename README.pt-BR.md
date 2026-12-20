@@ -131,7 +131,7 @@ fvm flutter run -d macos      # macOS
 
 ## Testes
 
-827 testes de unidade, de widget e golden: 555 no app e 272 no design system, além dos fluxos em um aparelho. A verificação de qualidade falha abaixo destes mínimos de cobertura:
+847 testes de unidade, de widget e golden: 573 no app e 274 no design system, além dos fluxos em um aparelho. A verificação de qualidade falha abaixo destes mínimos de cobertura:
 
 | Escopo | Mínimo |
 | --- | --- |

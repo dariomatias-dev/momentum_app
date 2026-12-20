@@ -24,7 +24,7 @@ class TodayHabitsSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final habits = ref.watch(todayStateProvider.select((day) => day.habits));
     if (habits.isEmpty) return const SizedBox.shrink();
-    final wrap = MediaQuery.sizeOf(context).width >= AppBreakpoints.twoColumns;
+    final wrap = TwoPaneSliver.fits(context);
     const sides = EdgeInsets.symmetric(horizontal: AppSpacing.md);
 
     Widget card(int index) => Entrance(

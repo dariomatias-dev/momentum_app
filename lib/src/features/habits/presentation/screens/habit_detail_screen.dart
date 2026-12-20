@@ -22,6 +22,9 @@ class HabitDetailScreen extends ConsumerWidget {
   /// Which habit is shown.
   final String habitId;
 
+  static const _summaryFlex = 5;
+  static const _historyFlex = 6;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final habit = ref.watch(
@@ -35,6 +38,21 @@ class HabitDetailScreen extends ConsumerWidget {
     final base = Theme.of(context).colorScheme;
     final l10n = context.l10n;
     const gap = SizedBox(height: AppSpacing.smMd);
+    final wide = TwoPaneSliver.fits(context);
+    final historyHeader = wide ? SectionHeader.top : SectionHeader.new;
+    final summary = [
+      StreakSection(habit: habit, stats: stats),
+      gap,
+      DetailActions(habit: habit, stats: stats),
+      gap,
+      StatsRow(stats: stats),
+    ];
+    final history = [
+      historyHeader(l10n.habitHistoryTitle),
+      HistoryCalendar(habit: habit, stats: stats),
+      SectionHeader(l10n.habitWeekdayTitle),
+      WeekdaySection(stats: stats),
+    ];
 
     return Theme(
       data: AppTheme.accented(base, HabitColors.of(habit.hue, base.brightness)),
@@ -42,6 +60,7 @@ class HabitDetailScreen extends ConsumerWidget {
         builder: (context) => Scaffold(
           backgroundColor: Theme.of(context).colorScheme.canvas,
           body: ReadableWidth(
+            maxWidth: wide ? AppBreakpoints.page : AppBreakpoints.readable,
             child: CustomScrollView(
               slivers: [
                 SliverAppBar.medium(
@@ -70,24 +89,20 @@ class HabitDetailScreen extends ConsumerWidget {
                     const SizedBox(width: AppSpacing.xs),
                   ],
                 ),
-                SliverPadding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpacing.md,
+                if (wide)
+                  TwoPaneSliver(
+                    startFlex: _summaryFlex,
+                    endFlex: _historyFlex,
+                    start: SliverList.list(children: summary),
+                    end: SliverList.list(children: history),
+                  )
+                else
+                  SliverPadding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.md,
+                    ),
+                    sliver: SliverList.list(children: [...summary, ...history]),
                   ),
-                  sliver: SliverList.list(
-                    children: [
-                      StreakSection(habit: habit, stats: stats),
-                      gap,
-                      DetailActions(habit: habit, stats: stats),
-                      gap,
-                      StatsRow(stats: stats),
-                      SectionHeader(l10n.habitHistoryTitle),
-                      HistoryCalendar(habit: habit, stats: stats),
-                      SectionHeader(l10n.habitWeekdayTitle),
-                      WeekdaySection(stats: stats),
-                    ],
-                  ),
-                ),
                 const BottomClearance(fab: false),
               ],
             ),

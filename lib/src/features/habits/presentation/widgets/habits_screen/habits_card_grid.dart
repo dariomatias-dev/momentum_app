@@ -22,7 +22,7 @@ class HabitsCardGrid extends StatelessWidget {
   /// Shows the details of the habit with this id.
   final ValueChanged<String> onOpenHabit;
 
-  static const _columnWidth = 400;
+  static const _columnWidth = 330;
   static const _maxColumns = 3;
 
   @override

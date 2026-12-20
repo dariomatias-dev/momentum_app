@@ -16,27 +16,37 @@ class SettingsScreen extends ConsumerWidget {
   const new({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => Scaffold(
-    body: ReadableWidth(
-      child: CustomScrollView(
-        slivers: [
-          SliverAppBar.large(title: Text(context.l10n.shellSettings)),
-          SliverPadding(
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-            sliver: SliverList.list(
-              children: [
-                const ThemeSection(),
-                const MotionSection(),
-                if (ref.watch(remindersSupportedProvider))
-                  const NotificationsSection(),
-                const DataSection(),
-                const SettingsFooter(),
-              ],
-            ),
-          ),
-          const BottomClearance(fab: false),
-        ],
+  Widget build(BuildContext context, WidgetRef ref) {
+    final wide = TwoPaneSliver.fits(context);
+    const appearance = [ThemeSection(), MotionSection()];
+    final data = [
+      if (ref.watch(remindersSupportedProvider)) const NotificationsSection(),
+      const DataSection(),
+    ];
+
+    return Scaffold(
+      body: ReadableWidth(
+        maxWidth: wide ? AppBreakpoints.page : AppBreakpoints.readable,
+        child: CustomScrollView(
+          slivers: [
+            SliverAppBar.large(title: Text(context.l10n.shellSettings)),
+            if (wide) ...[
+              TwoPaneSliver(
+                start: SliverList.list(children: appearance),
+                end: SliverList.list(children: data),
+              ),
+              const SliverToBoxAdapter(child: SettingsFooter()),
+            ] else
+              SliverPadding(
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+                sliver: SliverList.list(
+                  children: [...appearance, ...data, const SettingsFooter()],
+                ),
+              ),
+            const BottomClearance(fab: false),
+          ],
+        ),
       ),
-    ),
-  );
+    );
+  }
 }

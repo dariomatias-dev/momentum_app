@@ -151,12 +151,6 @@ class _HomeShellState extends ConsumerState<HomeShell> {
     }
   }
 
-  // Lists of one column stay at reading width; the others may grow further.
-  static double _maxWidth(HomeDestination destination) =>
-      destination == HomeDestination.tasks
-      ? AppBreakpoints.readable
-      : AppBreakpoints.page;
-
   @override
   Widget build(BuildContext context) {
     ref.listen(homeTabProvider, (_, next) => _show(next.index));
@@ -181,7 +175,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
           for (final destination in HomeDestination.values)
             PageKeepAlive(
               child: ReadableWidth(
-                maxWidth: _maxWidth(destination),
+                maxWidth: AppBreakpoints.page,
                 child: _screens[destination.index],
               ),
             ),

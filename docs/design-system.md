@@ -30,6 +30,10 @@ The font is Roboto Flex, a variable font shipped in `packages/app_ui/assets/font
 
 No screen sets a loose value. Spacing, radius, size, duration, curve, elevation and breakpoint come from `packages/app_ui/lib/src/tokens/`. A value used by one widget only, with no token, is a named constant of that widget.
 
+## Large windows
+
+From 840 pixels, where an open foldable fits, every screen puts its content in two panes, usually with `TwoPaneSliver`: the overview beside the list, or the filters beside what they narrow. Below that there is one column.
+
 ## Shapes
 
 `packages/app_ui/lib/src/shapes/m_shape.dart` defines the polar shapes. Any two of them can morph into each other.

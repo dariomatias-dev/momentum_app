@@ -30,6 +30,10 @@ La fuente es Roboto Flex, una fuente variable incluida en `packages/app_ui/asset
 
 Ninguna pantalla define un valor suelto. Espacio, radio, tamaño, duración, curva, elevación y punto de corte vienen de `packages/app_ui/lib/src/tokens/`. Un valor usado por un solo widget, sin token, es una constante con nombre de ese widget.
 
+## Ventanas grandes
+
+Desde 840 píxeles, donde cabe un plegable abierto, cada pantalla reparte su contenido en dos paneles, normalmente con `TwoPaneSliver`: el resumen junto a la lista, o los filtros junto a lo que filtran. Por debajo hay una sola columna.
+
 ## Formas
 
 `packages/app_ui/lib/src/shapes/m_shape.dart` define las formas polares. Cualesquiera dos pueden transformarse una en otra.

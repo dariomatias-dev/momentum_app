@@ -31,8 +31,9 @@ abstract final class AppBreakpoints {
   /// Comfortable reading width for a single column of content.
   static const readable = 720.0;
 
-  /// Width at which a page splits its content into two columns.
-  static const twoColumns = 880.0;
+  /// Width at which a page splits its content into two columns, which takes in
+  /// open foldables.
+  static const double twoColumns = expanded;
 
   /// Widest a multi-column page grows before centering.
   static const page = 1200.0;

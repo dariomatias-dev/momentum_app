@@ -7,14 +7,10 @@ import 'package:momentum/src/features/habits/presentation/view_models/habits_fil
 /// The status filters, in one scrolling row.
 class HabitsFilterBar extends ConsumerWidget {
   /// The filter chips.
-  const new({super.key});
+  const new({super.key, this.margin = AppSpacing.md});
 
-  static const _padding = EdgeInsets.fromLTRB(
-    AppSpacing.md,
-    AppSpacing.smMd,
-    AppSpacing.md,
-    0,
-  );
+  /// Space on both sides, which the chips scroll through.
+  final double margin;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -23,7 +19,7 @@ class HabitsFilterBar extends ConsumerWidget {
 
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
-      padding: _padding,
+      padding: EdgeInsets.fromLTRB(margin, AppSpacing.smMd, margin, 0),
       child: Row(
         spacing: AppSpacing.sm,
         children: [

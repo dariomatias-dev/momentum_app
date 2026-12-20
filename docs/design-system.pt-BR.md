@@ -30,6 +30,10 @@ A fonte é a Roboto Flex, variável, incluída em `packages/app_ui/assets/fonts/
 
 Nenhuma tela define um valor solto. Espaçamento, raio, tamanho, duração, curva, elevação e ponto de quebra vêm de `packages/app_ui/lib/src/tokens/`. Um valor usado por um só widget, sem token, é uma constante nomeada desse widget.
 
+## Janelas grandes
+
+A partir de 840 pixels, onde cabe um dobrável aberto, cada tela divide o conteúdo em dois painéis, em geral com `TwoPaneSliver`: o resumo ao lado da lista, ou os filtros ao lado do que filtram. Abaixo disso há uma coluna só.
+
 ## Formas
 
 `packages/app_ui/lib/src/shapes/m_shape.dart` define as formas polares. Quaisquer duas podem se transformar uma na outra.

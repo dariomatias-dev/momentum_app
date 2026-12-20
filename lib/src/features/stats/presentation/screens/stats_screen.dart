@@ -86,9 +86,11 @@ class StatsScreen extends ConsumerWidget {
         ),
       ),
     ];
+    final wide = TwoPaneSliver.fits(context);
+    final firstHeader = wide ? SectionHeader.top : SectionHeader.new;
     final reached = stats.achievements.where((item) => item.unlocked).length;
     final breakdown = <Widget>[
-      SectionHeader(l10n.statsAchievements(reached, stats.achievements.length)),
+      firstHeader(l10n.statsAchievements(reached, stats.achievements.length)),
       entry(achievementsBuilder(stats.achievements)),
       SectionHeader(l10n.statsCategoriesTitle),
       entry(CategoriesCard(categories: stats.categories)),
@@ -102,42 +104,21 @@ class StatsScreen extends ConsumerWidget {
         ),
       ],
     ];
-    final wide = MediaQuery.sizeOf(context).width >= AppBreakpoints.twoColumns;
-
-    Widget column(List<Widget> children, EdgeInsets padding) => SliverPadding(
-      padding: padding,
-      sliver: SliverList.list(children: children),
-    );
 
     return CustomScrollView(
       key: const PageStorageKey('stats'),
       slivers: [
         PageAppBar(title: l10n.shellStatsTab),
         if (wide)
-          SliverCrossAxisGroup(
-            slivers: [
-              SliverCrossAxisExpanded(
-                flex: 1,
-                sliver: column(
-                  overview,
-                  const EdgeInsets.fromLTRB(AppSpacing.md, 0, AppSpacing.sm, 0),
-                ),
-              ),
-              SliverCrossAxisExpanded(
-                flex: 1,
-                sliver: column(
-                  // Lines the first title up with the card beside it.
-                  [const SizedBox(height: AppSpacing.xs), ...breakdown],
-                  const EdgeInsets.fromLTRB(AppSpacing.sm, 0, AppSpacing.md, 0),
-                ),
-              ),
-            ],
+          TwoPaneSliver(
+            start: SliverList.list(children: overview),
+            end: SliverList.list(children: breakdown),
           )
         else
-          column([
-            ...overview,
-            ...breakdown,
-          ], const EdgeInsets.symmetric(horizontal: AppSpacing.md)),
+          SliverPadding(
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+            sliver: SliverList.list(children: [...overview, ...breakdown]),
+          ),
         const BottomClearance(fab: false),
       ],
     );

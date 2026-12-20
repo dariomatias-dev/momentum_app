@@ -122,7 +122,7 @@ void main() {
       expect(AppBreakpoints.medium, 600);
       expect(AppBreakpoints.expanded, 840);
       expect(AppBreakpoints.readable, 720);
-      expect(AppBreakpoints.twoColumns, 880);
+      expect(AppBreakpoints.twoColumns, 840);
       expect(AppBreakpoints.page, 1200);
     });
 

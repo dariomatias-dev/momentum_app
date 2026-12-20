@@ -6,6 +6,7 @@ import 'package:momentum/src/core/widgets/task_tile.dart';
 import 'package:momentum/src/features/tasks/domain/entities/task.dart';
 import 'package:momentum/src/features/tasks/domain/entities/task_category.dart';
 import 'package:momentum/src/features/tasks/presentation/screens/tasks_screen.dart';
+import 'package:momentum/src/features/tasks/presentation/widgets/tasks_screen/tasks_empty_state.dart';
 
 import '../../../../helpers/app_data_overrides.dart';
 import '../../../../helpers/fixed_clock.dart';
@@ -116,5 +117,67 @@ void main() {
     await tap(tester, chip('Done'));
 
     expect(find.text('No achievements yet'), findsOneWidget);
+  });
+
+  group('on a wide window', () {
+    Future<void> pumpWide(WidgetTester tester, Size size) async {
+      await pump(tester, [
+        for (var day = 0; day < 12; day++) _task('task $day', due: day),
+      ]);
+      tester.view.physicalSize = size;
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+    }
+
+    testWidgets('the filters stay beside the list as it scrolls', (
+      tester,
+    ) async {
+      await pumpWide(tester, const Size(1200, 700));
+      final search = find.byType(SearchBar);
+      final resting = tester.getRect(search);
+      expect(
+        resting.right,
+        lessThan(tester.getTopLeft(find.byType(TaskTile).first).dx),
+      );
+
+      for (final distance in [-40.0, -300.0, -5000.0]) {
+        await tester.drag(
+          find.byType(TaskTile).hitTestable().first,
+          Offset(0, distance),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.getRect(search), resting);
+      }
+      expect(find.text('task 11'), findsOneWidget);
+
+      await tester.tap(chip('Done'));
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.byType(TaskTile), findsNothing);
+      expect(find.byType(TasksEmptyState), findsOneWidget);
+    });
+
+    testWidgets('a short one still reaches every filter', (tester) async {
+      await pumpWide(tester, const Size(900, 320));
+
+      await tap(tester, chip('Errands'));
+
+      expect(find.byType(TaskTile), findsNothing);
+    });
+
+    testWidgets('folding the device keeps the search', (tester) async {
+      await pumpWide(tester, const Size(900, 900));
+      await tester.enterText(find.byType(SearchBar), 'task 1');
+      await tester.pump(const Duration(seconds: 1));
+
+      tester.view.physicalSize = phoneWindow;
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+
+      expect(
+        tester.widget<EditableText>(find.byType(EditableText)).controller.text,
+        'task 1',
+      );
+      expect(find.text('task 2'), findsNothing);
+    });
   });
 }
