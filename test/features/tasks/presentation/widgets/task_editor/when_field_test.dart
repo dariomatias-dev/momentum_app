@@ -1,7 +1,9 @@
 import 'package:app_ui/app_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:momentum/src/core/notifications/notification_providers.dart';
 import 'package:momentum/src/core/utils/dates.dart';
+import 'package:momentum/src/features/tasks/presentation/widgets/task_editor/reminder_field.dart';
 import 'package:momentum/src/features/tasks/presentation/widgets/task_editor/when_field.dart';
 
 import '../../../../../helpers/pump_app.dart';
@@ -13,7 +15,12 @@ void main() {
   DateTime? due;
   int? time;
 
-  Future<void> pump(WidgetTester tester, {DateTime? on, int? at}) async {
+  Future<void> pump(
+    WidgetTester tester, {
+    DateTime? on,
+    int? at,
+    bool reminders = true,
+  }) async {
     useWindow(tester);
     due = on;
     time = at;
@@ -34,12 +41,19 @@ void main() {
           ),
         ),
       ),
+      overrides: [remindersSupportedProvider.overrideWithValue(reminders)],
     );
   }
 
   Finder row(String title) => find.widgetWithText(PickerTile, title);
   String value(WidgetTester tester, String title) =>
       tester.widget<PickerTile>(row(title)).value;
+
+  testWidgets('offers no reminder where none can ring', (tester) async {
+    await pump(tester, on: _today, reminders: false);
+
+    expect(find.byType(ReminderField), findsNothing);
+  });
 
   testWidgets('the shortcuts pick the day', (tester) async {
     await pump(tester, on: _today);

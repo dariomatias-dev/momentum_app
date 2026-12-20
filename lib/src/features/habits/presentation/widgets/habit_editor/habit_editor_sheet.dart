@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:app_ui/app_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:momentum/src/core/notifications/notification_providers.dart';
 import 'package:momentum/src/core/presentation/l10n_extensions.dart';
 import 'package:momentum/src/core/presentation/model_visuals.dart';
 import 'package:momentum/src/core/presentation/theme_visuals.dart';
@@ -144,10 +145,11 @@ class HabitEditorSheet extends ConsumerWidget {
                     onTargetChanged: editor.setTarget,
                     onUnitChanged: editor.setUnit,
                   ),
-                  ReminderField(
-                    time: draft.reminder,
-                    onChanged: editor.setReminder,
-                  ),
+                  if (ref.watch(remindersSupportedProvider))
+                    ReminderField(
+                      time: draft.reminder,
+                      onChanged: editor.setReminder,
+                    ),
                   const SizedBox(height: AppSpacing.xl),
                   EditorActions(
                     primaryLabel: editing ? l10n.commonSave : l10n.habitCreate,

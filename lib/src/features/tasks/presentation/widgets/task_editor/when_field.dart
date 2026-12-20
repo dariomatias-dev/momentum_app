@@ -1,6 +1,8 @@
 import 'package:app_ui/app_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:momentum/src/core/notifications/notification_providers.dart';
 import 'package:momentum/src/core/presentation/date_labels.dart';
 import 'package:momentum/src/core/presentation/l10n_extensions.dart';
 import 'package:momentum/src/core/utils/dates.dart';
@@ -11,7 +13,7 @@ import 'package:momentum/src/features/tasks/presentation/widgets/task_editor/tim
 
 /// When the task is due: shortcuts for the usual days, a calendar and the
 /// time.
-class WhenField extends StatelessWidget {
+class WhenField extends ConsumerWidget {
   /// The day [due] and [time], as seen from [today].
   const new({
     required this.today,
@@ -73,7 +75,7 @@ class WhenField extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final due = this.due;
     final tomorrow = Dates.addDays(today, 1);
@@ -156,13 +158,14 @@ class WhenField extends StatelessWidget {
               anchor: due ?? today,
               onChanged: onRecurrenceChanged,
             ),
-            ReminderField(
-              key: const ValueKey('reminder'),
-              remind: remind,
-              hasDay: due != null,
-              time: time,
-              onChanged: onRemindChanged,
-            ),
+            if (ref.watch(remindersSupportedProvider))
+              ReminderField(
+                key: const ValueKey('reminder'),
+                remind: remind,
+                hasDay: due != null,
+                time: time,
+                onChanged: onRemindChanged,
+              ),
           ],
         ),
       ],

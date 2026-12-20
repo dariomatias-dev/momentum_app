@@ -2,9 +2,11 @@ import 'package:app_ui/app_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:momentum/src/core/notifications/notification_providers.dart';
 import 'package:momentum/src/features/habits/domain/entities/habit.dart';
 import 'package:momentum/src/features/habits/presentation/view_models/habits_view_model.dart';
 import 'package:momentum/src/features/habits/presentation/widgets/habit_editor/habit_editor_sheet.dart';
+import 'package:momentum/src/features/habits/presentation/widgets/habit_editor/reminder_field.dart';
 
 import '../../../../../helpers/app_data_overrides.dart';
 import '../../../../../helpers/pump_with_data.dart';
@@ -33,12 +35,19 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
   }
 
-  Future<ProviderContainer> open(WidgetTester tester, [Habit? habit]) async {
+  Future<ProviderContainer> open(
+    WidgetTester tester, [
+    Habit? habit,
+    bool reminders = true,
+  ]) async {
     useWindow(tester);
     final container = await pumpWithData(
       tester,
       _Host(habit),
-      overrides: appDataOverrides(habits: [stored]),
+      overrides: [
+        ...appDataOverrides(habits: [stored]),
+        remindersSupportedProvider.overrideWithValue(reminders),
+      ],
     );
     await tester.tap(find.byType(TextButton));
     await frames(tester);
@@ -49,6 +58,12 @@ void main() {
   List<String> names(ProviderContainer container) => [
     for (final habit in container.read(habitsViewModelProvider)) habit.name,
   ];
+
+  testWidgets('offers no reminder where none can ring', (tester) async {
+    await open(tester, null, false);
+
+    expect(find.byType(ReminderField), findsNothing);
+  });
 
   testWidgets('a named habit can be created', (tester) async {
     final container = await open(tester);

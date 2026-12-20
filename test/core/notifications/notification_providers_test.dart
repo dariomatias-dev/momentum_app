@@ -20,4 +20,20 @@ void main() {
       debugDefaultTargetPlatformOverride = null;
     }
   });
+
+  test('the web and the desktop offer no reminder', () {
+    for (final (platform, supported) in [
+      (TargetPlatform.android, true),
+      (TargetPlatform.iOS, true),
+      (TargetPlatform.macOS, false),
+      (TargetPlatform.windows, false),
+    ]) {
+      debugDefaultTargetPlatformOverride = platform;
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+
+      expect(container.read(remindersSupportedProvider), supported);
+      debugDefaultTargetPlatformOverride = null;
+    }
+  });
 }

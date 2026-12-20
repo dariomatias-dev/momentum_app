@@ -1,6 +1,7 @@
 import 'package:app_ui/app_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:momentum/src/core/notifications/notification_providers.dart';
 import 'package:momentum/src/core/presentation/date_labels.dart';
 import 'package:momentum/src/core/presentation/l10n_extensions.dart';
 import 'package:momentum/src/core/presentation/model_visuals.dart';
@@ -124,7 +125,7 @@ Future<bool> deleteHabit(
           icon: Icons.local_fire_department_rounded,
           text: l10n.habitDeleteStreak(streak),
         ),
-      if (habit.reminder != null)
+      if (habit.reminder != null && ref.read(remindersSupportedProvider))
         (icon: Icons.notifications_off_rounded, text: l10n.habitDeleteReminder),
     ],
   );

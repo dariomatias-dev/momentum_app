@@ -5,14 +5,17 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:momentum/src/app.dart';
 import 'package:momentum/src/core/app_data.dart';
+import 'package:momentum/src/core/notifications/notification_providers.dart';
 import 'package:momentum/src/core/services/app_info/app_info_providers.dart';
 import 'package:momentum/src/core/services/device_file/device_file_providers.dart';
 import 'package:momentum/src/features/settings/presentation/screens/settings_screen.dart';
+import 'package:momentum/src/features/settings/presentation/widgets/settings_screen/notifications_section.dart';
 import 'package:momentum/src/features/tasks/domain/entities/task.dart';
 
 import '../../../../helpers/app_data_overrides.dart';
 import '../../../../helpers/fake_device_file_service.dart';
 import '../../../../helpers/fixed_clock.dart';
+import '../../../../helpers/pump_with_data.dart';
 import '../../../../helpers/settle_toast.dart';
 import '../../../../helpers/use_window.dart';
 
@@ -88,5 +91,20 @@ void main() {
     expect(find.text('Restore backup?'), findsNothing);
     expect(titles(), ['Restored']);
     await settleToast(tester);
+  });
+
+  testWidgets('offers no reminders where none can ring', (tester) async {
+    useWindow(tester, const Size(412, 1800));
+    await pumpWithData(
+      tester,
+      const SettingsScreen(),
+      overrides: [
+        ...appDataOverrides(),
+        appVersionProvider.overrideWith((ref) async => '1.0.0'),
+        remindersSupportedProvider.overrideWithValue(false),
+      ],
+    );
+
+    expect(find.byType(NotificationsSection), findsNothing);
   });
 }

@@ -6,11 +6,17 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'notification_providers.g.dart';
 
+/// Whether this device can ring a reminder at all. The web and the desktop
+/// can't, so they offer none.
+@Riverpod(keepAlive: true)
+bool remindersSupported(Ref ref) =>
+    !kIsWeb &&
+    (defaultTargetPlatform == TargetPlatform.android ||
+        defaultTargetPlatform == TargetPlatform.iOS);
+
 /// The notifications of the device, where there are any.
 @Riverpod(keepAlive: true)
 NotificationService notificationService(Ref ref) =>
-    switch (defaultTargetPlatform) {
-      TargetPlatform.android || TargetPlatform.iOS when !kIsWeb =>
-        LocalNotificationService(clock: ref.watch(clockProvider)),
-      _ => const NoopNotificationService(),
-    };
+    ref.watch(remindersSupportedProvider)
+    ? LocalNotificationService(clock: ref.watch(clockProvider))
+    : const NoopNotificationService();

@@ -1,5 +1,7 @@
 import 'package:app_ui/app_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:momentum/src/core/notifications/notification_providers.dart';
 import 'package:momentum/src/core/presentation/date_labels.dart';
 import 'package:momentum/src/core/presentation/l10n_extensions.dart';
 import 'package:momentum/src/features/habits/domain/entities/habit.dart';
@@ -7,7 +9,7 @@ import 'package:momentum/src/features/habits/presentation/view_models/habit_deta
 import 'package:momentum/src/features/habits/presentation/widgets/habit_glyph.dart';
 
 /// Avatar, schedule and the current streak, the first thing on the page.
-class StreakSection extends StatelessWidget {
+class StreakSection extends ConsumerWidget {
   /// The card of [habit].
   const new({required this.habit, required this.stats, super.key});
 
@@ -20,12 +22,15 @@ class StreakSection extends StatelessWidget {
   static const _lineHeight = 1.1;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final scheme = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
     final l10n = context.l10n;
     final schedule = l10n.habitSchedule(habit.weekdays);
-    final reminder = habit.reminder;
+    // A time that can't ring here is not worth showing.
+    final reminder = ref.watch(remindersSupportedProvider)
+        ? habit.reminder
+        : null;
     final current = stats.currentStreak;
 
     return Card(

@@ -2,6 +2,7 @@ import 'package:app_ui/app_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:momentum/src/core/notifications/notification_providers.dart';
 import 'package:momentum/src/core/utils/dates.dart';
 import 'package:momentum/src/features/habits/domain/entities/habit.dart';
 import 'package:momentum/src/features/habits/presentation/screens/habit_detail_screen.dart';
@@ -27,12 +28,19 @@ Habit _habit({int target = 1, Set<String> completions = const {}}) => Habit(
 );
 
 void main() {
-  Future<ProviderContainer> pump(WidgetTester tester, Habit habit) {
+  Future<ProviderContainer> pump(
+    WidgetTester tester,
+    Habit habit, {
+    bool reminders = true,
+  }) {
     useWindow(tester, const Size(412, 1800));
     return pumpWithData(
       tester,
       const HabitDetailScreen(habitId: 'h'),
-      overrides: appDataOverrides(habits: [habit]),
+      overrides: [
+        ...appDataOverrides(habits: [habit]),
+        remindersSupportedProvider.overrideWithValue(reminders),
+      ],
     );
   }
 
@@ -56,6 +64,17 @@ void main() {
     expect(find.text('History'), findsOneWidget);
     expect(find.text('By weekday (8 weeks)'), findsOneWidget);
     expect(find.byType(SpringBarChart), findsOneWidget);
+  });
+
+  testWidgets('shows no time where no reminder can ring', (tester) async {
+    await pump(tester, _habit(), reminders: false);
+
+    expect(find.text('Every day'), findsOneWidget);
+    await tester.tap(find.byTooltip('More options'));
+    await frames(tester);
+    await tester.tap(find.text('Delete habit'));
+    await frames(tester);
+    expect(find.byIcon(Icons.notifications_off_rounded), findsNothing);
   });
 
   testWidgets('tapping a past day corrects the history, with undo', (
