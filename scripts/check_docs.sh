@@ -22,7 +22,7 @@ documents() {
   {
     echo README.md
     find docs packages/*/README.md -name '*.md' 2>/dev/null
-  } | grep -vE '\.(es|pt-BR)\.md$' | grep -v '^docs/media/' | sort -u
+  } | grep -vE '\.(es|pt-BR)\.md$' | sort -u
 }
 
 # The levels of the headings, leaving out the comments of code blocks.

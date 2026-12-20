@@ -49,7 +49,7 @@ fvm flutter test integration_test -d <device>
 
 ## Screenshots and videos
 
-`./scripts/media/devices.sh` creates and boots the Android and iOS targets of the media, and `./scripts/media/devices.sh down` shuts them off. It needs the Android command line tools and Xcode. `./scripts/media/screenshots.sh` then captures every screen on them into `docs/media/`. `./scripts/media/record.sh` records a tour of the app on the phone and the foldable: the GIF previews go there and the MP4 files to `build/media/`. It needs `ffmpeg`.
+`./scripts/media/devices.sh` creates and boots the Android and iOS targets of the media, and `./scripts/media/devices.sh down` shuts them off. It needs the Android command line tools and Xcode. `./scripts/media/screenshots.sh` then captures every screen on them into `docs/media/`. `./scripts/media/record.sh` records a tour of the app on the phone and the foldable: the GIF previews go there and the MP4 files to `build/media/`. It needs `ffmpeg`. `./scripts/media/capture_all.sh` runs both, and [the media index](media/README.md) lists the result.
 
 ## Changes
 
