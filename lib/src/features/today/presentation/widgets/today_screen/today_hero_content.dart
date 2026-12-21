@@ -28,14 +28,9 @@ class TodayHeroContent extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final (done, total, score, momentum) = ref.watch(
+    final (done, total, momentum) = ref.watch(
       todayStateProvider.select(
-        (day) => (
-          day.progress.done,
-          day.progress.total,
-          day.progress.score,
-          day.momentum.score,
-        ),
+        (day) => (day.progress.done, day.progress.total, day.momentum.score),
       ),
     );
     final progress = ref.read(todayStateProvider).progress;

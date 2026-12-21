@@ -53,7 +53,7 @@ void main() {
     expect(progress.isComplete, isFalse);
   });
 
-  test('checklists and counters give partial credit', () {
+  test('half-done checklists and counters do not count yet', () {
     final progress = TodayInsights.todayProgress(
       [
         _task('t', due: _today).copyWith(
@@ -75,9 +75,8 @@ void main() {
       _today,
     );
 
-    expect((progress.done, progress.total), (0, 2));
-    expect(progress.score, closeTo(0.25 + 0.5, 1e-9));
-    expect(progress.ratio, closeTo(0.375, 1e-9));
+    // The share agrees with the "0 of 2" shown beside it.
+    expect((progress.done, progress.total, progress.ratio), (0, 2, 0));
   });
 
   test('an empty day is not complete', () {

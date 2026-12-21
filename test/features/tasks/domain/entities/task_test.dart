@@ -65,7 +65,7 @@ void main() {
     expect(_task(due: yesterday, completedAt: now).isOverdue(now), isFalse);
   });
 
-  test('the checklist counts as partial completion', () {
+  test('counts the checklist items done', () {
     const items = [
       Subtask(id: '1', title: 'a', done: true),
       Subtask(id: '2', title: 'b'),
@@ -73,9 +73,6 @@ void main() {
     ];
 
     expect(_task(subtasks: items).subtasksDone, 1);
-    expect(_task(subtasks: items).completion, 0.25);
-    expect(_task().completion, 0);
-    expect(_task(completedAt: _today).completion, 1);
   });
 
   test('dueAt needs a day and a time', () {

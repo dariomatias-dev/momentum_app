@@ -83,13 +83,6 @@ abstract class Task with _$Task {
   /// How many checklist items are done.
   int get subtasksDone => subtasks.where((item) => item.done).length;
 
-  /// Progress from 0 to 1. The checklist counts partially: only completing
-  /// the task itself reaches 1.
-  double get completion {
-    if (isDone) return 1;
-    return subtasks.isEmpty ? 0 : subtasksDone / (subtasks.length + 1);
-  }
-
   /// Due day and time together, when both are set.
   DateTime? get dueAt {
     final (due, time) = (this.due, this.time);

@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:momentum/src/features/stats/domain/insights/today_insights.dart';
 import 'package:momentum/src/features/today/domain/day_stage.dart';
 
-DayStage _at(double ratio) => DayStage.of(Progress(0, 100, ratio * 100));
+DayStage _at(double ratio) => DayStage.of(Progress((ratio * 100).round(), 100));
 
 void main() {
   test('each stage starts at its threshold', () {

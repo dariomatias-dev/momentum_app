@@ -103,7 +103,7 @@ void main() {
     expect(state().open.map((task) => task.id), ['a', 'c']);
   });
 
-  test('progress gives partial credit to a checklist', () async {
+  test('progress counts only what is done, as its count says', () async {
     await start(
       [
         _task('a'),
@@ -116,8 +116,8 @@ void main() {
 
     final progress = at(hour(10)).progress;
 
-    expect(progress.ratio, closeTo((0 + 0.5 + 1) / 3, 1e-9));
     expect((progress.done, progress.total), (1, 3));
+    expect(progress.ratio, closeTo(1 / 3, 1e-9));
   });
 
   test('moving everything to tomorrow ends the offer', () async {

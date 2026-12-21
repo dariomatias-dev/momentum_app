@@ -4,9 +4,8 @@ import 'package:momentum/src/features/tasks/domain/entities/task.dart';
 
 /// How much of a day is done.
 class Progress {
-  /// [done] of [total] items; [score] defaults to [done].
-  const new(this.done, this.total, [double? score])
-    : score = score ?? done * 1.0;
+  /// [done] of [total] items.
+  const new(this.done, this.total);
 
   /// Items completed.
   final int done;
@@ -14,11 +13,9 @@ class Progress {
   /// Items expected.
   final int total;
 
-  /// [done] plus partial credit from checklists and counters.
-  final double score;
-
-  /// [score] as a share of [total], from 0 to 1.
-  double get ratio => total == 0 ? 0 : (score / total).clamp(0, 1);
+  /// [done] as a share of [total], from 0 to 1. A half-done item counts
+  /// nothing yet, so the share agrees with the count shown beside it.
+  double get ratio => total == 0 ? 0 : (done / total).clamp(0, 1);
 
   /// Whether there was something to do and all of it is done.
   bool get isComplete => total > 0 && done >= total;
@@ -55,8 +52,6 @@ abstract final class TodayInsights {
       todays.where((task) => task.isDone).length +
           due.where((habit) => habit.isDoneOn(today)).length,
       todays.length + due.length,
-      todays.fold<double>(0, (sum, task) => sum + task.completion) +
-          due.fold<double>(0, (sum, habit) => sum + habit.ratioOn(today)),
     );
   }
 }
