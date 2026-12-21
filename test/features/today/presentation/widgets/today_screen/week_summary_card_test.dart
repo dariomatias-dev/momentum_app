@@ -36,7 +36,7 @@ void main() {
     expect(find.text('Your week'), findsOneWidget);
     expect(find.text('tasks'), findsOneWidget);
     expect(find.text('check-ins'), findsOneWidget);
-    expect(find.textContaining('vs. last week'), findsOneWidget);
+    expect(find.textContaining('from last week'), findsOneWidget);
     expect(find.textContaining('Best day: Saturday'), findsOneWidget);
     expect(find.textContaining('Strongest habit: walk ('), findsOneWidget);
 
@@ -57,12 +57,28 @@ void main() {
       tester,
       card,
       overrides: appDataOverrides(
-        tasks: [done('a', -1), done('b', -8)],
+        tasks: [done('a', 0), done('b', -7)],
         now: _sunday,
       ),
     );
 
-    expect(find.text('momentum · same as last week'), findsOneWidget);
+    expect(find.text('Same as last week'), findsOneWidget);
+  });
+
+  testWidgets('the first week is not compared', (tester) async {
+    await pumpWithData(
+      tester,
+      card,
+      overrides: appDataOverrides(
+        tasks: [
+          Task(id: 'a', title: 'a', completedAt: _day(-1), createdAt: _day(-2)),
+        ],
+        now: _sunday,
+      ),
+    );
+
+    expect(find.text('momentum'), findsOneWidget);
+    expect(find.textContaining('last week'), findsNothing);
   });
 
   testWidgets('does not show during the week', (tester) async {

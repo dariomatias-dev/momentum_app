@@ -467,17 +467,32 @@ class AppLocalizationsEs extends AppLocalizations {
   String get todaySummaryTitle => 'Tu semana';
 
   @override
-  String get todaySummarySameWeek => 'igual que la semana anterior';
-
-  @override
-  String todaySummaryDelta(String delta) {
-    return '$delta vs. semana anterior';
+  String momentumUp(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points puntos',
+      one: '1 punto',
+    );
+    return 'Subió $_temp0 desde la semana pasada';
   }
 
   @override
-  String todaySummaryMomentum(String delta) {
-    return 'momentum · $delta';
+  String momentumDown(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points puntos',
+      one: '1 punto',
+    );
+    return 'Bajó $_temp0 desde la semana pasada';
   }
+
+  @override
+  String get momentumSame => 'Igual que la semana pasada';
+
+  @override
+  String get todaySummaryMomentum => 'momentum';
 
   @override
   String get todaySummaryTasks => 'tareas';
@@ -1280,9 +1295,43 @@ class AppLocalizationsEs extends AppLocalizations {
   String get statsMomentumTitle => 'Momentum de la semana';
 
   @override
-  String statsMomentumDelta(String delta) {
-    return '$delta vs. semana anterior';
+  String get statsMomentumInfo => 'Qué es el momentum';
+
+  @override
+  String get statsMomentumInfoMessage =>
+      'Una nota de 0 a 100 para tus últimos 7 días, formada por tres partes.';
+
+  @override
+  String statsMomentumPart(String part, int percent) {
+    return '$part · $percent%';
   }
+
+  @override
+  String get statsMomentumHabits => 'Hábitos';
+
+  @override
+  String get statsMomentumHabitsHint =>
+      'Cuántos de los hábitos programados hiciste';
+
+  @override
+  String get statsMomentumTasks => 'Tareas';
+
+  @override
+  String get statsMomentumTasksHint =>
+      'Cuántas de las tareas con plazo en la semana terminaste';
+
+  @override
+  String get statsMomentumConsistency => 'Constancia';
+
+  @override
+  String get statsMomentumConsistencyHint => 'En cuántos días hiciste algo';
+
+  @override
+  String get statsMomentumInfoNote =>
+      'Una parte sin nada que medir en la semana queda fuera, y las demás pesan más.';
+
+  @override
+  String get commonGotIt => 'Entendido';
 
   @override
   String get statsNoCompletions => 'Aún no hay completadas';

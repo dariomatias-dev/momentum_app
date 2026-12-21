@@ -117,3 +117,10 @@ extension AchievementKindVisuals on AchievementKind {
     AchievementKind.habits => MShape.clover8,
   };
 }
+
+/// The arrow of a change of momentum, flat when it did not move.
+IconData momentumTrend(int delta) => switch (delta) {
+  0 => Icons.trending_flat_rounded,
+  > 0 => Icons.trending_up_rounded,
+  _ => Icons.trending_down_rounded,
+};

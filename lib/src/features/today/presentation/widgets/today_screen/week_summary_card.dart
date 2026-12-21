@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:momentum/src/core/app_data.dart';
 import 'package:momentum/src/core/presentation/date_labels.dart';
 import 'package:momentum/src/core/presentation/l10n_extensions.dart';
+import 'package:momentum/src/core/presentation/model_visuals.dart';
 import 'package:momentum/src/features/today/presentation/view_models/today_view_model.dart';
 import 'package:momentum/src/features/today/presentation/widgets/today_screen/notice_card.dart';
 import 'package:momentum/src/features/today/presentation/widgets/today_screen/notice_line.dart';
@@ -20,10 +21,7 @@ class WeekSummaryCard extends ConsumerWidget {
     if (summary == null) return const SizedBox.shrink();
 
     final l10n = context.l10n;
-    final sign = summary.delta > 0 ? '+' : '';
-    final delta = summary.delta == 0
-        ? l10n.todaySummarySameWeek
-        : l10n.todaySummaryDelta('$sign${summary.delta}');
+    final delta = summary.delta;
     final bestDay = summary.bestDay;
     final strongest = summary.strongestHabit;
 
@@ -37,10 +35,7 @@ class WeekSummaryCard extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _Stat(
-            value: '${summary.score}',
-            label: l10n.todaySummaryMomentum(delta),
-          ),
+          _Stat(value: '${summary.score}', label: l10n.todaySummaryMomentum),
           const SizedBox(height: AppSpacing.smMd),
           Row(
             children: [
@@ -59,6 +54,9 @@ class WeekSummaryCard extends ConsumerWidget {
             ],
           ),
           const SizedBox(height: AppSpacing.smMd),
+          // The first week has nothing to be compared with.
+          if (delta != null)
+            NoticeLine(icon: momentumTrend(delta), text: l10n.momentum(delta)),
           if (bestDay != null)
             NoticeLine(
               icon: Icons.emoji_events_rounded,

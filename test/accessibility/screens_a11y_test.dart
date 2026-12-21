@@ -31,7 +31,9 @@ Future<void> _frames(WidgetTester tester) async {
 }
 
 // Targets the design draws smaller than 48 px. Each is listed here, so any
-// other small target still fails.
+// other small target still fails. Like the targets cut by the edge of a list,
+// which the guideline already skips, those cut by a pinned bar are skipped:
+// they are partly scrolled out, not small.
 class _TapTargets extends MinimumTapTargetGuideline {
   const new(this.exempt)
     : super(
@@ -44,7 +46,15 @@ class _TapTargets extends MinimumTapTargetGuideline {
   @override
   bool shouldSkipNode(SemanticsNode node) =>
       exempt.any((pattern) => pattern.hasMatch(node.label)) ||
+      _cut(node) ||
       super.shouldSkipNode(node);
+
+  static bool _cut(SemanticsNode node) {
+    final clip = node.parentPaintClipRect;
+    if (clip == null) return false;
+    final rect = node.rect;
+    return rect.top <= clip.top || rect.bottom >= clip.bottom;
+  }
 }
 
 // The headline draws its captions translucent over a gradient, under 4.5:1.

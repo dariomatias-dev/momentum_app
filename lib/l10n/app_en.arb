@@ -618,27 +618,31 @@
   "@todaySummaryTitle": {
     "description": "Title of the recap of the week."
   },
-  "todaySummarySameWeek": "same as last week",
-  "@todaySummarySameWeek": {
-    "description": "The momentum did not change."
-  },
-  "todaySummaryDelta": "{delta} vs. last week",
-  "@todaySummaryDelta": {
-    "description": "Change of momentum, already signed.",
+  "momentumUp": "Up {points, plural, =1{1 point} other{{points} points}} from last week",
+  "@momentumUp": {
+    "description": "The momentum rose since the week before.",
     "placeholders": {
-      "delta": {
-        "type": "String"
+      "points": {
+        "type": "int"
       }
     }
   },
-  "todaySummaryMomentum": "momentum · {delta}",
+  "momentumDown": "Down {points, plural, =1{1 point} other{{points} points}} from last week",
+  "@momentumDown": {
+    "description": "The momentum fell since the week before.",
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "momentumSame": "Same as last week",
+  "@momentumSame": {
+    "description": "The momentum did not change since the week before."
+  },
+  "todaySummaryMomentum": "momentum",
   "@todaySummaryMomentum": {
-    "description": "Label under the score of the week.",
-    "placeholders": {
-      "delta": {
-        "type": "String"
-      }
-    }
+    "description": "Label under the score of the week."
   },
   "todaySummaryTasks": "tasks",
   "@todaySummaryTasks": {
@@ -1771,14 +1775,57 @@
   "@statsMomentumTitle": {
     "description": "Title of the score of the week."
   },
-  "statsMomentumDelta": "{delta} vs. last week",
-  "@statsMomentumDelta": {
-    "description": "Change of the score since the week before.",
+  "statsMomentumInfo": "What momentum is",
+  "@statsMomentumInfo": {
+    "description": "Opens, and titles, the explanation of the momentum score."
+  },
+  "statsMomentumInfoMessage": "A score from 0 to 100 for your last 7 days, made of three parts.",
+  "@statsMomentumInfoMessage": {
+    "description": "What the momentum score is."
+  },
+  "statsMomentumPart": "{part} · {percent}%",
+  "@statsMomentumPart": {
+    "description": "A part of the momentum score and its weight.",
     "placeholders": {
-      "delta": {
+      "part": {
         "type": "String"
+      },
+      "percent": {
+        "type": "int"
       }
     }
+  },
+  "statsMomentumHabits": "Habits",
+  "@statsMomentumHabits": {
+    "description": "The habits part of the momentum score."
+  },
+  "statsMomentumHabitsHint": "How many of the habits due you did",
+  "@statsMomentumHabitsHint": {
+    "description": "What the habits part measures."
+  },
+  "statsMomentumTasks": "Tasks",
+  "@statsMomentumTasks": {
+    "description": "The tasks part of the momentum score."
+  },
+  "statsMomentumTasksHint": "How many of the tasks due in the week you finished",
+  "@statsMomentumTasksHint": {
+    "description": "What the tasks part measures."
+  },
+  "statsMomentumConsistency": "Consistency",
+  "@statsMomentumConsistency": {
+    "description": "The consistency part of the momentum score."
+  },
+  "statsMomentumConsistencyHint": "On how many days you did something",
+  "@statsMomentumConsistencyHint": {
+    "description": "What the consistency part measures."
+  },
+  "statsMomentumInfoNote": "A part with nothing to measure in the week is left out, and the others weigh more.",
+  "@statsMomentumInfoNote": {
+    "description": "How a part without data is handled."
+  },
+  "commonGotIt": "Got it",
+  "@commonGotIt": {
+    "description": "Closes an explanation."
   },
   "statsNoCompletions": "Nothing completed yet",
   "@statsNoCompletions": {

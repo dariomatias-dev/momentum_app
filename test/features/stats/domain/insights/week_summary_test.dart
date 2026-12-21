@@ -37,6 +37,6 @@ void main() {
     expect(summary.isEmpty, isTrue);
     expect(summary.bestDay, isNull);
     expect(summary.strongestHabit, isNull);
-    expect((summary.score, summary.delta), (0, 0));
+    expect((summary.score, summary.delta), (0, null));
   });
 }

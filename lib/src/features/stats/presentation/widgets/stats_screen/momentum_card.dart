@@ -1,7 +1,9 @@
 import 'package:app_ui/app_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:momentum/src/core/presentation/l10n_extensions.dart';
+import 'package:momentum/src/core/presentation/model_visuals.dart';
 import 'package:momentum/src/features/stats/domain/insights/momentum_score.dart';
+import 'package:momentum/src/features/stats/presentation/widgets/stats_screen/momentum_info_sheet.dart';
 
 /// The score of the week and how it changed since the week before.
 class MomentumCard extends StatelessWidget {
@@ -23,7 +25,8 @@ class MomentumCard extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final ink = HeroSurface.foreground(scheme);
     final l10n = context.l10n;
-    final up = score.delta >= 0;
+    final delta = score.delta;
+    final down = delta != null && delta < 0;
     final spec = Motion.spatialSlow(context);
 
     return HeroSurface(
@@ -40,6 +43,12 @@ class MomentumCard extends StatelessWidget {
                   l10n.statsMomentumTitle,
                   style: text.titleMedium!.copyWith(color: ink),
                 ),
+              ),
+              IconButton(
+                tooltip: l10n.statsMomentumInfo,
+                color: ink,
+                onPressed: () => showMomentumInfo(context),
+                icon: const Icon(Icons.info_outline_rounded),
               ),
             ],
           ),
@@ -94,15 +103,18 @@ class MomentumCard extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: AppSpacing.md),
-          StatusPill(
-            icon: up ? Icons.trending_up_rounded : Icons.trending_down_rounded,
-            label: l10n.statsMomentumDelta('${up ? '+' : ''}${score.delta}'),
-            foreground: up ? ink : scheme.onErrorContainer,
-            background: up
-                ? ink.withValues(alpha: _pillOpacity)
-                : scheme.errorContainer,
-          ),
+          // The first week has nothing to be compared with.
+          if (delta != null) ...[
+            const SizedBox(height: AppSpacing.md),
+            StatusPill(
+              icon: momentumTrend(delta),
+              label: l10n.momentum(delta),
+              foreground: down ? scheme.onErrorContainer : ink,
+              background: down
+                  ? scheme.errorContainer
+                  : ink.withValues(alpha: _pillOpacity),
+            ),
+          ],
         ],
       ),
     );

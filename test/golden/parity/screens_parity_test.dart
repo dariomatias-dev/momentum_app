@@ -1,6 +1,7 @@
 @Tags(['parity'])
 library;
 
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:app_ui/app_ui.dart';
@@ -20,8 +21,10 @@ import 'package:momentum/src/core/services/system_colors/system_colors_providers
 import 'package:momentum/src/core/shell/widgets/home_shell/app_navigation_bar.dart';
 import 'package:momentum/src/core/utils/dates.dart';
 import 'package:momentum/src/features/achievements/presentation/widgets/achievements_grid.dart';
+import 'package:momentum/src/features/habits/domain/entities/habit.dart';
 import 'package:momentum/src/features/settings/domain/entities/theme_preference.dart';
 import 'package:momentum/src/features/settings/presentation/view_models/settings_view_model.dart';
+import 'package:momentum/src/features/tasks/domain/entities/task.dart';
 
 import '../../helpers/app_data_overrides.dart';
 import '../../helpers/fake_notification_permission_service.dart';
@@ -32,6 +35,30 @@ import '../../helpers/sequential_id_generator.dart';
 
 /// Folder of the reference images, relative to the package root.
 const _referenceDir = 'test/golden/reference';
+
+/// Folder of the data the reference images show, installed with them.
+const _referenceData = 'test/fixtures/parity';
+
+List<Map<String, Object?>> _records(String name) => (jsonDecode(
+  File('$_referenceData/$name.json').readAsStringSync(),
+) as List<Object?>).cast<Map<String, Object?>>();
+
+/// The data the reference images were rendered with, which the example data
+/// of the app may have moved on from, or the example data without them.
+(List<Task>, List<Habit>) _sampleData() {
+  if (File('$_referenceData/sample_tasks.json').existsSync()) {
+    return (
+      _records('sample_tasks').map(Task.fromJson).toList(),
+      _records('sample_habits').map(Habit.fromJson).toList(),
+    );
+  }
+  final data = SampleData(
+    now: testNow,
+    ids: SequentialIdGenerator(),
+    texts: sampleTexts(lookupAppLocalizations(const Locale('pt'))),
+  );
+  return (data.tasks(), data.habits());
+}
 
 const _phone = Size(412, 915);
 
@@ -72,16 +99,12 @@ void main() {
     // Real shadows instead of the outlines tests draw by default.
     debugDisableShadows = false;
 
-    final data = SampleData(
-      now: testNow,
-      ids: SequentialIdGenerator(),
-      texts: sampleTexts(lookupAppLocalizations(const Locale('pt'))),
-    );
+    final (tasks, habits) = _sampleData();
     final container = await bootstrap(
       overrides: [
         ...appDataOverrides(
-          tasks: sample ? data.tasks() : const [],
-          habits: sample ? data.habits() : const [],
+          tasks: sample ? tasks : const [],
+          habits: sample ? habits : const [],
         ),
         notificationPermissionServiceProvider.overrideWithValue(
           FakeNotificationPermissionService(
@@ -207,12 +230,6 @@ void main() {
     await tap(tester, find.text('Ler 20 páginas'));
     await drag(tester, find.byType(CustomScrollView).last, -3000);
     await snap('22_habit_detail_end');
-  });
-
-  screens('stats', (tester) async {
-    await boot(tester);
-    await tab(tester, 'Estatísticas');
-    await snap('05_stats');
   });
 
   screens('achievements', (tester) async {

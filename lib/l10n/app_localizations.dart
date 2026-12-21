@@ -960,23 +960,29 @@ abstract class AppLocalizations {
   /// **'Your week'**
   String get todaySummaryTitle;
 
-  /// The momentum did not change.
+  /// The momentum rose since the week before.
   ///
   /// In en, this message translates to:
-  /// **'same as last week'**
-  String get todaySummarySameWeek;
+  /// **'Up {points, plural, =1{1 point} other{{points} points}} from last week'**
+  String momentumUp(int points);
 
-  /// Change of momentum, already signed.
+  /// The momentum fell since the week before.
   ///
   /// In en, this message translates to:
-  /// **'{delta} vs. last week'**
-  String todaySummaryDelta(String delta);
+  /// **'Down {points, plural, =1{1 point} other{{points} points}} from last week'**
+  String momentumDown(int points);
+
+  /// The momentum did not change since the week before.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as last week'**
+  String get momentumSame;
 
   /// Label under the score of the week.
   ///
   /// In en, this message translates to:
-  /// **'momentum · {delta}'**
-  String todaySummaryMomentum(String delta);
+  /// **'momentum'**
+  String get todaySummaryMomentum;
 
   /// Label under the number of tasks of the week.
   ///
@@ -2196,11 +2202,71 @@ abstract class AppLocalizations {
   /// **'Momentum of the week'**
   String get statsMomentumTitle;
 
-  /// Change of the score since the week before.
+  /// Opens, and titles, the explanation of the momentum score.
   ///
   /// In en, this message translates to:
-  /// **'{delta} vs. last week'**
-  String statsMomentumDelta(String delta);
+  /// **'What momentum is'**
+  String get statsMomentumInfo;
+
+  /// What the momentum score is.
+  ///
+  /// In en, this message translates to:
+  /// **'A score from 0 to 100 for your last 7 days, made of three parts.'**
+  String get statsMomentumInfoMessage;
+
+  /// A part of the momentum score and its weight.
+  ///
+  /// In en, this message translates to:
+  /// **'{part} · {percent}%'**
+  String statsMomentumPart(String part, int percent);
+
+  /// The habits part of the momentum score.
+  ///
+  /// In en, this message translates to:
+  /// **'Habits'**
+  String get statsMomentumHabits;
+
+  /// What the habits part measures.
+  ///
+  /// In en, this message translates to:
+  /// **'How many of the habits due you did'**
+  String get statsMomentumHabitsHint;
+
+  /// The tasks part of the momentum score.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get statsMomentumTasks;
+
+  /// What the tasks part measures.
+  ///
+  /// In en, this message translates to:
+  /// **'How many of the tasks due in the week you finished'**
+  String get statsMomentumTasksHint;
+
+  /// The consistency part of the momentum score.
+  ///
+  /// In en, this message translates to:
+  /// **'Consistency'**
+  String get statsMomentumConsistency;
+
+  /// What the consistency part measures.
+  ///
+  /// In en, this message translates to:
+  /// **'On how many days you did something'**
+  String get statsMomentumConsistencyHint;
+
+  /// How a part without data is handled.
+  ///
+  /// In en, this message translates to:
+  /// **'A part with nothing to measure in the week is left out, and the others weigh more.'**
+  String get statsMomentumInfoNote;
+
+  /// Closes an explanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get commonGotIt;
 
   /// The categories with nothing done.
   ///

@@ -32,13 +32,30 @@ void main() {
 
     expect(momentum.score, inInclusiveRange(0, 100));
     expect(momentum.previous, inInclusiveRange(0, 100));
-    expect(momentum.delta, momentum.score - momentum.previous);
+    expect(momentum.delta, momentum.score - momentum.previous!);
   });
 
-  test('without habits or tasks only the active days weigh', () {
+  test('a week with nothing to measure scores 0 and is not compared', () {
     final momentum = MomentumScore.of([], [], _today);
 
-    expect((momentum.score, momentum.previous), (0, 0));
+    expect(
+      (momentum.score, momentum.previous, momentum.delta),
+      (0, null, null),
+    );
+  });
+
+  test('the first week of a habit is not compared with the one before', () {
+    final habit = Habit(id: 'h', name: 'x', createdAt: _ago(2));
+
+    expect(MomentumScore.of([], [habit], _today).delta, isNull);
+  });
+
+  test('an idle week with habits due scores 0 and is compared', () {
+    final habit = Habit(id: 'h', name: 'x', createdAt: _ago(20));
+
+    final momentum = MomentumScore.of([], [habit], _today);
+
+    expect((momentum.previous, momentum.delta), (0, 0));
   });
 
   test('blends tasks and active days, reweighted without habits', () {
@@ -55,8 +72,8 @@ void main() {
       _today,
     );
 
-    // (1/3 * 0.35 + 1/7 * 0.25) / 0.6
-    expect(momentum.score, 25);
+    // (1/3 * 0.35 + 1/6 * 0.25) / 0.6, today not over and still idle.
+    expect(momentum.score, 26);
   });
 
   test('a full week of a habit scores 100', () {
@@ -75,7 +92,37 @@ void main() {
       createdAt: _ago(1),
     ).toggled(_ago(1));
 
-    // (1 * 0.4 + 1/7 * 0.25) / 0.65
-    expect(MomentumScore.of([], [habit], _today).score, 67);
+    // (1 * 0.4 + 1/6 * 0.25) / 0.65
+    expect(MomentumScore.of([], [habit], _today).score, 68);
+  });
+
+  test('an idle today does not count against the active days', () {
+    var habit = Habit(id: 'h', name: 'x', createdAt: _ago(6));
+    for (var day = 1; day < 7; day++) {
+      habit = habit.toggled(_ago(day));
+    }
+
+    expect(MomentumScore.of([], [habit], _today).score, 100);
+  });
+
+  test('the last day of the week before is over', () {
+    var habit = Habit(id: 'h', name: 'x', createdAt: _ago(13));
+    for (var day = 8; day < 14; day++) {
+      habit = habit.toggled(_ago(day));
+    }
+
+    // (6/7 * 0.4 + 6/7 * 0.25) / 0.65
+    expect(MomentumScore.of([], [habit], _today).previous, 86);
+  });
+
+  test('a task left open on the last day of the week before is missed', () {
+    final momentum = MomentumScore.of(
+      [_task(due: _ago(8), completedAt: _ago(8)), _task(due: _ago(7))],
+      [],
+      _today,
+    );
+
+    // (1/2 * 0.35 + 1/7 * 0.25) / 0.6
+    expect(momentum.previous, 35);
   });
 }

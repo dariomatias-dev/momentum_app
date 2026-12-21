@@ -58,6 +58,14 @@ class SampleData {
 
   static const _historyDays = 75;
 
+  // How much less often each habit was done before the last two weeks, over
+  // which it climbs back to its adherence: enough for the momentum to rise
+  // by ten points or more, which reads at a glance. The floor keeps every
+  // habit with some early history.
+  static const _slip = 0.7;
+  static const _floor = 0.25;
+  static const _climbDays = 14;
+
   /// The example habits.
   List<Habit> habits() {
     final today = Dates.dayOf(now);
@@ -76,12 +84,17 @@ class SampleData {
       int? reminder,
     }) {
       final completions = <String>{};
-      for (var ago = 1; ago <= _historyDays; ago++) {
+      // A draw for each day would make two weeks differ by chance. Doing a
+      // day whenever the owed rate adds up to one spreads the misses evenly,
+      // and the rate rising over the last weeks makes the momentum climb.
+      var owed = random.nextDouble();
+      for (var ago = _historyDays; ago >= 1; ago--) {
         final day = Dates.addDays(today, -ago);
-        // The last two weeks go a little better.
-        final boost = ago < 14 ? 0.1 : 0.0;
-        if (weekdays.contains(day.weekday) &&
-            random.nextDouble() < adherence + boost) {
+        if (!weekdays.contains(day.weekday)) continue;
+        final slip = _slip * math.min(ago, _climbDays) / _climbDays;
+        owed += math.max(adherence - slip, _floor);
+        if (owed >= 1) {
+          owed -= 1;
           completions.add(Dates.key(day));
         }
       }
@@ -109,23 +122,24 @@ class SampleData {
         215,
         'cookie9',
         every,
-        0.82,
+        0.9,
         target: 8,
         unit: texts.unitGlasses,
-        doneToday: 5,
+        // A glass every two waking hours, one still left for the evening.
+        doneToday: ((now.hour - 6) ~/ 2).clamp(0, 7),
       ),
-      habit(texts.habitRead, 'book', 32, 'clover4', every, 0.7),
+      habit(texts.habitRead, 'book', 32, 'clover4', every, 0.8),
       habit(
         texts.habitMeditate,
         'meditate',
         285,
         'flower',
         every,
-        0.6,
+        0.7,
         reminder: 7 * 60,
       ),
-      habit(texts.habitWorkout, 'fitness', 150, 'sunny', {1, 3, 5}, 0.75),
-      habit(texts.habitNoPhone, 'phone_off', 330, 'gem', {1, 2, 3, 4, 5}, 0.55),
+      habit(texts.habitWorkout, 'fitness', 150, 'sunny', {1, 3, 5}, 0.85),
+      habit(texts.habitNoPhone, 'phone_off', 330, 'gem', {1, 2, 3, 4, 5}, 0.65),
     ];
   }
 
@@ -159,14 +173,14 @@ class SampleData {
           Subtask(id: ids.newId(), title: item, done: index < checked),
       ],
       createdAt: Dates.addDays(today, -(doneAgo ?? 0) - 3),
-      completedAt: doneAgo == null
-          ? null
-          : Dates.addDays(today, -doneAgo).add(
-              Duration(
-                hours: 9 + random.nextInt(10),
-                minutes: random.nextInt(60),
-              ),
-            ),
+      completedAt: switch (doneAgo) {
+        null => null,
+        // Halfway through today, which has not reached its end.
+        0 => today.add(now.difference(today) ~/ 2),
+        _ => Dates.addDays(today, -doneAgo).add(
+          Duration(hours: 9 + random.nextInt(10), minutes: random.nextInt(60)),
+        ),
+      },
     );
 
     final tasks = [

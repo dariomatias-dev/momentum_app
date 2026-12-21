@@ -7,6 +7,16 @@ extension L10nContext on BuildContext {
   AppLocalizations get l10n => AppLocalizations.of(this);
 }
 
+/// Numbers as shown to the user.
+extension NumberLabels on AppLocalizations {
+  /// How the momentum changed since the week before, in points.
+  String momentum(int delta) => switch (delta) {
+    0 => momentumSame,
+    > 0 => momentumUp(delta),
+    _ => momentumDown(-delta),
+  };
+}
+
 /// The language of the app: the first of the [preferred] ones that is
 /// [supported], otherwise Portuguese.
 Locale resolveAppLocale(List<Locale>? preferred, Iterable<Locale> supported) {

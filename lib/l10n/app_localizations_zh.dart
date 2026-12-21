@@ -460,17 +460,20 @@ class AppLocalizationsZh extends AppLocalizations {
   String get todaySummaryTitle => '你的一周';
 
   @override
-  String get todaySummarySameWeek => '与上周持平';
-
-  @override
-  String todaySummaryDelta(String delta) {
-    return '较上周 $delta';
+  String momentumUp(int points) {
+    return '比上周提高 $points 分';
   }
 
   @override
-  String todaySummaryMomentum(String delta) {
-    return '势头 · $delta';
+  String momentumDown(int points) {
+    return '比上周下降 $points 分';
   }
+
+  @override
+  String get momentumSame => '与上周持平';
+
+  @override
+  String get todaySummaryMomentum => '势头';
 
   @override
   String get todaySummaryTasks => '任务';
@@ -1221,9 +1224,39 @@ class AppLocalizationsZh extends AppLocalizations {
   String get statsMomentumTitle => '本周动力';
 
   @override
-  String statsMomentumDelta(String delta) {
-    return '较上周 $delta';
+  String get statsMomentumInfo => '什么是势头';
+
+  @override
+  String get statsMomentumInfoMessage => '对你最近 7 天的 0 到 100 评分，由三部分组成。';
+
+  @override
+  String statsMomentumPart(String part, int percent) {
+    return '$part · $percent%';
   }
+
+  @override
+  String get statsMomentumHabits => '习惯';
+
+  @override
+  String get statsMomentumHabitsHint => '计划内的习惯完成了多少';
+
+  @override
+  String get statsMomentumTasks => '任务';
+
+  @override
+  String get statsMomentumTasksHint => '本周到期的任务完成了多少';
+
+  @override
+  String get statsMomentumConsistency => '坚持';
+
+  @override
+  String get statsMomentumConsistencyHint => '有多少天做了点什么';
+
+  @override
+  String get statsMomentumInfoNote => '本周没有可衡量内容的部分不计入，其余部分的比重随之提高。';
+
+  @override
+  String get commonGotIt => '知道了';
 
   @override
   String get statsNoCompletions => '还没有完成记录';

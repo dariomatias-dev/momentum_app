@@ -78,4 +78,17 @@ void main() {
       for (final kind in AchievementKind.values) kind.shape,
     }, hasLength(AchievementKind.values.length));
   });
+
+  test('a change of momentum points where it went', () {
+    expect(
+      [
+        for (final delta in [3, 0, -2]) momentumTrend(delta),
+      ],
+      [
+        Icons.trending_up_rounded,
+        Icons.trending_flat_rounded,
+        Icons.trending_down_rounded,
+      ],
+    );
+  });
 }

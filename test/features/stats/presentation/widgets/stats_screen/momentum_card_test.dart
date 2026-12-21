@@ -32,14 +32,27 @@ void main() {
           .widthFactor,
       closeTo(0.72, 0.001),
     );
-    expect(pill(tester).label, '+12 vs. last week');
+    expect(pill(tester).label, 'Up 12 points from last week');
     expect(pill(tester).icon, Icons.trending_up_rounded);
   });
 
   testWidgets('a fall is shown as one', (tester) async {
     await pump(tester, const MomentumScore(40, 55));
 
-    expect(pill(tester).label, '-15 vs. last week');
+    expect(pill(tester).label, 'Down 15 points from last week');
     expect(pill(tester).icon, Icons.trending_down_rounded);
+  });
+
+  testWidgets('no change is shown flat', (tester) async {
+    await pump(tester, const MomentumScore(50, 50));
+
+    expect(pill(tester).label, 'Same as last week');
+    expect(pill(tester).icon, Icons.trending_flat_rounded);
+  });
+
+  testWidgets('the first week is not compared', (tester) async {
+    await pump(tester, const MomentumScore(50));
+
+    expect(find.byType(StatusPill), findsNothing);
   });
 }

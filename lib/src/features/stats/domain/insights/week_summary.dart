@@ -60,8 +60,8 @@ class WeekSummary {
   /// Momentum score of the week.
   final int score;
 
-  /// Change from the week before.
-  final int delta;
+  /// Change from the week before, or null when there is nothing to compare.
+  final int? delta;
 
   /// Tasks completed.
   final int tasksDone;
