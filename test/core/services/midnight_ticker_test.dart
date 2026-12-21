@@ -28,4 +28,28 @@ void main() {
     watch.close();
     await tester.pump();
   });
+
+  testWidgets('the hour turns over on the hour while it is watched', (
+    tester,
+  ) async {
+    var now = DateTime(2026, 12, 8, 11, 59, 59);
+    final container = ProviderContainer(
+      overrides: [clockProvider.overrideWithValue(() => now)],
+    );
+    addTearDown(container.dispose);
+    final hours = <DateTime>[];
+    final watch = container.listen(
+      currentHourProvider,
+      (_, hour) => hours.add(hour),
+      fireImmediately: true,
+    );
+
+    now = DateTime(2026, 12, 8, 12);
+    await tester.pump(const Duration(seconds: 1));
+
+    expect(hours, [DateTime(2026, 12, 8, 11), DateTime(2026, 12, 8, 12)]);
+
+    watch.close();
+    await tester.pump();
+  });
 }

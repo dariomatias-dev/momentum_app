@@ -18,3 +18,17 @@ DateTime currentDay(Ref ref) {
   ref.onDispose(timer.cancel);
   return today;
 }
+
+/// The current hour, changing on the hour while something shows it, for
+/// what depends on the time of day.
+@riverpod
+DateTime currentHour(Ref ref) {
+  final now = ref.watch(clockProvider)();
+  final hour = DateTime(now.year, now.month, now.day, now.hour);
+  final timer = Timer(
+    hour.add(const Duration(hours: 1)).difference(now),
+    ref.invalidateSelf,
+  );
+  ref.onDispose(timer.cancel);
+  return hour;
+}
