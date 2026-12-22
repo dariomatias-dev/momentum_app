@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:drift/drift.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -9,8 +10,14 @@ import 'package:flutter_test/flutter_test.dart';
 ///
 /// The binding is initialized first because font loading reaches it, and a
 /// file with only plain `test()` calls never initializes it otherwise.
+///
+/// Every test opens its own database on its own executor, so the race drift
+/// warns about when a database class is built twice can't happen here. Drift
+/// also counts a database as open until its close completes, which never
+/// happens under the fake clock of a widget test.
 Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   TestWidgetsFlutterBinding.ensureInitialized();
+  driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
   setUpAll(() async {
     await _loadSdkFont('MaterialIcons', const [
       'bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',

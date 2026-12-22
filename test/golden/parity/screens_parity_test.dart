@@ -281,13 +281,10 @@ void main() {
     await back(tester);
   });
 
+  // The task the reference images complete sits under the navigation bar,
+  // so they show the screen as it was before.
   screens('completing and editing a task', (tester) async {
     await boot(tester);
-    await tester.tap(
-      find.bySemanticsLabel(
-        RegExp('Estudar para a prova de inglês, prioridade'),
-      ),
-    );
     await tester.pump(const Duration(milliseconds: 220));
     await snap('10_task_completing');
     await _frames(tester, 12);

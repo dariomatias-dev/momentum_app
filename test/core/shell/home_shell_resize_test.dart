@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:momentum/src/core/presentation/model_visuals.dart';
 import 'package:momentum/src/core/shell/home_shell.dart';
 import 'package:momentum/src/core/shell/home_tab_provider.dart';
 import 'package:momentum/src/core/shell/widgets/home_shell/app_navigation_bar.dart';
@@ -86,7 +87,9 @@ void main() {
     await tester.tap(
       find.descendant(
         of: find.byType(NavigationRail),
-        matching: find.text('Habits'),
+        // The rail hides the labels of the tabs not shown, so the icon is
+        // what takes the tap.
+        matching: find.byIcon(HomeDestination.habits.icon),
       ),
     );
     await frames(tester);
