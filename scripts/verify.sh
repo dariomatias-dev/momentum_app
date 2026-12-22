@@ -104,7 +104,7 @@ readonly has_l10n="$([[ -f lib/l10n/app_en.arb ]] && echo true || echo false)"
 
 step "generate code and localizations"
 before_generation="$(generated_fingerprint)"
-"${dart[@]}" run build_runner build --delete-conflicting-outputs
+"${dart[@]}" run build_runner build
 if "$has_l10n"; then
   "${flutter[@]}" gen-l10n
 fi

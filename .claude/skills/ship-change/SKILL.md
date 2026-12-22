@@ -41,7 +41,7 @@ Cross-cutting code, used by more than one feature.
 4. `presentation/screens/` and `presentation/widgets/<screen_name>/`: the UI,
    thin screen, one public component class per file.
 5. Tests mirroring every one of the above under `test/features/<feature>/`.
-6. Regenerate: `fvm dart run build_runner build --delete-conflicting-outputs`.
+6. Regenerate: `fvm dart run build_runner build`.
 
 A feature imports another feature's `domain` only.
 

@@ -227,7 +227,7 @@ jobs:
         run: flutter pub get
 
       - name: Generate code
-        run: dart run build_runner build --delete-conflicting-outputs
+        run: dart run build_runner build
 
       - name: Generate localizations
         if: hashFiles('lib/l10n/app_en.arb') != ''

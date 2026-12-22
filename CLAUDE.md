@@ -12,7 +12,7 @@ Never call bare `flutter` or `dart`, not even inside scripts or docs.
 ```sh
 fvm install
 fvm flutter pub get
-fvm dart run build_runner build --delete-conflicting-outputs
+fvm dart run build_runner build
 fvm flutter gen-l10n
 fvm flutter run
 ./scripts/verify.sh               # the quality gate, what CI runs
