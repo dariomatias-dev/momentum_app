@@ -133,6 +133,14 @@ jobs:
       - name: Generate localizations
         run: flutter gen-l10n
 
+      # The runner ships with toolchains this job never uses, and without
+      # their space the emulator cannot create its data partition.
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup \
+            /usr/local/share/boost /opt/hostedtoolcache/CodeQL
+          df -h /
+
       # Without it the emulator has no hardware acceleration and times out.
       - name: Enable KVM
         run: |
@@ -148,6 +156,7 @@ jobs:
           api-level: 35
           target: google_apis
           arch: x86_64
+          disk-size: 4096M
           disable-animations: true
           script: flutter test integration_test -d emulator-5554
 
@@ -172,6 +181,14 @@ jobs:
       - name: Generate localizations
         run: flutter gen-l10n
 
+      # The runner ships with toolchains this job never uses, and without
+      # their space the emulator cannot create its data partition.
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup \
+            /usr/local/share/boost /opt/hostedtoolcache/CodeQL
+          df -h /
+
       # Without it the emulator has no hardware acceleration and times out.
       - name: Enable KVM
         run: |
@@ -186,6 +203,7 @@ jobs:
           api-level: 35
           target: google_apis
           arch: x86_64
+          disk-size: 4096M
           script: flutter drive --profile --no-dds --driver test_driver/perf_driver.dart --target integration_test/perf_test.dart -d emulator-5554
 
       - uses: actions/upload-artifact@v7
