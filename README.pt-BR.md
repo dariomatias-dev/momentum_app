@@ -229,10 +229,10 @@ Os scripts auxiliares ficam em `scripts/`, na ordem de uso: qualidade primeiro, 
 848 testes de unidade, de widget e golden: 574 no app e 274 em `packages/app_ui`. Eles ficam em `test/`, espelhando `lib/src/`, e usam overrides de `ProviderContainer`, fakes e um relógio fixo, para que toda execução e todo golden sejam iguais. Seis fluxos em `integration_test/` conduzem o app real em um aparelho, do primeiro uso aos backups e lembretes.
 
 ```sh
-fvm flutter test                               # o app
-(cd packages/app_ui && fvm flutter test)       # o design system
-fvm flutter test integration_test -d <device>  # os fluxos, em um aparelho
-./scripts/verify.sh --all                      # o mesmo gate da CI
+fvm flutter test                                                # o app
+(cd packages/app_ui && fvm flutter test)                        # o design system
+fvm flutter test integration_test/*_flow_test.dart -d <device>  # os fluxos, em um aparelho
+./scripts/verify.sh --all                                       # o mesmo gate da CI
 ```
 
 O gate falha com código gerado ou traduções desatualizados, formatação, avisos do analisador, testes falhando e cobertura abaixo destes mínimos:

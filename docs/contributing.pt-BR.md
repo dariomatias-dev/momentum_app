@@ -36,7 +36,7 @@ O portão falha se a regeneração mudar um arquivo, e depois confere formataç�
 Os testes de captura têm a tag `golden`. Atualize um com `fvm flutter test <file> --update-goldens` e revise a imagem antes de versionar. As capturas pintam cada texto e ícone como um bloco da sua cor, assim saem iguais no macOS e no Linux; os glifos reais são verificados na comparação com as imagens de referência. Os fluxos em aparelho não fazem parte do portão:
 
 ```sh
-fvm flutter test integration_test -d <device>
+fvm flutter test integration_test/*_flow_test.dart -d <device>
 ```
 
 ## Web

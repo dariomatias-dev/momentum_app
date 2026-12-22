@@ -36,7 +36,7 @@ The gate fails when regeneration changes a file, then checks format, analysis, t
 Screenshot tests carry the `golden` tag. Update one with `fvm flutter test <file> --update-goldens` and review the image before committing it. Goldens paint every text and icon as a block of its color, so they come out the same on macOS and Linux; the real glyphs are checked by the comparison with the reference images. The flows on a device are not part of the gate:
 
 ```sh
-fvm flutter test integration_test -d <device>
+fvm flutter test integration_test/*_flow_test.dart -d <device>
 ```
 
 ## Web

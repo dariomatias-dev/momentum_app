@@ -229,10 +229,10 @@ Helper scripts live under `scripts/`, in the order of use: quality first, then t
 848 unit, widget and golden tests: 574 in the app and 274 in `packages/app_ui`. They live under `test/`, mirroring `lib/src/`, and use `ProviderContainer` overrides, fakes and a fixed clock, so every run and every golden is the same. Six flows in `integration_test/` drive the real app on a device, from the first use to backups and reminders.
 
 ```sh
-fvm flutter test                               # the app
-(cd packages/app_ui && fvm flutter test)       # the design system
-fvm flutter test integration_test -d <device>  # the flows, on a device
-./scripts/verify.sh --all                      # the same gate CI runs
+fvm flutter test                                                # the app
+(cd packages/app_ui && fvm flutter test)                        # the design system
+fvm flutter test integration_test/*_flow_test.dart -d <device>  # the flows, on a device
+./scripts/verify.sh --all                                       # the same gate CI runs
 ```
 
 The gate fails on stale generated code or localizations, formatting, analyzer warnings, failing tests and coverage below these minimums:

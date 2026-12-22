@@ -36,7 +36,7 @@ La puerta falla si la regeneración cambia un archivo, y luego revisa formato, a
 Las pruebas de capturas llevan la etiqueta `golden`. Actualiza una con `fvm flutter test <file> --update-goldens` y revisa la imagen antes de versionarla. Las capturas pintan cada texto e icono como un bloque de su color, así salen iguales en macOS y Linux; los glifos reales se verifican en la comparación con las imágenes de referencia. Los flujos en un dispositivo no forman parte de la puerta:
 
 ```sh
-fvm flutter test integration_test -d <device>
+fvm flutter test integration_test/*_flow_test.dart -d <device>
 ```
 
 ## Web
